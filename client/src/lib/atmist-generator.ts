@@ -1,0 +1,144 @@
+import type { Assessment, Patient } from '@shared/schema';
+
+export interface ATMISTData {
+  age: string;
+  trauma: string;
+  mechanism: string;
+  illness: string;
+  symptoms: string;
+  vitals: string;
+  treatment: string;
+  triageLevel: string;
+  destination: string;
+}
+
+export function generateATMISTReport(patient: Patient, assessment: Assessment): ATMISTData {
+  const currentTime = new Date();
+  const eta = new Date(currentTime.getTime() + 30 * 60000); // 30 minutes from now
+
+  const triageLevelMap: Record<string, string> = {
+    'l1': 'L1 - Resuscitation (Red)',
+    'l2': 'L2 - Emergency (Red)', 
+    'l3': 'L3 - Urgent (Yellow)',
+    'l4': 'L4 - Early Care (Green)',
+    'l5': 'L5 - Routine (Green)',
+    'oscc': 'OSCC',
+    'decontamination': 'Decontamination',
+    'isolation': 'Isolation'
+  };
+
+  const genderText = patient.gender === 'male' ? 'male' : 'female';
+  
+  // Age & Time
+  const age = `${patient.age}-year-old ${genderText} patient. Incident occurred at ${currentTime.toLocaleTimeString('en-MY', { 
+    hour12: false, 
+    hour: '2-digit', 
+    minute: '2-digit' 
+  })}, ETA to hospital ${eta.toLocaleTimeString('en-MY', { 
+    hour12: false, 
+    hour: '2-digit', 
+    minute: '2-digit' 
+  })}.`;
+
+  // Trauma/Treatment
+  const trauma = assessment.majorTrauma 
+    ? `Traumatic presentation with major trauma. Primary complaint: ${assessment.primaryComplaint}. ${assessment.complaintDetails || ''}`
+    : `Non-traumatic presentation. Primary complaint: ${assessment.primaryComplaint}. ${assessment.complaintDetails || ''}`;
+
+  // Mechanism
+  const mechanism = assessment.complaintDetails || 
+    `Patient presenting with ${assessment.primaryComplaint}. Detailed mechanism assessment pending.`;
+
+  // Illness/Injury Pattern
+  const illness = `Patient conscious and ${assessment.alteredConsciousness ? 'with altered consciousness' : 'alert'}. ${
+    assessment.severePain ? 'Experiencing severe pain.' : ''
+  } ${assessment.majorTrauma ? 'Signs of trauma noted.' : 'No obvious trauma observed.'}`;
+
+  // Signs/Symptoms
+  const symptoms = [
+    `Primary symptoms: ${assessment.primaryComplaint}`,
+    assessment.severePain ? 'severe pain' : '',
+    assessment.breathingIssues ? 'breathing difficulties' : '',
+    assessment.alteredConsciousness ? 'altered consciousness' : ''
+  ].filter(Boolean).join(', ');
+
+  // Vital Signs
+  const vitals = [
+    assessment.systolic && assessment.diastolic ? `BP: ${assessment.systolic}/${assessment.diastolic} mmHg` : '',
+    assessment.pulse ? `HR: ${assessment.pulse} bpm` : '',
+    assessment.spo2 ? `SpO2: ${assessment.spo2}%${assessment.oxygenTherapy ? ' (on oxygen)' : ''}` : '',
+    assessment.respiratoryRate ? `RR: ${assessment.respiratoryRate} rpm` : '',
+    assessment.bloodGlucose ? `Blood Glucose: ${assessment.bloodGlucose} mmol/L` : ''
+  ].filter(Boolean).join(', ');
+
+  // Treatment Given
+  const treatments = [
+    assessment.ivFluids ? 'IV access established with fluid resuscitation' : '',
+    assessment.oxygenTherapy ? 'Oxygen therapy commenced' : '',
+    assessment.medications ? 'Medications administered as per protocol' : '',
+    assessment.immobilization ? 'Immobilization/splinting applied' : '',
+    assessment.woundCare ? 'Wound care and dressing applied' : '',
+    assessment.cpr ? 'CPR/resuscitation performed' : '',
+    assessment.managementDetails || ''
+  ].filter(Boolean);
+
+  const treatment = treatments.length > 0 
+    ? treatments.join('. ') + '.'
+    : 'No specific interventions performed at this time.';
+
+  // Triage Level
+  const triageLevel = triageLevelMap[assessment.triageLevel] || assessment.triageLevel;
+
+  // Destination
+  const destination = `Destination: ${assessment.destination}`;
+
+  return {
+    age,
+    trauma,
+    mechanism,
+    illness,
+    symptoms,
+    vitals,
+    treatment,
+    triageLevel,
+    destination
+  };
+}
+
+// Template for manual ATMIST report creation
+export function createATMISTTemplate(): ATMISTData {
+  return {
+    age: '[Age]-year-old [Gender] patient. Incident occurred at [Time], ETA to hospital [ETA].',
+    trauma: '[Trauma/Non-trauma] presentation. Primary complaint: [Complaint]. [Additional details]',
+    mechanism: '[Mechanism of injury/onset details]',
+    illness: 'Patient [conscious state]. [Additional clinical observations]',
+    symptoms: 'Primary symptoms: [List symptoms]',
+    vitals: 'BP: [Systolic/Diastolic] mmHg, HR: [Rate] bpm, SpO2: [Percentage]%, RR: [Rate] rpm',
+    treatment: '[List all interventions and treatments provided]',
+    triageLevel: '[Triage level and color]',
+    destination: 'Destination: [Hospital/Facility name]'
+  };
+}
+
+// Validation for ATMIST completeness
+export function validateATMISTCompleteness(atmistData: ATMISTData): {
+  isComplete: boolean;
+  missingFields: string[];
+} {
+  const requiredFields: (keyof ATMISTData)[] = [
+    'age', 'trauma', 'mechanism', 'illness', 'symptoms', 'vitals', 'treatment', 'triageLevel', 'destination'
+  ];
+
+  const missingFields: string[] = [];
+
+  requiredFields.forEach(field => {
+    if (!atmistData[field] || atmistData[field].trim() === '') {
+      missingFields.push(field);
+    }
+  });
+
+  return {
+    isComplete: missingFields.length === 0,
+    missingFields
+  };
+}

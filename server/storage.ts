@@ -1,0 +1,178 @@
+import { type Patient, type Assessment, type CalculatorResult, type InsertPatient, type InsertAssessment, type InsertCalculatorResult, type PatientWithAssessment, type ATMISTData } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  // Patient operations
+  createPatient(patient: InsertPatient): Promise<Patient>;
+  getPatient(id: string): Promise<Patient | undefined>;
+  updatePatient(id: string, patient: Partial<InsertPatient>): Promise<Patient | undefined>;
+  
+  // Assessment operations
+  createAssessment(assessment: InsertAssessment): Promise<Assessment>;
+  getAssessment(id: string): Promise<Assessment | undefined>;
+  updateAssessment(id: string, assessment: Partial<InsertAssessment>): Promise<Assessment | undefined>;
+  getAssessmentByPatientId(patientId: string): Promise<Assessment | undefined>;
+  
+  // Calculator results
+  createCalculatorResult(result: InsertCalculatorResult): Promise<CalculatorResult>;
+  getCalculatorResultsByAssessmentId(assessmentId: string): Promise<CalculatorResult[]>;
+  
+  // Combined operations
+  getPatientWithAssessment(patientId: string): Promise<PatientWithAssessment | undefined>;
+  generateATMISTReport(assessmentId: string): Promise<ATMISTData | undefined>;
+}
+
+export class MemStorage implements IStorage {
+  private patients: Map<string, Patient> = new Map();
+  private assessments: Map<string, Assessment> = new Map();
+  private calculatorResults: Map<string, CalculatorResult> = new Map();
+
+  async createPatient(insertPatient: InsertPatient): Promise<Patient> {
+    const id = randomUUID();
+    const patient: Patient = {
+      ...insertPatient,
+      id,
+      createdAt: new Date(),
+    };
+    this.patients.set(id, patient);
+    return patient;
+  }
+
+  async getPatient(id: string): Promise<Patient | undefined> {
+    return this.patients.get(id);
+  }
+
+  async updatePatient(id: string, updateData: Partial<InsertPatient>): Promise<Patient | undefined> {
+    const existing = this.patients.get(id);
+    if (!existing) return undefined;
+    
+    const updated: Patient = { ...existing, ...updateData };
+    this.patients.set(id, updated);
+    return updated;
+  }
+
+  async createAssessment(insertAssessment: InsertAssessment): Promise<Assessment> {
+    const id = randomUUID();
+    const assessment: Assessment = {
+      ...insertAssessment,
+      id,
+      createdAt: new Date(),
+    };
+    this.assessments.set(id, assessment);
+    return assessment;
+  }
+
+  async getAssessment(id: string): Promise<Assessment | undefined> {
+    return this.assessments.get(id);
+  }
+
+  async updateAssessment(id: string, updateData: Partial<InsertAssessment>): Promise<Assessment | undefined> {
+    const existing = this.assessments.get(id);
+    if (!existing) return undefined;
+    
+    const updated: Assessment = { ...existing, ...updateData };
+    this.assessments.set(id, updated);
+    return updated;
+  }
+
+  async getAssessmentByPatientId(patientId: string): Promise<Assessment | undefined> {
+    return Array.from(this.assessments.values()).find(
+      assessment => assessment.patientId === patientId
+    );
+  }
+
+  async createCalculatorResult(insertResult: InsertCalculatorResult): Promise<CalculatorResult> {
+    const id = randomUUID();
+    const result: CalculatorResult = {
+      ...insertResult,
+      id,
+      createdAt: new Date(),
+    };
+    this.calculatorResults.set(id, result);
+    return result;
+  }
+
+  async getCalculatorResultsByAssessmentId(assessmentId: string): Promise<CalculatorResult[]> {
+    return Array.from(this.calculatorResults.values()).filter(
+      result => result.assessmentId === assessmentId
+    );
+  }
+
+  async getPatientWithAssessment(patientId: string): Promise<PatientWithAssessment | undefined> {
+    const patient = this.patients.get(patientId);
+    if (!patient) return undefined;
+
+    const assessment = await this.getAssessmentByPatientId(patientId);
+    const calculatorResults = assessment 
+      ? await this.getCalculatorResultsByAssessmentId(assessment.id)
+      : [];
+
+    return {
+      ...patient,
+      assessment,
+      calculatorResults,
+    };
+  }
+
+  async generateATMISTReport(assessmentId: string): Promise<ATMISTData | undefined> {
+    const assessment = this.assessments.get(assessmentId);
+    if (!assessment) return undefined;
+
+    const patient = assessment.patientId ? this.patients.get(assessment.patientId) : undefined;
+    if (!patient) return undefined;
+
+    // Generate ATMIST report data
+    const currentTime = new Date();
+    const eta = new Date(currentTime.getTime() + 30 * 60000); // 30 mins from now
+
+    const triageLevelMap: Record<string, string> = {
+      'l1': 'L1 - Resuscitation (Red)',
+      'l2': 'L2 - Emergency (Red)', 
+      'l3': 'L3 - Urgent (Yellow)',
+      'l4': 'L4 - Early Care (Green)',
+      'l5': 'L5 - Routine (Green)',
+      'oscc': 'OSCC',
+      'decontamination': 'Decontamination',
+      'isolation': 'Isolation'
+    };
+
+    const genderText = patient.gender === 'male' ? 'male' : 'female';
+    
+    return {
+      age: `${patient.age}-year-old ${genderText} patient. Incident occurred at ${currentTime.toLocaleTimeString('en-MY', { hour12: false, hour: '2-digit', minute: '2-digit' })}, ETA to hospital ${eta.toLocaleTimeString('en-MY', { hour12: false, hour: '2-digit', minute: '2-digit' })}.`,
+      
+      trauma: assessment.majorTrauma 
+        ? `Traumatic presentation with major trauma. Primary complaint: ${assessment.primaryComplaint}. ${assessment.complaintDetails || ''}`
+        : `Non-traumatic presentation. Primary complaint: ${assessment.primaryComplaint}. ${assessment.complaintDetails || ''}`,
+      
+      mechanism: assessment.complaintDetails || `Patient presenting with ${assessment.primaryComplaint}. Detailed mechanism assessment pending.`,
+      
+      illness: `Patient conscious and ${assessment.alteredConsciousness ? 'with altered consciousness' : 'alert'}. ${assessment.severePain ? 'Experiencing severe pain.' : ''} ${assessment.majorTrauma ? 'Signs of trauma noted.' : 'No obvious trauma observed.'}`,
+      
+      symptoms: `Primary symptoms: ${assessment.primaryComplaint}${assessment.severePain ? ', severe pain' : ''}${assessment.breathingIssues ? ', breathing difficulties' : ''}${assessment.alteredConsciousness ? ', altered consciousness' : ''}`,
+      
+      vitals: [
+        assessment.systolic && assessment.diastolic ? `BP: ${assessment.systolic}/${assessment.diastolic} mmHg` : '',
+        assessment.pulse ? `HR: ${assessment.pulse} bpm` : '',
+        assessment.spo2 ? `SpO2: ${assessment.spo2}%${assessment.oxygenTherapy ? ' (on oxygen)' : ''}` : '',
+        assessment.respiratoryRate ? `RR: ${assessment.respiratoryRate} rpm` : '',
+        assessment.bloodGlucose ? `Blood Glucose: ${assessment.bloodGlucose} mmol/L` : ''
+      ].filter(Boolean).join(', '),
+      
+      treatment: [
+        assessment.ivFluids ? 'IV access established with fluid resuscitation' : '',
+        assessment.oxygenTherapy ? 'Oxygen therapy commenced' : '',
+        assessment.medications ? 'Medications administered as per protocol' : '',
+        assessment.immobilization ? 'Immobilization/splinting applied' : '',
+        assessment.woundCare ? 'Wound care and dressing applied' : '',
+        assessment.cpr ? 'CPR/resuscitation performed' : '',
+        assessment.managementDetails || ''
+      ].filter(Boolean).join('. ') + '.',
+      
+      triageLevel: triageLevelMap[assessment.triageLevel] || assessment.triageLevel,
+      destination: `Destination: ${assessment.destination}`
+    };
+  }
+}
+
+export const storage = new MemStorage();

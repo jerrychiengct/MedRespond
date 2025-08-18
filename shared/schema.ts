@@ -1,0 +1,100 @@
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, integer, boolean, timestamp, real } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const patients = pgTable("patients", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  icNumber: text("ic_number"),
+  age: integer("age").notNull(),
+  gender: text("gender").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const assessments = pgTable("assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  patientId: varchar("patient_id").references(() => patients.id),
+  primaryComplaint: text("primary_complaint").notNull(),
+  complaintDetails: text("complaint_details"),
+  
+  // Emergency parameters
+  airwayCompromise: boolean("airway_compromise").default(false),
+  breathingIssues: boolean("breathing_issues").default(false),
+  circulatoryShock: boolean("circulatory_shock").default(false),
+  alteredConsciousness: boolean("altered_consciousness").default(false),
+  majorTrauma: boolean("major_trauma").default(false),
+  severePain: boolean("severe_pain").default(false),
+  
+  // Vital signs
+  systolic: integer("systolic"),
+  diastolic: integer("diastolic"),
+  pulse: integer("pulse"),
+  spo2: integer("spo2"),
+  respiratoryRate: integer("respiratory_rate"),
+  bloodGlucose: real("blood_glucose"),
+  
+  // Management
+  ivFluids: boolean("iv_fluids").default(false),
+  oxygenTherapy: boolean("oxygen_therapy").default(false),
+  medications: boolean("medications").default(false),
+  immobilization: boolean("immobilization").default(false),
+  woundCare: boolean("wound_care").default(false),
+  cpr: boolean("cpr").default(false),
+  managementDetails: text("management_details"),
+  
+  // Triage
+  triageLevel: text("triage_level").notNull(),
+  destination: text("destination").notNull(),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const calculatorResults = pgTable("calculator_results", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  assessmentId: varchar("assessment_id").references(() => assessments.id),
+  calculatorType: text("calculator_type").notNull(),
+  results: text("results").notNull(), // JSON string
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPatientSchema = createInsertSchema(patients).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertAssessmentSchema = createInsertSchema(assessments).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertCalculatorResultSchema = createInsertSchema(calculatorResults).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertPatient = z.infer<typeof insertPatientSchema>;
+export type InsertAssessment = z.infer<typeof insertAssessmentSchema>;
+export type InsertCalculatorResult = z.infer<typeof insertCalculatorResultSchema>;
+
+export type Patient = typeof patients.$inferSelect;
+export type Assessment = typeof assessments.$inferSelect;
+export type CalculatorResult = typeof calculatorResults.$inferSelect;
+
+// Extended types for frontend
+export type PatientWithAssessment = Patient & {
+  assessment?: Assessment;
+  calculatorResults?: CalculatorResult[];
+};
+
+export type ATMISTData = {
+  age: string;
+  trauma: string;
+  mechanism: string;
+  illness: string;
+  symptoms: string;
+  vitals: string;
+  treatment: string;
+  triageLevel: string;
+  destination: string;
+};
