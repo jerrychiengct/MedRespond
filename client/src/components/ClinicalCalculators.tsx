@@ -160,7 +160,6 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
           );
         })}
       </div>
-
       {/* Glasgow Coma Scale Calculator */}
       {activeCalculator === 'gcs' && (
         <Card className="elevation-2">
@@ -246,7 +245,7 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
                 />
 
                 <div className="bg-medical-blue bg-opacity-10 p-4 rounded-lg border border-medical-blue border-opacity-20">
-                  <div className="text-center">
+                  <div className="text-center text-[#ffffff]">
                     <span className="text-sm text-gray-800 dark:text-gray-200">Total GCS Score</span>
                     <div className="text-3xl font-bold text-medical-blue dark:text-blue-400" data-testid="text-gcs-score">
                       {gcsScore}
@@ -277,7 +276,6 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
           </CardContent>
         </Card>
       )}
-
       {/* Pregnancy Calculator */}
       {activeCalculator === 'pregnancy' && (
         <Card className="elevation-2">
@@ -342,7 +340,6 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
           </CardContent>
         </Card>
       )}
-
       {/* NIHSS Calculator */}
       {activeCalculator === 'nihss' && (
         <Card className="elevation-2">
@@ -457,7 +454,6 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
           </CardContent>
         </Card>
       )}
-
       {/* Body Weight Calculator */}
       {activeCalculator === 'bodyweight' && (
         <Card className="elevation-2">
