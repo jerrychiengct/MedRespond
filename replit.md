@@ -1,8 +1,8 @@
-# Malaysian AMO Assistant
+# Malaysian EMTS Assist Tool
 
 ## Overview
 
-The Malaysian AMO Assistant is a pre-hospital emergency response application designed for Assistant Medical Officers (AMOs) in Malaysia. The system provides comprehensive patient assessment tools, clinical calculators, and automated ATMIST (Age, Trauma, Mechanism, Illness, Signs/Symptoms, Treatment) report generation for emergency medical services. Built as a full-stack web application with React frontend and Express backend, it streamlines emergency patient documentation and handover processes.
+The Malaysian EMTS Assist Tool is a pre-hospital emergency response application designed for Emergency Medical Technicians and Support staff (EMTS) in Malaysia. The system provides comprehensive patient assessment tools, clinical calculators, and automated ATMIST (Age, Trauma, Mechanism, Illness, Signs/Symptoms, Treatment) report generation for emergency medical services. Built as a full-stack web application with React frontend and Express backend, it streamlines emergency patient documentation and handover processes.
 
 ## User Preferences
 
