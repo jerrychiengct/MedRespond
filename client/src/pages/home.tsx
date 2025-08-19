@@ -19,14 +19,14 @@ export default function Home() {
       icon: 'assignment',
     },
     {
-      id: 'calculators' as const,
-      label: 'Clinical Calculators', 
-      icon: 'calculate',
-    },
-    {
       id: 'atmist' as const,
       label: 'ATMIST Report',
       icon: 'description',
+    },
+    {
+      id: 'calculators' as const,
+      label: 'Clinical Calculators', 
+      icon: 'calculate',
     },
   ];
 
