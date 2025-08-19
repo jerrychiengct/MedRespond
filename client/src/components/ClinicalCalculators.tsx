@@ -245,13 +245,13 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
                   )}
                 />
 
-                <div className="bg-medical-blue bg-opacity-10 p-4 rounded-lg">
+                <div className="bg-medical-blue bg-opacity-10 p-4 rounded-lg border border-medical-blue border-opacity-20">
                   <div className="text-center">
-                    <span className="text-sm text-gray-600">Total GCS Score</span>
-                    <div className="text-3xl font-bold text-medical-blue" data-testid="text-gcs-score">
+                    <span className="text-sm text-gray-800 dark:text-gray-200">Total GCS Score</span>
+                    <div className="text-3xl font-bold text-medical-blue dark:text-blue-400" data-testid="text-gcs-score">
                       {gcsScore}
                     </div>
-                    <span className="text-sm text-gray-600">/ 15</span>
+                    <span className="text-sm text-gray-800 dark:text-gray-200">/ 15</span>
                   </div>
                 </div>
 
@@ -305,15 +305,15 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
 
                 {pregnancyResults && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <span className="text-sm text-gray-600">Gestational Age</span>
-                      <div className="text-xl font-medium text-gray-900" data-testid="text-gestational-age">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                      <span className="text-sm text-gray-600 dark:text-gray-300">Gestational Age</span>
+                      <div className="text-xl font-medium text-gray-900 dark:text-gray-100" data-testid="text-gestational-age">
                         {pregnancyResults.gestationalAge}
                       </div>
                     </div>
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <span className="text-sm text-gray-600">Expected Due Date</span>
-                      <div className="text-xl font-medium text-gray-900" data-testid="text-due-date">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                      <span className="text-sm text-gray-600 dark:text-gray-300">Expected Due Date</span>
+                      <div className="text-xl font-medium text-gray-900 dark:text-gray-100" data-testid="text-due-date">
                         {pregnancyResults.dueDate}
                       </div>
                     </div>
@@ -423,13 +423,13 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
                   )}
                 />
 
-                <div className="bg-emergency-red bg-opacity-10 p-4 rounded-lg">
+                <div className="bg-emergency-red bg-opacity-10 p-4 rounded-lg border border-emergency-red border-opacity-20">
                   <div className="text-center">
-                    <span className="text-sm text-gray-600">NIHSS Score (Partial)</span>
-                    <div className="text-3xl font-bold text-emergency-red" data-testid="text-nihss-score">
+                    <span className="text-sm text-gray-800 dark:text-gray-200">NIHSS Score (Partial)</span>
+                    <div className="text-3xl font-bold text-emergency-red dark:text-red-400" data-testid="text-nihss-score">
                       {nihssScore}
                     </div>
-                    <span className="text-sm text-gray-600">/ 42</span>
+                    <span className="text-sm text-gray-800 dark:text-gray-200">/ 42</span>
                   </div>
                 </div>
 
@@ -533,15 +533,15 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
 
                 {bodyWeightResults && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <span className="text-sm text-gray-600">Ideal Body Weight</span>
-                      <div className="text-xl font-medium text-gray-900" data-testid="text-ideal-weight">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                      <span className="text-sm text-gray-600 dark:text-gray-300">Ideal Body Weight</span>
+                      <div className="text-xl font-medium text-gray-900 dark:text-gray-100" data-testid="text-ideal-weight">
                         {bodyWeightResults.idealWeight} kg
                       </div>
                     </div>
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <span className="text-sm text-gray-600">Adjusted Body Weight</span>
-                      <div className="text-xl font-medium text-gray-900" data-testid="text-adjusted-weight">
+                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                      <span className="text-sm text-gray-600 dark:text-gray-300">Adjusted Body Weight</span>
+                      <div className="text-xl font-medium text-gray-900 dark:text-gray-100" data-testid="text-adjusted-weight">
                         {bodyWeightResults.adjustedWeight} kg
                       </div>
                     </div>
