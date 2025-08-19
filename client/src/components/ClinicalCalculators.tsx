@@ -244,13 +244,13 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
                   )}
                 />
 
-                <div className="bg-medical-blue bg-opacity-10 p-4 rounded-lg border border-medical-blue border-opacity-20">
-                  <div className="text-center text-[#ffffff]">
-                    <span className="text-sm text-gray-800 dark:text-gray-200">Total GCS Score</span>
-                    <div className="text-3xl font-bold text-medical-blue dark:text-blue-400" data-testid="text-gcs-score">
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border-2 border-medical-blue shadow-sm">
+                  <div className="text-center">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Total GCS Score</span>
+                    <div className="text-4xl font-bold text-medical-blue dark:text-blue-400 my-2" data-testid="text-gcs-score">
                       {gcsScore}
                     </div>
-                    <span className="text-sm text-gray-800 dark:text-gray-200">/ 15</span>
+                    <span className="text-lg font-medium text-gray-700 dark:text-gray-300">/ 15</span>
                   </div>
                 </div>
 
@@ -420,13 +420,13 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
                   )}
                 />
 
-                <div className="bg-emergency-red bg-opacity-10 p-4 rounded-lg border border-emergency-red border-opacity-20">
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border-2 border-emergency-red shadow-sm">
                   <div className="text-center">
-                    <span className="text-sm text-gray-800 dark:text-gray-200">NIHSS Score (Partial)</span>
-                    <div className="text-3xl font-bold text-emergency-red dark:text-red-400" data-testid="text-nihss-score">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">NIHSS Score (Partial)</span>
+                    <div className="text-4xl font-bold text-emergency-red dark:text-red-400 my-2" data-testid="text-nihss-score">
                       {nihssScore}
                     </div>
-                    <span className="text-sm text-gray-800 dark:text-gray-200">/ 42</span>
+                    <span className="text-lg font-medium text-gray-700 dark:text-gray-300">/ 42</span>
                   </div>
                 </div>
 
