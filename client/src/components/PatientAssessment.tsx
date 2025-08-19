@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, queryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
@@ -17,7 +17,7 @@ import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity } from 'lucide-
 
 const patientAssessmentSchema = z.object({
   // Patient demographics
-  name: z.string().min(1, "Patient name is required"),
+  name: z.string().optional(),
   icNumber: z.string().optional(),
   age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic"),
   gender: z.enum(['male', 'female']),
@@ -166,7 +166,7 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       }
       const timeout = setTimeout(() => {
         const data = form.getValues();
-        if (data.name && data.age && data.primaryComplaint && data.triageLevel && data.destination) {
+        if (data.age && data.primaryComplaint && data.triageLevel && data.destination) {
           saveMutation.mutate(data);
         }
       }, 3000);
@@ -227,7 +227,7 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name *</FormLabel>
+                  <FormLabel>Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="Enter patient name" data-testid="input-name" {...field} />
                   </FormControl>
