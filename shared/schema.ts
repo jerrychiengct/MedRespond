@@ -18,6 +18,16 @@ export const assessments = pgTable("assessments", {
   primaryComplaint: text("primary_complaint").notNull(),
   complaintDetails: text("complaint_details"),
   
+  // Structured symptom details
+  symptom1: text("symptom1"),
+  symptom1Duration: text("symptom1_duration"),
+  symptom2: text("symptom2"),
+  symptom2Duration: text("symptom2_duration"),
+  symptom3: text("symptom3"),
+  symptom3Duration: text("symptom3_duration"),
+  symptom4: text("symptom4"),
+  symptom4Duration: text("symptom4_duration"),
+  
   // Past medical history
   hypertension: boolean("hypertension").default(false),
   diabetesType1: boolean("diabetes_type1").default(false),

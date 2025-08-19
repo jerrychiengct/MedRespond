@@ -47,6 +47,16 @@ const patientAssessmentSchema = z.object({
   primaryComplaint: z.string().min(1, "Primary complaint is required"),
   complaintDetails: z.string().optional(),
   
+  // Structured symptom details
+  symptom1: z.string().optional(),
+  symptom1Duration: z.string().optional(),
+  symptom2: z.string().optional(),
+  symptom2Duration: z.string().optional(),
+  symptom3: z.string().optional(),
+  symptom3Duration: z.string().optional(),
+  symptom4: z.string().optional(),
+  symptom4Duration: z.string().optional(),
+  
   // Emergency parameters
   airwayCompromise: z.boolean().default(false),
   breathingIssues: z.boolean().default(false), 
@@ -116,6 +126,14 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       otherMedicalHistory: "",
       primaryComplaint: "",
       complaintDetails: "",
+      symptom1: "",
+      symptom1Duration: "",
+      symptom2: "",
+      symptom2Duration: "",
+      symptom3: "",
+      symptom3Duration: "",
+      symptom4: "",
+      symptom4Duration: "",
       airwayCompromise: false,
       breathingIssues: false,
       circulatoryShock: false,
@@ -146,6 +164,14 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       const assessmentData = {
         primaryComplaint: data.primaryComplaint,
         complaintDetails: data.complaintDetails,
+        symptom1: data.symptom1,
+        symptom1Duration: data.symptom1Duration,
+        symptom2: data.symptom2,
+        symptom2Duration: data.symptom2Duration,
+        symptom3: data.symptom3,
+        symptom3Duration: data.symptom3Duration,
+        symptom4: data.symptom4,
+        symptom4Duration: data.symptom4Duration,
         hypertension: data.hypertension,
         diabetesType1: data.diabetesType1,
         diabetesType2: data.diabetesType2,
@@ -715,22 +741,176 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="complaintDetails"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Additional Details</FormLabel>
-                  <FormControl>
-                    <Textarea 
-                      placeholder="Describe symptoms, onset, duration..." 
-                      data-testid="textarea-complaint-details"
-                      {...field} 
+            <div className="space-y-4">
+              <div>
+                <FormLabel className="text-base font-semibold">Symptom Details</FormLabel>
+                <p className="text-sm text-gray-600 mb-3">Please specify individual symptoms and their duration for clearer ATMIST reporting</p>
+                
+                <div className="space-y-3">
+                  {/* Symptom 1 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <FormField
+                      control={form.control}
+                      name="symptom1"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Symptom 1</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Chest pain, Shortness of breath"
+                              data-testid="input-symptom1"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
                     />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
+                    <FormField
+                      control={form.control}
+                      name="symptom1Duration"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Duration</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., 2 hours, Since yesterday"
+                              data-testid="input-symptom1-duration"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Symptom 2 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <FormField
+                      control={form.control}
+                      name="symptom2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Symptom 2</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Nausea, Dizziness"
+                              data-testid="input-symptom2"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="symptom2Duration"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Duration</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., 30 minutes, Since morning"
+                              data-testid="input-symptom2-duration"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Symptom 3 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <FormField
+                      control={form.control}
+                      name="symptom3"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Symptom 3</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Fatigue, Headache"
+                              data-testid="input-symptom3"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="symptom3Duration"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Duration</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., 1 week, Intermittent"
+                              data-testid="input-symptom3-duration"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Symptom 4 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <FormField
+                      control={form.control}
+                      name="symptom4"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Symptom 4</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., Fever, Sweating"
+                              data-testid="input-symptom4"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="symptom4Duration"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Duration</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="e.g., 3 days, Ongoing"
+                              data-testid="input-symptom4-duration"
+                              {...field}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <FormField
+                control={form.control}
+                name="complaintDetails"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Additional Details</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Any additional context, triggers, or relevant information..." 
+                        className="min-h-[80px]"
+                        data-testid="textarea-complaint-details"
+                        {...field} 
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+            </div>
           </CardContent>
         </Card>
 

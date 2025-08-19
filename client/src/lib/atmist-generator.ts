@@ -85,13 +85,46 @@ export function generateATMISTReport(patient: Patient, assessment: Assessment): 
     assessment.severePain ? 'Experiencing severe pain.' : ''
   } ${assessment.majorTrauma ? 'Signs of trauma noted.' : 'No obvious trauma observed.'}${medicalHistory}`;
 
-  // Signs/Symptoms
-  const symptoms = [
-    `Primary symptoms: ${assessment.primaryComplaint}`,
-    assessment.severePain ? 'severe pain' : '',
-    assessment.breathingIssues ? 'breathing difficulties' : '',
-    assessment.alteredConsciousness ? 'altered consciousness' : ''
-  ].filter(Boolean).join(', ');
+  // Signs/Symptoms - structured format
+  const generateStructuredSymptoms = (assessment: Assessment): string => {
+    const structuredSymptoms = [];
+    
+    // Add structured symptoms with duration
+    if (assessment.symptom1 && assessment.symptom1.trim()) {
+      const duration = assessment.symptom1Duration ? ` (${assessment.symptom1Duration})` : '';
+      structuredSymptoms.push(`${assessment.symptom1}${duration}`);
+    }
+    
+    if (assessment.symptom2 && assessment.symptom2.trim()) {
+      const duration = assessment.symptom2Duration ? ` (${assessment.symptom2Duration})` : '';
+      structuredSymptoms.push(`${assessment.symptom2}${duration}`);
+    }
+    
+    if (assessment.symptom3 && assessment.symptom3.trim()) {
+      const duration = assessment.symptom3Duration ? ` (${assessment.symptom3Duration})` : '';
+      structuredSymptoms.push(`${assessment.symptom3}${duration}`);
+    }
+    
+    if (assessment.symptom4 && assessment.symptom4.trim()) {
+      const duration = assessment.symptom4Duration ? ` (${assessment.symptom4Duration})` : '';
+      structuredSymptoms.push(`${assessment.symptom4}${duration}`);
+    }
+    
+    // Add emergency parameters
+    const emergencySymptoms = [];
+    if (assessment.severePain) emergencySymptoms.push('severe pain');
+    if (assessment.breathingIssues) emergencySymptoms.push('breathing difficulties');
+    if (assessment.alteredConsciousness) emergencySymptoms.push('altered consciousness');
+    
+    // Combine structured symptoms with emergency parameters
+    const allSymptoms = [...structuredSymptoms, ...emergencySymptoms];
+    
+    return allSymptoms.length > 0 
+      ? `Primary complaint: ${assessment.primaryComplaint}. Symptoms: ${allSymptoms.join(', ')}`
+      : `Primary symptoms: ${assessment.primaryComplaint}`;
+  };
+
+  const symptoms = generateStructuredSymptoms(assessment);
 
   // Vital Signs
   const vitals = [
