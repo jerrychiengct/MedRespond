@@ -22,6 +22,27 @@ const patientAssessmentSchema = z.object({
   age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic"),
   gender: z.enum(['male', 'female']),
   
+  // Past medical history
+  hypertension: z.boolean().default(false),
+  diabetesType1: z.boolean().default(false),
+  diabetesType2: z.boolean().default(false),
+  dyslipidemia: z.boolean().default(false),
+  bronchialAsthma: z.boolean().default(false),
+  ischemicHeartDisease: z.boolean().default(false),
+  tripleVesselDisease: z.boolean().default(false),
+  cancer: z.boolean().default(false),
+  hyperthyroidism: z.boolean().default(false),
+  heartFailure: z.boolean().default(false),
+  chronicKidneyDisease: z.boolean().default(false),
+  endStageRenalFailure: z.boolean().default(false),
+  stroke: z.boolean().default(false),
+  epilepsy: z.boolean().default(false),
+  chronicObstructivePulmonaryDisease: z.boolean().default(false),
+  atrialpFibrillation: z.boolean().default(false),
+  hepatitis: z.boolean().default(false),
+  tuberculosis: z.boolean().default(false),
+  otherMedicalHistory: z.string().optional(),
+  
   // Presenting complaint
   primaryComplaint: z.string().min(1, "Primary complaint is required"),
   complaintDetails: z.string().optional(),
@@ -74,6 +95,25 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       icNumber: "",
       age: 0,
       gender: 'male',
+      hypertension: false,
+      diabetesType1: false,
+      diabetesType2: false,
+      dyslipidemia: false,
+      bronchialAsthma: false,
+      ischemicHeartDisease: false,
+      tripleVesselDisease: false,
+      cancer: false,
+      hyperthyroidism: false,
+      heartFailure: false,
+      chronicKidneyDisease: false,
+      endStageRenalFailure: false,
+      stroke: false,
+      epilepsy: false,
+      chronicObstructivePulmonaryDisease: false,
+      atrialpFibrillation: false,
+      hepatitis: false,
+      tuberculosis: false,
+      otherMedicalHistory: "",
       primaryComplaint: "",
       complaintDetails: "",
       airwayCompromise: false,
@@ -106,6 +146,25 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       const assessmentData = {
         primaryComplaint: data.primaryComplaint,
         complaintDetails: data.complaintDetails,
+        hypertension: data.hypertension,
+        diabetesType1: data.diabetesType1,
+        diabetesType2: data.diabetesType2,
+        dyslipidemia: data.dyslipidemia,
+        bronchialAsthma: data.bronchialAsthma,
+        ischemicHeartDisease: data.ischemicHeartDisease,
+        tripleVesselDisease: data.tripleVesselDisease,
+        cancer: data.cancer,
+        hyperthyroidism: data.hyperthyroidism,
+        heartFailure: data.heartFailure,
+        chronicKidneyDisease: data.chronicKidneyDisease,
+        endStageRenalFailure: data.endStageRenalFailure,
+        stroke: data.stroke,
+        epilepsy: data.epilepsy,
+        chronicObstructivePulmonaryDisease: data.chronicObstructivePulmonaryDisease,
+        atrialpFibrillation: data.atrialpFibrillation,
+        hepatitis: data.hepatitis,
+        tuberculosis: data.tuberculosis,
+        otherMedicalHistory: data.otherMedicalHistory,
         airwayCompromise: data.airwayCompromise,
         breathingIssues: data.breathingIssues,
         circulatoryShock: data.circulatoryShock,
@@ -281,6 +340,343 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
                       <SelectItem value="female">Female</SelectItem>
                     </SelectContent>
                   </Select>
+                </FormItem>
+              )}
+            />
+          </CardContent>
+        </Card>
+
+        {/* Past Medical History */}
+        <Card className="elevation-2">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Heart className="h-5 w-5 text-medical-blue" />
+              <span>Past Medical History</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <FormField
+                control={form.control}
+                name="hypertension"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-hypertension"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Hypertension</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="diabetesType1"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-diabetes-type1"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Diabetes Type 1</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="diabetesType2"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-diabetes-type2"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Diabetes Type 2</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="dyslipidemia"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-dyslipidemia"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Dyslipidemia</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="bronchialAsthma"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-bronchial-asthma"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Bronchial Asthma</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="ischemicHeartDisease"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-ischemic-heart-disease"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Ischemic Heart Disease</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="tripleVesselDisease"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-triple-vessel-disease"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Triple Vessel Disease</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="cancer"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-cancer"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Cancer</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="hyperthyroidism"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-hyperthyroidism"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Hyperthyroidism</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="heartFailure"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-heart-failure"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Heart Failure</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="chronicKidneyDisease"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-chronic-kidney-disease"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Chronic Kidney Disease</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="endStageRenalFailure"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-end-stage-renal-failure"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">End Stage Renal Failure</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="stroke"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-stroke"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Stroke</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="epilepsy"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-epilepsy"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Epilepsy</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="chronicObstructivePulmonaryDisease"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-copd"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">COPD</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="atrialpFibrillation"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-atrial-fibrillation"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Atrial Fibrillation</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="hepatitis"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-hepatitis"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Hepatitis</FormLabel>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="tuberculosis"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        data-testid="checkbox-tuberculosis"
+                      />
+                    </FormControl>
+                    <FormLabel className="font-normal text-sm">Tuberculosis</FormLabel>
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="otherMedicalHistory"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Other Medical History</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Please specify any other relevant medical conditions..."
+                      className="min-h-[100px]"
+                      data-testid="textarea-other-medical-history"
+                      {...field}
+                    />
+                  </FormControl>
                 </FormItem>
               )}
             />

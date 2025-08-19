@@ -49,10 +49,41 @@ export function generateATMISTReport(patient: Patient, assessment: Assessment): 
   const mechanism = assessment.complaintDetails || 
     `Patient presenting with ${assessment.primaryComplaint}. Detailed mechanism assessment pending.`;
 
+  // Generate medical history
+  const generateMedicalHistory = (assessment: Assessment): string => {
+    const conditions = [];
+    
+    if (assessment.hypertension) conditions.push("Hypertension");
+    if (assessment.diabetesType1) conditions.push("Diabetes Type 1");
+    if (assessment.diabetesType2) conditions.push("Diabetes Type 2");
+    if (assessment.dyslipidemia) conditions.push("Dyslipidemia");
+    if (assessment.bronchialAsthma) conditions.push("Bronchial Asthma");
+    if (assessment.ischemicHeartDisease) conditions.push("Ischemic Heart Disease");
+    if (assessment.tripleVesselDisease) conditions.push("Triple Vessel Disease");
+    if (assessment.cancer) conditions.push("Cancer");
+    if (assessment.hyperthyroidism) conditions.push("Hyperthyroidism");
+    if (assessment.heartFailure) conditions.push("Heart Failure");
+    if (assessment.chronicKidneyDisease) conditions.push("Chronic Kidney Disease");
+    if (assessment.endStageRenalFailure) conditions.push("End Stage Renal Failure");
+    if (assessment.stroke) conditions.push("Stroke");
+    if (assessment.epilepsy) conditions.push("Epilepsy");
+    if (assessment.chronicObstructivePulmonaryDisease) conditions.push("COPD");
+    if (assessment.atrialpFibrillation) conditions.push("Atrial Fibrillation");
+    if (assessment.hepatitis) conditions.push("Hepatitis");
+    if (assessment.tuberculosis) conditions.push("Tuberculosis");
+    
+    if (assessment.otherMedicalHistory && assessment.otherMedicalHistory.trim()) {
+      conditions.push(assessment.otherMedicalHistory.trim());
+    }
+    
+    return conditions.length > 0 ? ` Past medical history: ${conditions.join(", ")}.` : '';
+  };
+
   // Illness/Injury Pattern
+  const medicalHistory = generateMedicalHistory(assessment);
   const illness = `Patient conscious and ${assessment.alteredConsciousness ? 'with altered consciousness' : 'alert'}. ${
     assessment.severePain ? 'Experiencing severe pain.' : ''
-  } ${assessment.majorTrauma ? 'Signs of trauma noted.' : 'No obvious trauma observed.'}`;
+  } ${assessment.majorTrauma ? 'Signs of trauma noted.' : 'No obvious trauma observed.'}${medicalHistory}`;
 
   // Signs/Symptoms
   const symptoms = [

@@ -18,6 +18,27 @@ export const assessments = pgTable("assessments", {
   primaryComplaint: text("primary_complaint").notNull(),
   complaintDetails: text("complaint_details"),
   
+  // Past medical history
+  hypertension: boolean("hypertension").default(false),
+  diabetesType1: boolean("diabetes_type1").default(false),
+  diabetesType2: boolean("diabetes_type2").default(false),
+  dyslipidemia: boolean("dyslipidemia").default(false),
+  bronchialAsthma: boolean("bronchial_asthma").default(false),
+  ischemicHeartDisease: boolean("ischemic_heart_disease").default(false),
+  tripleVesselDisease: boolean("triple_vessel_disease").default(false),
+  cancer: boolean("cancer").default(false),
+  hyperthyroidism: boolean("hyperthyroidism").default(false),
+  heartFailure: boolean("heart_failure").default(false),
+  chronicKidneyDisease: boolean("chronic_kidney_disease").default(false),
+  endStageRenalFailure: boolean("end_stage_renal_failure").default(false),
+  stroke: boolean("stroke").default(false),
+  epilepsy: boolean("epilepsy").default(false),
+  chronicObstructivePulmonaryDisease: boolean("chronic_obstructive_pulmonary_disease").default(false),
+  atrialpFibrillation: boolean("atrial_fibrillation").default(false),
+  hepatitis: boolean("hepatitis").default(false),
+  tuberculosis: boolean("tuberculosis").default(false),
+  otherMedicalHistory: text("other_medical_history"),
+  
   // Emergency parameters
   airwayCompromise: boolean("airway_compromise").default(false),
   breathingIssues: boolean("breathing_issues").default(false),
