@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { calculateGCS, calculatePregnancyAge, calculateNIHSS, calculateBodyWeights } from '@/lib/medical-calculations';
+import { calculateGCS, calculatePregnancyAge, calculateBEFAST, calculateBodyWeights } from '@/lib/medical-calculations';
 import { Brain, Baby, Zap, Weight } from 'lucide-react';
 
 interface ClinicalCalculatorsProps {
@@ -27,10 +27,13 @@ const pregnancySchema = z.object({
   lmp: z.string().min(1, "Last menstrual period is required"),
 });
 
-const nihssSchema = z.object({
-  consciousness: z.number().min(0).max(3),
-  gaze: z.number().min(0).max(2),
-  facialPalsy: z.number().min(0).max(3),
+const befastSchema = z.object({
+  balance: z.boolean().default(false),
+  eyes: z.boolean().default(false),
+  face: z.boolean().default(false),
+  arms: z.boolean().default(false),
+  speech: z.boolean().default(false),
+  time: z.boolean().default(false),
 });
 
 const bodyWeightSchema = z.object({
@@ -72,17 +75,21 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
     setPregnancyResults(results);
   };
 
-  // NIHSS Calculator
-  const nihssForm = useForm<z.infer<typeof nihssSchema>>({
-    resolver: zodResolver(nihssSchema),
-    defaultValues: { consciousness: 0, gaze: 0, facialPalsy: 0 },
+  // BEFAST Calculator
+  const befastForm = useForm<z.infer<typeof befastSchema>>({
+    resolver: zodResolver(befastSchema),
+    defaultValues: { balance: false, eyes: false, face: false, arms: false, speech: false, time: false },
   });
 
-  const [nihssScore, setNihssScore] = useState(0);
+  const [befastResults, setBefastResults] = useState<{
+    score: number;
+    interpretation: string;
+    urgency: 'low' | 'moderate' | 'high';
+  } | null>(null);
 
-  const handleNIHSSCalculation = (data: z.infer<typeof nihssSchema>) => {
-    const score = calculateNIHSS(data.consciousness, data.gaze, data.facialPalsy);
-    setNihssScore(score);
+  const handleBEFASTCalculation = (data: z.infer<typeof befastSchema>) => {
+    const results = calculateBEFAST(data.balance, data.eyes, data.face, data.arms, data.speech, data.time);
+    setBefastResults(results);
   };
 
   // Body Weight Calculator
@@ -134,7 +141,7 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
   const calculators = [
     { id: 'gcs', label: 'Glasgow Coma Scale', icon: Brain },
     { id: 'pregnancy', label: 'Pregnancy Calculator', icon: Baby },
-    { id: 'nihss', label: 'NIH Stroke Scale', icon: Zap },
+    { id: 'befast', label: 'BEFAST Assessment', icon: Zap },
     { id: 'bodyweight', label: 'Body Weight Calculator', icon: Weight },
   ];
 
@@ -340,111 +347,194 @@ export default function ClinicalCalculators({ assessmentId }: ClinicalCalculator
           </CardContent>
         </Card>
       )}
-      {/* NIHSS Calculator */}
-      {activeCalculator === 'nihss' && (
+      {/* BEFAST Calculator */}
+      {activeCalculator === 'befast' && (
         <Card className="elevation-2">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <Zap className="h-5 w-5" />
-              <span>NIH Stroke Scale (NIHSS)</span>
+              <span>BEFAST Stroke Quick Assessment</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <Form {...nihssForm}>
-              <form onSubmit={nihssForm.handleSubmit(handleNIHSSCalculation)} className="space-y-4">
-                <FormField
-                  control={nihssForm.control}
-                  name="consciousness"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Level of Consciousness</FormLabel>
-                      <Select onValueChange={(value) => field.onChange(parseInt(value))}>
+            <Form {...befastForm}>
+              <form onSubmit={befastForm.handleSubmit(handleBEFASTCalculation)} className="space-y-4">
+                <div className="space-y-4">
+                  <FormField
+                    control={befastForm.control}
+                    name="balance"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
                         <FormControl>
-                          <SelectTrigger data-testid="select-consciousness">
-                            <SelectValue placeholder="Select level" />
-                          </SelectTrigger>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-balance"
+                          />
                         </FormControl>
-                        <SelectContent>
-                          <SelectItem value="0">Alert (0)</SelectItem>
-                          <SelectItem value="1">Not alert but arousable (1)</SelectItem>
-                          <SelectItem value="2">Not alert, requires repeated stimulation (2)</SelectItem>
-                          <SelectItem value="3">Responds only with reflex (3)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>B</strong>alance - Loss of balance, dizziness, coordination, or sudden fall
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
 
-                <FormField
-                  control={nihssForm.control}
-                  name="gaze"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Best Gaze</FormLabel>
-                      <Select onValueChange={(value) => field.onChange(parseInt(value))}>
+                  <FormField
+                    control={befastForm.control}
+                    name="eyes"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
                         <FormControl>
-                          <SelectTrigger data-testid="select-gaze">
-                            <SelectValue placeholder="Select response" />
-                          </SelectTrigger>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-eyes"
+                          />
                         </FormControl>
-                        <SelectContent>
-                          <SelectItem value="0">Normal (0)</SelectItem>
-                          <SelectItem value="1">Partial gaze palsy (1)</SelectItem>
-                          <SelectItem value="2">Forced deviation (2)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>E</strong>yes - Sudden vision loss or changes (double vision, partial loss)
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
 
-                <FormField
-                  control={nihssForm.control}
-                  name="facialPalsy"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Facial Palsy</FormLabel>
-                      <Select onValueChange={(value) => field.onChange(parseInt(value))}>
+                  <FormField
+                    control={befastForm.control}
+                    name="face"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
                         <FormControl>
-                          <SelectTrigger data-testid="select-facial-palsy">
-                            <SelectValue placeholder="Select response" />
-                          </SelectTrigger>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-face"
+                          />
                         </FormControl>
-                        <SelectContent>
-                          <SelectItem value="0">Normal (0)</SelectItem>
-                          <SelectItem value="1">Minor paralysis (1)</SelectItem>
-                          <SelectItem value="2">Partial paralysis (2)</SelectItem>
-                          <SelectItem value="3">Complete paralysis (3)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>F</strong>ace - Facial drooping (ask patient to smile)
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
 
-                <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border-2 border-emergency-red shadow-sm">
-                  <div className="text-center">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">NIHSS Score (Partial)</span>
-                    <div className="text-4xl font-bold text-emergency-red dark:text-red-400 my-2" data-testid="text-nihss-score">
-                      {nihssScore}
-                    </div>
-                    <span className="text-lg font-medium text-gray-700 dark:text-gray-300">/ 42</span>
-                  </div>
+                  <FormField
+                    control={befastForm.control}
+                    name="arms"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
+                        <FormControl>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-arms"
+                          />
+                        </FormControl>
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>A</strong>rms - Arm weakness or numbness (arm drift test)
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={befastForm.control}
+                    name="speech"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
+                        <FormControl>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-speech"
+                          />
+                        </FormControl>
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>S</strong>peech - Slurred speech or difficulty understanding
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={befastForm.control}
+                    name="time"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center space-x-3 space-y-0">
+                        <FormControl>
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            checked={field.value}
+                            onChange={field.onChange}
+                            data-testid="checkbox-time"
+                          />
+                        </FormControl>
+                        <div className="flex-1">
+                          <FormLabel className="text-sm font-medium">
+                            <strong>T</strong>ime - Time is critical (symptoms onset noted)
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
-                <p className="text-xs text-gray-500">*This is a simplified version. Full assessment includes all 11 items.</p>
+                {befastResults && (
+                  <div className={`p-6 rounded-lg border-2 shadow-sm ${
+                    befastResults.urgency === 'high' ? 'bg-red-50 border-red-500 dark:bg-red-900/20' :
+                    befastResults.urgency === 'moderate' ? 'bg-yellow-50 border-yellow-500 dark:bg-yellow-900/20' :
+                    'bg-green-50 border-green-500 dark:bg-green-900/20'
+                  }`}>
+                    <div className="text-center">
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">BEFAST Score</span>
+                      <div className={`text-4xl font-bold my-2 ${
+                        befastResults.urgency === 'high' ? 'text-red-600 dark:text-red-400' :
+                        befastResults.urgency === 'moderate' ? 'text-yellow-600 dark:text-yellow-400' :
+                        'text-green-600 dark:text-green-400'
+                      }`} data-testid="text-befast-score">
+                        {befastResults.score}
+                      </div>
+                      <span className="text-lg font-medium text-gray-700 dark:text-gray-300">/ 6</span>
+                      <div className="mt-2 text-sm font-medium" data-testid="text-befast-interpretation">
+                        {befastResults.interpretation}
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex space-x-2">
-                  <Button type="submit" className="flex-1" data-testid="button-calculate-nihss">
-                    Calculate NIHSS
+                  <Button type="submit" className="flex-1" data-testid="button-calculate-befast">
+                    Assess BEFAST
                   </Button>
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => saveResultMutation.mutate({
-                      calculatorType: 'nihss',
-                      results: { score: nihssScore, ...nihssForm.getValues() }
+                    onClick={() => befastResults && saveResultMutation.mutate({
+                      calculatorType: 'befast',
+                      results: { ...befastResults, ...befastForm.getValues() }
                     })}
-                    disabled={saveResultMutation.isPending || !assessmentId}
-                    data-testid="button-save-nihss"
+                    disabled={saveResultMutation.isPending || !assessmentId || !befastResults}
+                    data-testid="button-save-befast"
                   >
                     Save Result
                   </Button>

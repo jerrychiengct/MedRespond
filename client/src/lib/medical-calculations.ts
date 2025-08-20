@@ -29,9 +29,36 @@ export function calculatePregnancyAge(lmpDate: Date): { gestationalAge: string; 
   };
 }
 
-// NIH Stroke Scale Calculator (simplified version with 3 components)
-export function calculateNIHSS(consciousness: number, gaze: number, facialPalsy: number): number {
-  return consciousness + gaze + facialPalsy;
+// BEFAST Stroke Quick Assessment
+export function calculateBEFAST(balance: boolean, eyes: boolean, face: boolean, arms: boolean, speech: boolean, time: boolean): {
+  score: number;
+  interpretation: string;
+  urgency: 'low' | 'moderate' | 'high';
+} {
+  const score = [balance, eyes, face, arms, speech, time].filter(Boolean).length;
+  
+  let interpretation: string;
+  let urgency: 'low' | 'moderate' | 'high';
+  
+  if (score === 0) {
+    interpretation = "No stroke signs detected";
+    urgency = 'low';
+  } else if (score === 1) {
+    interpretation = "Single stroke sign present - monitor closely";
+    urgency = 'moderate';
+  } else if (score >= 2) {
+    interpretation = "Multiple stroke signs - HIGH PRIORITY for immediate evaluation";
+    urgency = 'high';
+  } else {
+    interpretation = "Assessment incomplete";
+    urgency = 'low';
+  }
+  
+  return {
+    score,
+    interpretation,
+    urgency
+  };
 }
 
 // Body Weight Calculators
