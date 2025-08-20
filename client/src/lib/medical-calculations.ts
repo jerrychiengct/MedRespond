@@ -29,6 +29,48 @@ export function calculatePregnancyAge(lmpDate: Date): { gestationalAge: string; 
   };
 }
 
+// Drug Dosage Calculator
+export function calculateDrugDosage(
+  drug: any,
+  weight: number,
+  age: number,
+  indication: string,
+  route: string
+): {
+  calculatedDose: string;
+  frequency: string;
+  maxDaily: string;
+  route: string;
+  patientCategory: string;
+} {
+  const isAdult = age >= 18;
+  const dosing = isAdult ? drug.dosing.adult : drug.dosing.pediatric;
+  
+  let calculatedDose = dosing.dose;
+  
+  // Calculate weight-based dosing for pediatric patients
+  if (!isAdult && dosing.dose.includes('mg/kg')) {
+    const baseValue = parseFloat(dosing.dose.match(/(\d+(?:\.\d+)?)/)?.[1] || '0');
+    const calculatedValue = (baseValue * weight).toFixed(1);
+    calculatedDose = `${calculatedValue}mg`;
+  }
+  
+  // Calculate weight-based dosing for adult patients if dose contains mg/kg
+  if (isAdult && dosing.dose.includes('mg/kg')) {
+    const baseValue = parseFloat(dosing.dose.match(/(\d+(?:\.\d+)?)/)?.[1] || '0');
+    const calculatedValue = (baseValue * weight).toFixed(1);
+    calculatedDose = `${calculatedValue}mg`;
+  }
+  
+  return {
+    calculatedDose,
+    frequency: dosing.frequency,
+    maxDaily: dosing.maxDaily,
+    route,
+    patientCategory: isAdult ? 'Adult' : 'Pediatric'
+  };
+}
+
 // Body Weight Calculators
 export function calculateBodyWeights(height: number, actualWeight: number, gender: 'male' | 'female'): {
   idealWeight: number;

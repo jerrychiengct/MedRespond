@@ -34,6 +34,7 @@ Preferred communication style: Simple, everyday language.
 ### Component Architecture
 - **Patient Assessment**: Comprehensive form-based patient evaluation with real-time validation
 - **Clinical Calculators**: Specialized medical calculation tools (GCS, pregnancy age, body weight calculations)
+- **Drug Dosage Calculator**: KKM formulary-based medication dosing calculator for Category C medications authorized for paramedical staff
 - **ATMIST Report Generator**: Automated handover report creation following standard emergency medical protocols
 - **Shared UI Components**: Reusable component library based on Radix UI primitives
 
