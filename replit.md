@@ -33,7 +33,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Component Architecture
 - **Patient Assessment**: Comprehensive form-based patient evaluation with real-time validation
-- **Clinical Calculators**: Specialized medical calculation tools (GCS, pregnancy age, BEFAST stroke assessment, body weight calculations)
+- **Clinical Calculators**: Specialized medical calculation tools (GCS, pregnancy age, body weight calculations)
 - **ATMIST Report Generator**: Automated handover report creation following standard emergency medical protocols
 - **Shared UI Components**: Reusable component library based on Radix UI primitives
 
