@@ -33,6 +33,8 @@ export class MemStorage implements IStorage {
       ...insertPatient,
       id,
       createdAt: new Date(),
+      name: insertPatient.name || null,
+      icNumber: insertPatient.icNumber || null,
     };
     this.patients.set(id, patient);
     return patient;
@@ -57,6 +59,18 @@ export class MemStorage implements IStorage {
       ...insertAssessment,
       id,
       createdAt: new Date(),
+      patientId: insertAssessment.patientId || null,
+      complaintDetails: insertAssessment.complaintDetails || null,
+      symptom1: insertAssessment.symptom1 || null,
+      symptom1Duration: insertAssessment.symptom1Duration || null,
+      symptom2: insertAssessment.symptom2 || null,
+      symptom2Duration: insertAssessment.symptom2Duration || null,
+      symptom3: insertAssessment.symptom3 || null,
+      symptom3Duration: insertAssessment.symptom3Duration || null,
+      symptom4: insertAssessment.symptom4 || null,
+      symptom4Duration: insertAssessment.symptom4Duration || null,
+      otherMedicalHistory: insertAssessment.otherMedicalHistory || null,
+      managementDetails: insertAssessment.managementDetails || null,
     };
     this.assessments.set(id, assessment);
     return assessment;
@@ -87,6 +101,7 @@ export class MemStorage implements IStorage {
       ...insertResult,
       id,
       createdAt: new Date(),
+      assessmentId: insertResult.assessmentId || null,
     };
     this.calculatorResults.set(id, result);
     return result;
