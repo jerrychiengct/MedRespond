@@ -33,8 +33,6 @@ export class MemStorage implements IStorage {
       ...insertPatient,
       id,
       createdAt: new Date(),
-      name: insertPatient.name || null,
-      icNumber: insertPatient.icNumber || null,
     };
     this.patients.set(id, patient);
     return patient;
@@ -71,6 +69,44 @@ export class MemStorage implements IStorage {
       symptom4Duration: insertAssessment.symptom4Duration || null,
       otherMedicalHistory: insertAssessment.otherMedicalHistory || null,
       managementDetails: insertAssessment.managementDetails || null,
+      // Handle boolean fields with proper defaults
+      hypertension: insertAssessment.hypertension ?? false,
+      diabetesType1: insertAssessment.diabetesType1 ?? false,
+      diabetesType2: insertAssessment.diabetesType2 ?? false,
+      dyslipidemia: insertAssessment.dyslipidemia ?? false,
+      bronchialAsthma: insertAssessment.bronchialAsthma ?? false,
+      ischemicHeartDisease: insertAssessment.ischemicHeartDisease ?? false,
+      tripleVesselDisease: insertAssessment.tripleVesselDisease ?? false,
+      cancer: insertAssessment.cancer ?? false,
+      hyperthyroidism: insertAssessment.hyperthyroidism ?? false,
+      heartFailure: insertAssessment.heartFailure ?? false,
+      chronicKidneyDisease: insertAssessment.chronicKidneyDisease ?? false,
+      endStageRenalFailure: insertAssessment.endStageRenalFailure ?? false,
+      stroke: insertAssessment.stroke ?? false,
+      epilepsy: insertAssessment.epilepsy ?? false,
+      chronicObstructivePulmonaryDisease: insertAssessment.chronicObstructivePulmonaryDisease ?? false,
+      atrialpFibrillation: insertAssessment.atrialpFibrillation ?? false,
+      hepatitis: insertAssessment.hepatitis ?? false,
+      tuberculosis: insertAssessment.tuberculosis ?? false,
+      airwayCompromise: insertAssessment.airwayCompromise ?? false,
+      breathingIssues: insertAssessment.breathingIssues ?? false,
+      circulatoryShock: insertAssessment.circulatoryShock ?? false,
+      alteredConsciousness: insertAssessment.alteredConsciousness ?? false,
+      majorTrauma: insertAssessment.majorTrauma ?? false,
+      severePain: insertAssessment.severePain ?? false,
+      ivFluids: insertAssessment.ivFluids ?? false,
+      oxygenTherapy: insertAssessment.oxygenTherapy ?? false,
+      medications: insertAssessment.medications ?? false,
+      immobilization: insertAssessment.immobilization ?? false,
+      woundCare: insertAssessment.woundCare ?? false,
+      cpr: insertAssessment.cpr ?? false,
+      // Handle numeric fields
+      systolic: insertAssessment.systolic ?? null,
+      diastolic: insertAssessment.diastolic ?? null,
+      pulse: insertAssessment.pulse ?? null,
+      spo2: insertAssessment.spo2 ?? null,
+      respiratoryRate: insertAssessment.respiratoryRate ?? null,
+      bloodGlucose: insertAssessment.bloodGlucose ?? null,
     };
     this.assessments.set(id, assessment);
     return assessment;

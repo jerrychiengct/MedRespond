@@ -309,30 +309,6 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField
               control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Enter patient name" data-testid="input-name" {...field} />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="icNumber"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>IC Number</FormLabel>
-                  <FormControl>
-                    <Input placeholder="XXXXXX-XX-XXXX" data-testid="input-ic" {...field} />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
               name="age"
               render={({ field }) => (
                 <FormItem>
