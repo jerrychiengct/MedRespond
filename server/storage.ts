@@ -30,8 +30,10 @@ export class MemStorage implements IStorage {
   async createPatient(insertPatient: InsertPatient): Promise<Patient> {
     const id = randomUUID();
     const patient: Patient = {
-      ...insertPatient,
       id,
+      age: insertPatient.age ?? null,
+      gender: insertPatient.gender ?? null,
+      ethnic: insertPatient.ethnic ?? null,
       createdAt: new Date(),
     };
     this.patients.set(id, patient);

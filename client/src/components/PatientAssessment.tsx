@@ -17,10 +17,9 @@ import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity } from 'lucide-
 
 const patientAssessmentSchema = z.object({
   // Patient demographics
-  name: z.string().optional(),
-  icNumber: z.string().optional(),
-  age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic"),
-  gender: z.enum(['male', 'female']),
+  age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic").optional(),
+  gender: z.enum(['male', 'female']).optional(),
+  ethnic: z.enum(['malay', 'chinese', 'indian', 'indigenous', 'other']).optional(),
   
   // Past medical history
   hypertension: z.boolean().default(false),
@@ -101,10 +100,6 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
   const form = useForm<PatientAssessmentForm>({
     resolver: zodResolver(patientAssessmentSchema),
     defaultValues: {
-      name: "",
-      icNumber: "",
-      age: 0,
-      gender: 'male',
       hypertension: false,
       diabetesType1: false,
       diabetesType2: false,
@@ -155,10 +150,9 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
   const saveMutation = useMutation({
     mutationFn: async (data: PatientAssessmentForm) => {
       const patientData = {
-        name: data.name,
-        icNumber: data.icNumber,
         age: data.age,
         gender: data.gender,
+        ethnic: data.ethnic,
       };
 
       const assessmentData = {
@@ -306,20 +300,20 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
               <span>Patient Demographics</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <FormField
               control={form.control}
               name="age"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Age *</FormLabel>
+                  <FormLabel>Age</FormLabel>
                   <FormControl>
                     <Input 
                       type="number" 
                       placeholder="Age" 
                       data-testid="input-age"
                       {...field}
-                      onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                      onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
                     />
                   </FormControl>
                 </FormItem>
@@ -330,7 +324,7 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
               name="gender"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Gender *</FormLabel>
+                  <FormLabel>Gender</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger data-testid="select-gender">
@@ -340,6 +334,29 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
                     <SelectContent>
                       <SelectItem value="male">Male</SelectItem>
                       <SelectItem value="female">Female</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="ethnic"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Ethnic</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger data-testid="select-ethnic">
+                        <SelectValue placeholder="Select ethnicity" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="malay">Malay</SelectItem>
+                      <SelectItem value="chinese">Chinese</SelectItem>
+                      <SelectItem value="indian">Indian</SelectItem>
+                      <SelectItem value="indigenous">Indigenous</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </FormItem>

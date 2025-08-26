@@ -5,8 +5,9 @@ import { z } from "zod";
 
 export const patients = pgTable("patients", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  age: integer("age").notNull(),
-  gender: text("gender").notNull(),
+  age: integer("age"),
+  gender: text("gender"),
+  ethnic: text("ethnic"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
