@@ -24,8 +24,8 @@ Preferred communication style: Simple, everyday language.
 
 **Pre-Hospital Care Notes Simplified (August 26, 2025)**
 - Replaced complex care notes form with "Under Construction" message
-- Tab intended for paramedic reference notes and clinical protocols
-- Will contain: Clinical protocols, drug dosage guidelines, emergency procedures reference
+- Tab intended for paramedic reference notes based on Malaysia's Pre-Hospital Life Support Local Protocol
+- Will contain: Malaysia PHLS protocols, clinical decision trees, emergency procedure guidelines
 
 ## System Architecture
 
