@@ -8,6 +8,20 @@ The Malaysian EMTS Assist Tool is a pre-hospital emergency response application 
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (August 2025)
+
+**Integration of ATMIST into Patient Assessment (August 26, 2025)**
+- Renamed "Patient Assessment" tab to "Assessment and Report"
+- Integrated ATMIST report generation directly into the assessment component
+- Removed separate ATMIST tab to streamline workflow
+- Added real-time ATMIST preview that updates as form is completed
+- Tab structure now: Assessment and Report → Clinical Calculators → Pre-Hospital Care Notes
+
+**Ethnic Demographics Update (August 26, 2025)**
+- Updated ethnic field options to reflect Malaysian demographics
+- Replaced "Indigenous" with "Bumiputera Sarawak" and "Bumiputera Sabah"
+- Ethnic options now: Malay, Chinese, Indian, Bumiputera Sarawak, Bumiputera Sabah, Other
+
 ## System Architecture
 
 ### Frontend Architecture

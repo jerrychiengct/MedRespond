@@ -13,7 +13,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity } from 'lucide-react';
+import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity, FileText, Share, Download } from 'lucide-react';
 
 const patientAssessmentSchema = z.object({
   // Patient demographics
@@ -96,6 +96,8 @@ interface PatientAssessmentProps {
 export default function PatientAssessment({ onPatientCreated, onAssessmentCreated }: PatientAssessmentProps) {
   const { toast } = useToast();
   const [autoSaveTimeout, setAutoSaveTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [currentAssessmentId, setCurrentAssessmentId] = useState<string | null>(null);
+  const [atmistGenerated, setAtmistGenerated] = useState(false);
 
   const form = useForm<PatientAssessmentForm>({
     resolver: zodResolver(patientAssessmentSchema),
@@ -220,8 +222,11 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       if (data.patient && onPatientCreated) {
         onPatientCreated(data.patient.id);
       }
-      if (data.assessment && onAssessmentCreated) {
-        onAssessmentCreated(data.assessment.id);
+      if (data.assessment) {
+        setCurrentAssessmentId(data.assessment.id);
+        if (onAssessmentCreated) {
+          onAssessmentCreated(data.assessment.id);
+        }
       }
       toast({
         title: "Assessment Saved",
@@ -262,6 +267,118 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
 
   const onSubmit = (data: PatientAssessmentForm) => {
     saveMutation.mutate(data);
+  };
+
+  // Generate ATMIST Report based on current form data
+  const generateAtmistReport = () => {
+    const formData = form.getValues();
+    
+    const age = formData.age ? `Age: ${formData.age} years` : 'Age: Not specified';
+    const gender = formData.gender ? `, Gender: ${formData.gender}` : '';
+    const ethnic = formData.ethnic ? `, Ethnicity: ${formData.ethnic.replace('_', ' ')}` : '';
+    
+    const medicalHistory = [];
+    if (formData.hypertension) medicalHistory.push('Hypertension');
+    if (formData.diabetesType1) medicalHistory.push('Type 1 Diabetes');
+    if (formData.diabetesType2) medicalHistory.push('Type 2 Diabetes');
+    if (formData.ischemicHeartDisease) medicalHistory.push('Ischemic Heart Disease');
+    if (formData.bronchialAsthma) medicalHistory.push('Bronchial Asthma');
+    if (formData.heartFailure) medicalHistory.push('Heart Failure');
+    if (formData.stroke) medicalHistory.push('Stroke');
+    if (formData.epilepsy) medicalHistory.push('Epilepsy');
+    
+    const symptoms = [];
+    if (formData.symptom1) symptoms.push(`${formData.symptom1}${formData.symptom1Duration ? ` (${formData.symptom1Duration})` : ''}`);
+    if (formData.symptom2) symptoms.push(`${formData.symptom2}${formData.symptom2Duration ? ` (${formData.symptom2Duration})` : ''}`);
+    if (formData.symptom3) symptoms.push(`${formData.symptom3}${formData.symptom3Duration ? ` (${formData.symptom3Duration})` : ''}`);
+    if (formData.symptom4) symptoms.push(`${formData.symptom4}${formData.symptom4Duration ? ` (${formData.symptom4Duration})` : ''}`);
+    
+    const vitals = [];
+    if (formData.systolic && formData.diastolic) vitals.push(`BP: ${formData.systolic}/${formData.diastolic} mmHg`);
+    if (formData.pulse) vitals.push(`Pulse: ${formData.pulse} bpm`);
+    if (formData.spo2) vitals.push(`SpO2: ${formData.spo2}%`);
+    if (formData.respiratoryRate) vitals.push(`RR: ${formData.respiratoryRate}/min`);
+    if (formData.bloodGlucose) vitals.push(`BGL: ${formData.bloodGlucose} mmol/L`);
+    
+    const treatments = [];
+    if (formData.oxygenTherapy) treatments.push('Oxygen therapy');
+    if (formData.ivFluids) treatments.push('IV fluids');
+    if (formData.medications) treatments.push('Medications');
+    if (formData.immobilization) treatments.push('Immobilization');
+    if (formData.woundCare) treatments.push('Wound care');
+    if (formData.cpr) treatments.push('CPR');
+    
+    return {
+      age: age + gender + ethnic,
+      trauma: medicalHistory.length > 0 ? `Medical History: ${medicalHistory.join(', ')}` : 'No significant medical history',
+      mechanism: formData.complaintDetails || 'Not specified',
+      illness: formData.primaryComplaint || 'Not specified',
+      symptoms: symptoms.length > 0 ? symptoms.join(', ') : 'No specific symptoms documented',
+      vitals: vitals.length > 0 ? vitals.join(', ') : 'Vitals not recorded',
+      treatment: treatments.length > 0 ? treatments.join(', ') : 'No treatments administered',
+      triageLevel: formData.triageLevel || 'Not assigned',
+      destination: formData.destination || 'Not specified'
+    };
+  };
+
+  const shareAtmistReport = async () => {
+    const atmistData = generateAtmistReport();
+    
+    const reportText = `
+ATMIST HANDOVER REPORT
+======================
+
+AGE & TIME:
+${atmistData.age}
+
+TRAUMA/TREATMENT:
+${atmistData.trauma}
+
+MECHANISM:
+${atmistData.mechanism}
+
+ILLNESS/INJURY PATTERN:
+${atmistData.illness}
+
+SIGNS/SYMPTOMS:
+${atmistData.symptoms}
+
+VITAL SIGNS:
+${atmistData.vitals}
+
+TREATMENT GIVEN:
+${atmistData.treatment}
+
+TRIAGE: ${atmistData.triageLevel}
+DESTINATION: ${atmistData.destination}
+
+Generated by Malaysian EMTS Assist Tool
+    `.trim();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'ATMIST Handover Report',
+          text: reportText,
+        });
+      } catch (error) {
+        console.log('Share failed:', error);
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(reportText);
+        toast({
+          title: "Report Copied",
+          description: "ATMIST report has been copied to clipboard.",
+        });
+      } catch (error) {
+        toast({
+          title: "Copy Failed",
+          description: "Failed to copy report to clipboard.",
+          variant: "destructive",
+        });
+      }
+    }
   };
 
   const complaintOptions = [
@@ -1204,6 +1321,74 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
                 </FormItem>
               )}
             />
+          </CardContent>
+        </Card>
+
+        {/* ATMIST Report Section */}
+        <Card className="elevation-2">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <FileText className="h-5 w-5" />
+              <span>ATMIST Handover Report</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-gray-600">
+              Generate a structured handover report based on your assessment. Complete the assessment form above to generate an accurate ATMIST report.
+            </p>
+            
+            {currentAssessmentId || form.getValues().primaryComplaint ? (
+              <div className="space-y-4">
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="font-medium text-sm mb-3">Report Preview:</h4>
+                  {(() => {
+                    const atmistData = generateAtmistReport();
+                    return (
+                      <div className="space-y-2 text-sm">
+                        <div><strong>AGE:</strong> {atmistData.age}</div>
+                        <div><strong>TRAUMA:</strong> {atmistData.trauma}</div>
+                        <div><strong>MECHANISM:</strong> {atmistData.mechanism}</div>
+                        <div><strong>ILLNESS:</strong> {atmistData.illness}</div>
+                        <div><strong>SYMPTOMS:</strong> {atmistData.symptoms}</div>
+                        <div><strong>VITALS:</strong> {atmistData.vitals}</div>
+                        <div><strong>TREATMENT:</strong> {atmistData.treatment}</div>
+                        <div><strong>TRIAGE:</strong> {atmistData.triageLevel}</div>
+                        <div><strong>DESTINATION:</strong> {atmistData.destination}</div>
+                      </div>
+                    );
+                  })()}
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={shareAtmistReport}
+                    className="flex items-center space-x-2"
+                    data-testid="button-share-atmist"
+                  >
+                    <Share className="h-4 w-4" />
+                    <span>Share Report</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setAtmistGenerated(true)}
+                    className="flex items-center space-x-2"
+                    data-testid="button-generate-atmist"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Generate Full Report</span>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <FileText className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+                <h3 className="text-lg font-medium text-gray-900 mb-2">No Assessment Data</h3>
+                <p className="text-gray-600">Complete the assessment form above to generate an ATMIST report.</p>
+              </div>
+            )}
           </CardContent>
         </Card>
 

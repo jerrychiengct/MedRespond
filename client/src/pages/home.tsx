@@ -2,21 +2,21 @@ import { useState } from 'react';
 import PatientAssessment from '@/components/PatientAssessment';
 import ClinicalCalculators from '@/components/ClinicalCalculators';
 import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
-import ATMISTReport from '@/components/ATMISTReport';
+
 import { Button } from '@/components/ui/button';
 import { Save, Stethoscope } from 'lucide-react';
 
-type TabType = 'patient-assessment' | 'calculators' | 'care-notes' | 'atmist';
+type TabType = 'assessment-report' | 'calculators' | 'care-notes';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<TabType>('patient-assessment');
+  const [activeTab, setActiveTab] = useState<TabType>('assessment-report');
   const [currentPatientId, setCurrentPatientId] = useState<string | null>(null);
   const [currentAssessmentId, setCurrentAssessmentId] = useState<string | null>(null);
 
   const tabs = [
     {
-      id: 'patient-assessment' as const,
-      label: 'Patient Assessment',
+      id: 'assessment-report' as const,
+      label: 'Assessment and Report',
       icon: 'assignment',
     },
     {
@@ -28,11 +28,6 @@ export default function Home() {
       id: 'care-notes' as const,
       label: 'Pre-Hospital Care Notes',
       icon: 'note_add',
-    },
-    {
-      id: 'atmist' as const,
-      label: 'ATMIST Report',
-      icon: 'description',
     },
   ];
 
@@ -79,7 +74,7 @@ export default function Home() {
 
       {/* Tab Content */}
       <div className="p-4 pb-24">
-        {activeTab === 'patient-assessment' && (
+        {activeTab === 'assessment-report' && (
           <PatientAssessment 
             onPatientCreated={setCurrentPatientId}
             onAssessmentCreated={setCurrentAssessmentId}
@@ -92,11 +87,6 @@ export default function Home() {
         )}
         {activeTab === 'care-notes' && (
           <PreHospitalCareNotes 
-            assessmentId={currentAssessmentId}
-          />
-        )}
-        {activeTab === 'atmist' && (
-          <ATMISTReport 
             assessmentId={currentAssessmentId}
           />
         )}
