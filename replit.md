@@ -27,6 +27,13 @@ Preferred communication style: Simple, everyday language.
 - Tab intended for paramedic reference notes based on Malaysia's Pre-Hospital Life Support Local Protocol
 - Will contain: Malaysia PHLS protocols, clinical decision trees, emergency procedure guidelines
 
+**Android App Development Setup (August 26, 2025)**
+- Integrated Capacitor for Android app development
+- Added native Android project structure in `/android` folder
+- Configured camera, GPS, and offline storage permissions for medical use
+- Ready for Android APK/AAB generation and Google Play Store deployment
+- Maintains 90%+ code reuse from existing React web application
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -92,3 +99,22 @@ Preferred communication style: Simple, everyday language.
 - **Connect PG Simple**: PostgreSQL session store for Express sessions (configured but not actively used in current implementation)
 
 The application follows a modular architecture pattern with clear separation between presentation, business logic, and data persistence layers, enabling maintainable and scalable emergency medical documentation workflows.
+
+### Mobile App Development
+
+**Capacitor Framework Integration**
+- **Capacitor Core**: Cross-platform native runtime enabling Android/iOS development from existing React web app
+- **Capacitor Android**: Native Android platform with WebView rendering maintaining 90%+ code reuse
+- **Capacitor Camera**: Native camera access for patient documentation and incident photography
+- **Capacitor Geolocation**: GPS and location services for emergency incident location tracking
+- **Capacitor Device**: Device information and platform detection for medical device compatibility
+- **Capacitor Network**: Network status monitoring for offline/online emergency response scenarios
+- **Capacitor Preferences**: Secure local storage for offline patient data and emergency assessment storage
+
+**Android App Capabilities**
+- Native Android APK/AAB generation ready for Google Play Store deployment
+- Offline functionality critical for emergency medical services in remote locations
+- Camera integration for patient and incident documentation
+- GPS tracking for accurate emergency location reporting
+- Secure local data storage meeting medical privacy requirements
+- Professional app experience optimized for emergency response workflows

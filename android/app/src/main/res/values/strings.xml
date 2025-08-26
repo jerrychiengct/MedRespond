@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Malaysian EMTS Assist</string>
+    <string name="title_activity_main">Malaysian EMTS Assist</string>
+    <string name="package_name">my.emts.assist</string>
+    <string name="custom_url_scheme">my.emts.assist</string>
+</resources>
