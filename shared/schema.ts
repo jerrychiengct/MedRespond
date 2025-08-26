@@ -7,7 +7,7 @@ export const patients = pgTable("patients", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   age: integer("age"),
   gender: text("gender"),
-  ethnic: text("ethnic"),
+  ethnic: text("ethnic"), // Values: malay, chinese, indian, bumiputera_sarawak, bumiputera_sabah, other
   createdAt: timestamp("created_at").defaultNow(),
 });
 

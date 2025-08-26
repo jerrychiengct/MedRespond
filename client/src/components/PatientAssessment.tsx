@@ -19,7 +19,7 @@ const patientAssessmentSchema = z.object({
   // Patient demographics
   age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic").optional(),
   gender: z.enum(['male', 'female']).optional(),
-  ethnic: z.enum(['malay', 'chinese', 'indian', 'indigenous', 'other']).optional(),
+  ethnic: z.enum(['malay', 'chinese', 'indian', 'bumiputera_sarawak', 'bumiputera_sabah', 'other']).optional(),
   
   // Past medical history
   hypertension: z.boolean().default(false),
@@ -355,7 +355,8 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
                       <SelectItem value="malay">Malay</SelectItem>
                       <SelectItem value="chinese">Chinese</SelectItem>
                       <SelectItem value="indian">Indian</SelectItem>
-                      <SelectItem value="indigenous">Indigenous</SelectItem>
+                      <SelectItem value="bumiputera_sarawak">Bumiputera Sarawak</SelectItem>
+                      <SelectItem value="bumiputera_sabah">Bumiputera Sabah</SelectItem>
                       <SelectItem value="other">Other</SelectItem>
                     </SelectContent>
                   </Select>
