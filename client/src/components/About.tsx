@@ -1,0 +1,131 @@
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Info, User, Code, Heart } from 'lucide-react';
+
+export default function About() {
+  return (
+    <div className="space-y-6 max-w-4xl mx-auto">
+      {/* About This Tool */}
+      <Card className="elevation-2">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Info className="h-5 w-5 text-blue-500" />
+            <span>About This Tool</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <h3 className="font-semibold text-lg mb-2">Malaysian EMTS Assist Tool</h3>
+            <p className="text-gray-600 leading-relaxed">
+              A comprehensive pre-hospital emergency response application designed specifically for 
+              Emergency Medical Technicians and Support staff (EMTS) in Malaysia. This tool streamlines 
+              patient assessment, clinical calculations, and emergency documentation following Malaysian 
+              medical protocols and standards.
+            </p>
+          </div>
+          
+          <div>
+            <h4 className="font-medium mb-2">Key Features:</h4>
+            <ul className="list-disc list-inside space-y-1 text-gray-600">
+              <li>Comprehensive patient assessment with Malaysian Triage Scale 2022</li>
+              <li>Clinical calculators for emergency medical calculations</li>
+              <li>ATMIST handover report generation</li>
+              <li>Pre-Hospital Care Notes based on Malaysia's PHLS Local Protocol</li>
+              <li>Offline functionality for remote emergency locations</li>
+              <li>Privacy-focused design with no personal data collection</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-medium mb-2">Target Users:</h4>
+            <ul className="list-disc list-inside space-y-1 text-gray-600">
+              <li>Emergency Medical Technicians (EMT)</li>
+              <li>Emergency Medical Support Staff (EMTS)</li>
+              <li>Paramedics and Assistant Medical Officers</li>
+              <li>Emergency Response Personnel in Malaysia</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* About the Author */}
+      <Card className="elevation-2">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <User className="h-5 w-5 text-green-500" />
+            <span>About the Author</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="text-center py-8">
+            <User className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Author Information</h3>
+            <p className="text-gray-600">
+              Author details will be added here. Please provide the author information 
+              to complete this section.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Technical Information */}
+      <Card className="elevation-2">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Code className="h-5 w-5 text-purple-500" />
+            <span>Technical Details</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <h4 className="font-medium mb-2">Technology Stack:</h4>
+            <ul className="list-disc list-inside space-y-1 text-gray-600">
+              <li>Frontend: React 18 with TypeScript</li>
+              <li>UI Framework: Tailwind CSS with shadcn/ui components</li>
+              <li>Backend: Express.js with TypeScript</li>
+              <li>Database: PostgreSQL with Drizzle ORM</li>
+              <li>Mobile: Capacitor for Android/iOS development</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-medium mb-2">Privacy & Security:</h4>
+            <ul className="list-disc list-inside space-y-1 text-gray-600">
+              <li>No personal data collection or tracking</li>
+              <li>Local data storage for offline functionality</li>
+              <li>Secure HTTPS communication</li>
+              <li>Compliant with medical data privacy standards</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-medium mb-2">Version Information:</h4>
+            <p className="text-gray-600">
+              Built with modern web technologies for optimal performance and accessibility 
+              in emergency medical response scenarios.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Acknowledgments */}
+      <Card className="elevation-2">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Heart className="h-5 w-5 text-red-500" />
+            <span>Acknowledgments</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-gray-600 leading-relaxed">
+            This tool is developed to support Malaysian emergency medical services personnel 
+            in providing efficient and standardized pre-hospital care. Special thanks to the 
+            Malaysian healthcare community for their dedication to emergency medical response.
+          </p>
+          <div className="mt-4 text-sm text-gray-500">
+            <p>For support or feedback, please contact the development team.</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
