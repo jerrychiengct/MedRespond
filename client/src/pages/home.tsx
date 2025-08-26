@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import PatientAssessment from '@/components/PatientAssessment';
 import ClinicalCalculators from '@/components/ClinicalCalculators';
+import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
 import ATMISTReport from '@/components/ATMISTReport';
 import { Button } from '@/components/ui/button';
 import { Save, Stethoscope } from 'lucide-react';
 
-type TabType = 'patient-assessment' | 'calculators' | 'atmist';
+type TabType = 'patient-assessment' | 'calculators' | 'care-notes' | 'atmist';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>('patient-assessment');
@@ -19,14 +20,19 @@ export default function Home() {
       icon: 'assignment',
     },
     {
-      id: 'atmist' as const,
-      label: 'ATMIST Report',
-      icon: 'description',
-    },
-    {
       id: 'calculators' as const,
       label: 'Clinical Calculators', 
       icon: 'calculate',
+    },
+    {
+      id: 'care-notes' as const,
+      label: 'Pre-Hospital Care Notes',
+      icon: 'note_add',
+    },
+    {
+      id: 'atmist' as const,
+      label: 'ATMIST Report',
+      icon: 'description',
     },
   ];
 
@@ -81,6 +87,11 @@ export default function Home() {
         )}
         {activeTab === 'calculators' && (
           <ClinicalCalculators 
+            assessmentId={currentAssessmentId}
+          />
+        )}
+        {activeTab === 'care-notes' && (
+          <PreHospitalCareNotes 
             assessmentId={currentAssessmentId}
           />
         )}
