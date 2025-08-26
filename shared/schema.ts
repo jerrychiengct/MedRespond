@@ -63,6 +63,7 @@ export const assessments = pgTable("assessments", {
   spo2: integer("spo2"),
   respiratoryRate: integer("respiratory_rate"),
   bloodGlucose: real("blood_glucose"),
+  painScore: integer("pain_score"),
   
   // Management
   ivFluids: boolean("iv_fluids").default(false),
