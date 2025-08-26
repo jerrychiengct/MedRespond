@@ -22,6 +22,11 @@ Preferred communication style: Simple, everyday language.
 - Replaced "Indigenous" with "Bumiputera Sarawak" and "Bumiputera Sabah"
 - Ethnic options now: Malay, Chinese, Indian, Bumiputera Sarawak, Bumiputera Sabah, Other
 
+**Pre-Hospital Care Notes Simplified (August 26, 2025)**
+- Replaced complex care notes form with "Under Construction" message
+- Tab intended for paramedic reference notes and clinical protocols
+- Will contain: Clinical protocols, drug dosage guidelines, emergency procedures reference
+
 ## System Architecture
 
 ### Frontend Architecture
