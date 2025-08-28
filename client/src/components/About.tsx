@@ -56,13 +56,48 @@ export default function About() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="text-center py-8">
-            <User className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Author Information</h3>
-            <p className="text-gray-600">
-              Author details will be added here. Please provide the author information 
-              to complete this section.
-            </p>
+          <div className="space-y-4">
+            <div className="flex items-center space-x-4">
+              <User className="h-12 w-12 text-green-500 flex-shrink-0" />
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">Jerry Chieng Chin Tung</h3>
+                <p className="text-sm text-gray-600">Assistant Medical Officer</p>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <p className="text-gray-700 leading-relaxed">
+                An Assistant Medical Officer with a strong interest in emergency medicine, 
+                pre-hospital care, and technology, particularly generative AI.
+              </p>
+              
+              <p className="text-gray-700 leading-relaxed">
+                While not actively developing tools at present, I am keen to explore opportunities 
+                to create solutions that could enhance efficiency and decision-making within 
+                Malaysia's healthcare setting. I also welcome the chance to better understand 
+                and apply the potential benefits of AI in healthcare.
+              </p>
+              
+              <div className="border-t pt-3 mt-4">
+                <h4 className="font-medium text-gray-900 mb-2">Connect & Support</h4>
+                <p className="text-gray-700 text-sm leading-relaxed mb-2">
+                  I would greatly value your support by sharing your views on this tool. 
+                  If you wish to contribute through donations, please feel free to contact me directly.
+                </p>
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">Facebook:</span>
+                  <a 
+                    href="https://facebook.com/jerrycct" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-blue-600 hover:text-blue-800 underline"
+                    data-testid="link-facebook"
+                  >
+                    facebook.com/jerrycct
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -122,7 +157,17 @@ export default function About() {
             Malaysian healthcare community for their dedication to emergency medical response.
           </p>
           <div className="mt-4 text-sm text-gray-500">
-            <p>For support or feedback, please contact the development team.</p>
+            <p>For support or feedback, please contact Jerry Chieng Chin Tung via Facebook: 
+              <a 
+                href="https://facebook.com/jerrycct" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline ml-1"
+                data-testid="link-contact-facebook"
+              >
+                facebook.com/jerrycct
+              </a>
+            </p>
           </div>
         </CardContent>
       </Card>
