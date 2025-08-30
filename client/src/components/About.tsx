@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, User, Code, Heart } from 'lucide-react';
-import qrCodeImage from '@assets/WhatsApp Image 2025-08-30 at 8.36.46 PM_1756557817024.jpeg';
+import qrCodeImage from '@assets/QR_1756560753691.png';
 
 export default function About() {
   return (
@@ -151,14 +151,20 @@ export default function About() {
           <div>
             <p className="text-gray-700 leading-relaxed mb-4">
               This Malaysian EMTS Assist Tool is developed and maintained as a free resource 
-              to support our emergency medical services personnel. If you find this tool helpful 
-              and would like to support its continued development and improvement, your donations 
-              are greatly appreciated.
+              to support our emergency medical services personnel. The core features (Emergency Mode, 
+              Assessment, Clinical Calculators) will always remain free for all users.
             </p>
             
             <p className="text-gray-700 leading-relaxed mb-4">
-              Your support helps ensure this tool remains free, up-to-date with Malaysian medical 
-              protocols, and continuously improved based on field feedback from EMTs and paramedics.
+              <strong>Future Care Notes Feature:</strong> The Pre-Hospital Care Notes section may 
+              require a monthly subscription in the future to cover development and maintenance costs. 
+              However, with proper sponsorship support, this feature could also remain free. 
+              Your donations help us explore keeping all features accessible to Malaysian EMTs.
+            </p>
+            
+            <p className="text-gray-700 leading-relaxed mb-4">
+              Your support helps ensure this tool stays up-to-date with Malaysian medical 
+              protocols and continuously improved based on field feedback from EMTs and paramedics.
             </p>
           </div>
 
