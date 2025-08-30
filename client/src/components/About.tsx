@@ -164,14 +164,13 @@ export default function About() {
           <div className="bg-white rounded-lg p-6 border-2 border-orange-300">
             <h4 className="font-medium text-gray-900 mb-3 text-center">Donate via QR Code</h4>
             
-            {/* QR Code Placeholder - You can replace this div with your actual QR code image */}
+            {/* QR Code for Donations */}
             <div className="flex justify-center mb-4">
-              <div className="w-48 h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                <div className="text-center text-gray-500">
-                  <div className="text-sm mb-2">QR Code</div>
-                  <div className="text-xs">Add your payment QR code here</div>
-                </div>
-              </div>
+              <img 
+                src="/attached_assets/WhatsApp Image 2025-08-30 at 8.36.46 PM_1756557817024.jpeg"
+                alt="Donation QR Code"
+                className="w-48 h-48 rounded-lg border-2 border-gray-200 shadow-sm"
+              />
             </div>
             
             <div className="text-center">
