@@ -179,6 +179,18 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
 
   return (
     <div className="space-y-4 max-w-2xl mx-auto">
+      {/* Back to Templates Button */}
+      <div className="flex justify-between items-center mb-4">
+        <Button
+          variant="outline"
+          onClick={() => setShowQuickActions(true)}
+          className="flex items-center space-x-2 text-blue-600 border-blue-300 hover:bg-blue-50"
+          data-testid="button-back-templates"
+        >
+          <span>← Back to Templates</span>
+        </Button>
+      </div>
+
       {/* Emergency Header */}
       <div className="bg-red-600 text-white p-4 rounded-lg">
         <div className="flex items-center justify-between">
@@ -196,15 +208,6 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
             </div>
           </div>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setShowQuickActions(true)}
-          className="ml-auto"
-          data-testid="button-back-templates"
-        >
-          ← Back to Templates
-        </Button>
       </div>
 
       <Form {...form}>
