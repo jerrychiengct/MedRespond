@@ -89,24 +89,30 @@ export function generateATMISTReport(patient: Patient, assessment: Assessment): 
   const generateStructuredSymptoms = (assessment: Assessment): string => {
     const structuredSymptoms = [];
     
+    // Helper function to format duration
+    const formatDuration = (duration: number | null, unit: string | null) => {
+      if (!duration || !unit) return '';
+      return ` (${duration} ${unit})`;
+    };
+
     // Add structured symptoms with duration
     if (assessment.symptom1 && assessment.symptom1.trim()) {
-      const duration = assessment.symptom1Duration ? ` (${assessment.symptom1Duration})` : '';
+      const duration = formatDuration(assessment.symptom1Duration, assessment.symptom1DurationUnit);
       structuredSymptoms.push(`${assessment.symptom1}${duration}`);
     }
     
     if (assessment.symptom2 && assessment.symptom2.trim()) {
-      const duration = assessment.symptom2Duration ? ` (${assessment.symptom2Duration})` : '';
+      const duration = formatDuration(assessment.symptom2Duration, assessment.symptom2DurationUnit);
       structuredSymptoms.push(`${assessment.symptom2}${duration}`);
     }
     
     if (assessment.symptom3 && assessment.symptom3.trim()) {
-      const duration = assessment.symptom3Duration ? ` (${assessment.symptom3Duration})` : '';
+      const duration = formatDuration(assessment.symptom3Duration, assessment.symptom3DurationUnit);
       structuredSymptoms.push(`${assessment.symptom3}${duration}`);
     }
     
     if (assessment.symptom4 && assessment.symptom4.trim()) {
-      const duration = assessment.symptom4Duration ? ` (${assessment.symptom4Duration})` : '';
+      const duration = formatDuration(assessment.symptom4Duration, assessment.symptom4DurationUnit);
       structuredSymptoms.push(`${assessment.symptom4}${duration}`);
     }
     

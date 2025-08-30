@@ -19,13 +19,17 @@ export const assessments = pgTable("assessments", {
   
   // Structured symptom details
   symptom1: text("symptom1"),
-  symptom1Duration: text("symptom1_duration"),
+  symptom1Duration: integer("symptom1_duration"),
+  symptom1DurationUnit: text("symptom1_duration_unit"),
   symptom2: text("symptom2"),
-  symptom2Duration: text("symptom2_duration"),
+  symptom2Duration: integer("symptom2_duration"),
+  symptom2DurationUnit: text("symptom2_duration_unit"),
   symptom3: text("symptom3"),
-  symptom3Duration: text("symptom3_duration"),
+  symptom3Duration: integer("symptom3_duration"),
+  symptom3DurationUnit: text("symptom3_duration_unit"),
   symptom4: text("symptom4"),
-  symptom4Duration: text("symptom4_duration"),
+  symptom4Duration: integer("symptom4_duration"),
+  symptom4DurationUnit: text("symptom4_duration_unit"),
   
   // Past medical history
   hypertension: boolean("hypertension").default(false),

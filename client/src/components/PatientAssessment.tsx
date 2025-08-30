@@ -14,78 +14,16 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity, FileText, Share, Download } from 'lucide-react';
+import { insertAssessmentSchema, type InsertAssessment } from '@shared/schema';
 
-const patientAssessmentSchema = z.object({
-  // Patient demographics
-  age: z.number().min(0, "Age must be positive").max(150, "Age must be realistic").optional(),
-  gender: z.enum(['male', 'female']).optional(),
-  ethnic: z.enum(['malay', 'chinese', 'indian', 'bumiputera_sarawak', 'bumiputera_sabah', 'other']).optional(),
-  
-  // Past medical history
-  hypertension: z.boolean().default(false),
-  diabetesType1: z.boolean().default(false),
-  diabetesType2: z.boolean().default(false),
-  dyslipidemia: z.boolean().default(false),
-  bronchialAsthma: z.boolean().default(false),
-  ischemicHeartDisease: z.boolean().default(false),
-  tripleVesselDisease: z.boolean().default(false),
-  cancer: z.boolean().default(false),
-  hyperthyroidism: z.boolean().default(false),
-  heartFailure: z.boolean().default(false),
-  chronicKidneyDisease: z.boolean().default(false),
-  endStageRenalFailure: z.boolean().default(false),
-  stroke: z.boolean().default(false),
-  epilepsy: z.boolean().default(false),
-  chronicObstructivePulmonaryDisease: z.boolean().default(false),
-  atrialpFibrillation: z.boolean().default(false),
-  hepatitis: z.boolean().default(false),
-  tuberculosis: z.boolean().default(false),
-  otherMedicalHistory: z.string().optional(),
-  
-  // Presenting complaint
-  primaryComplaint: z.string().min(1, "Primary complaint is required"),
-  complaintDetails: z.string().optional(),
-  
-  // Structured symptom details
-  symptom1: z.string().optional(),
-  symptom1Duration: z.string().optional(),
-  symptom2: z.string().optional(),
-  symptom2Duration: z.string().optional(),
-  symptom3: z.string().optional(),
-  symptom3Duration: z.string().optional(),
-  symptom4: z.string().optional(),
-  symptom4Duration: z.string().optional(),
-  
-  // Emergency parameters
-  airwayCompromise: z.boolean().default(false),
-  breathingIssues: z.boolean().default(false), 
-  circulatoryShock: z.boolean().default(false),
-  alteredConsciousness: z.boolean().default(false),
-  majorTrauma: z.boolean().default(false),
-  severePain: z.boolean().default(false),
-  
-  // Vital signs
-  systolic: z.number().min(50).max(300).optional(),
-  diastolic: z.number().min(20).max(200).optional(),
-  pulse: z.number().min(30).max(250).optional(),
-  spo2: z.number().min(0).max(100).optional(),
-  respiratoryRate: z.number().min(5).max(60).optional(),
-  bloodGlucose: z.number().min(0).max(50).optional(),
-  painScore: z.number().min(0).max(10).optional(),
-  
-  // Management
-  ivFluids: z.boolean().default(false),
-  oxygenTherapy: z.boolean().default(false),
-  medications: z.boolean().default(false),
-  immobilization: z.boolean().default(false),
-  woundCare: z.boolean().default(false),
-  cpr: z.boolean().default(false),
-  managementDetails: z.string().optional(),
-  
-  // Triage
-  triageLevel: z.string().min(1, "Triage level is required"),
-  destination: z.string().min(1, "Destination is required"),
-});
+// Extend the database schema with additional frontend-only fields
+const patientAssessmentSchema = insertAssessmentSchema.extend({
+  // Additional fields for duration units
+  symptom1DurationUnit: z.string().optional(),
+  symptom2DurationUnit: z.string().optional(),
+  symptom3DurationUnit: z.string().optional(),
+  symptom4DurationUnit: z.string().optional(),
+}).partial();
 
 type PatientAssessmentForm = z.infer<typeof patientAssessmentSchema>;
 
@@ -125,13 +63,17 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
       primaryComplaint: "",
       complaintDetails: "",
       symptom1: "",
-      symptom1Duration: "",
+      symptom1Duration: undefined,
+      symptom1DurationUnit: "",
       symptom2: "",
-      symptom2Duration: "",
+      symptom2Duration: undefined,
+      symptom2DurationUnit: "",
       symptom3: "",
-      symptom3Duration: "",
+      symptom3Duration: undefined,
+      symptom3DurationUnit: "",
       symptom4: "",
-      symptom4Duration: "",
+      symptom4Duration: undefined,
+      symptom4DurationUnit: "",
       airwayCompromise: false,
       breathingIssues: false,
       circulatoryShock: false,
@@ -163,12 +105,16 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
         complaintDetails: data.complaintDetails,
         symptom1: data.symptom1,
         symptom1Duration: data.symptom1Duration,
+        symptom1DurationUnit: data.symptom1DurationUnit,
         symptom2: data.symptom2,
         symptom2Duration: data.symptom2Duration,
+        symptom2DurationUnit: data.symptom2DurationUnit,
         symptom3: data.symptom3,
         symptom3Duration: data.symptom3Duration,
+        symptom3DurationUnit: data.symptom3DurationUnit,
         symptom4: data.symptom4,
         symptom4Duration: data.symptom4Duration,
+        symptom4DurationUnit: data.symptom4DurationUnit,
         hypertension: data.hypertension,
         diabetesType1: data.diabetesType1,
         diabetesType2: data.diabetesType2,
@@ -883,22 +829,50 @@ Generated by Malaysian EMTS Assist Tool
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="symptom1Duration"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Duration</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="e.g., 2 hours, Since yesterday"
-                              data-testid="input-symptom1-duration"
-                              {...field}
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <FormField
+                        control={form.control}
+                        name="symptom1Duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Duration</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="number"
+                                placeholder="e.g., 2"
+                                data-testid="input-symptom1-duration"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="symptom1DurationUnit"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Time Unit</FormLabel>
+                            <FormControl>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger data-testid="select-symptom1-duration-unit">
+                                  <SelectValue placeholder="Select unit" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="minutes">Minutes</SelectItem>
+                                  <SelectItem value="hours">Hours</SelectItem>
+                                  <SelectItem value="days">Days</SelectItem>
+                                  <SelectItem value="weeks">Weeks</SelectItem>
+                                  <SelectItem value="months">Months</SelectItem>
+                                  <SelectItem value="years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
 
                   {/* Symptom 2 */}
@@ -919,22 +893,50 @@ Generated by Malaysian EMTS Assist Tool
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="symptom2Duration"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Duration</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="e.g., 30 minutes, Since morning"
-                              data-testid="input-symptom2-duration"
-                              {...field}
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <FormField
+                        control={form.control}
+                        name="symptom2Duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Duration</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="number"
+                                placeholder="e.g., 30"
+                                data-testid="input-symptom2-duration"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="symptom2DurationUnit"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Time Unit</FormLabel>
+                            <FormControl>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger data-testid="select-symptom2-duration-unit">
+                                  <SelectValue placeholder="Select unit" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="minutes">Minutes</SelectItem>
+                                  <SelectItem value="hours">Hours</SelectItem>
+                                  <SelectItem value="days">Days</SelectItem>
+                                  <SelectItem value="weeks">Weeks</SelectItem>
+                                  <SelectItem value="months">Months</SelectItem>
+                                  <SelectItem value="years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
 
                   {/* Symptom 3 */}
@@ -955,22 +957,50 @@ Generated by Malaysian EMTS Assist Tool
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="symptom3Duration"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Duration</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="e.g., 1 week, Intermittent"
-                              data-testid="input-symptom3-duration"
-                              {...field}
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <FormField
+                        control={form.control}
+                        name="symptom3Duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Duration</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="number"
+                                placeholder="e.g., 1"
+                                data-testid="input-symptom3-duration"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="symptom3DurationUnit"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Time Unit</FormLabel>
+                            <FormControl>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger data-testid="select-symptom3-duration-unit">
+                                  <SelectValue placeholder="Select unit" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="minutes">Minutes</SelectItem>
+                                  <SelectItem value="hours">Hours</SelectItem>
+                                  <SelectItem value="days">Days</SelectItem>
+                                  <SelectItem value="weeks">Weeks</SelectItem>
+                                  <SelectItem value="months">Months</SelectItem>
+                                  <SelectItem value="years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
 
                   {/* Symptom 4 */}
@@ -991,22 +1021,50 @@ Generated by Malaysian EMTS Assist Tool
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="symptom4Duration"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Duration</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="e.g., 3 days, Ongoing"
-                              data-testid="input-symptom4-duration"
-                              {...field}
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <FormField
+                        control={form.control}
+                        name="symptom4Duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Duration</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="number"
+                                placeholder="e.g., 3"
+                                data-testid="input-symptom4-duration"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="symptom4DurationUnit"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Time Unit</FormLabel>
+                            <FormControl>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger data-testid="select-symptom4-duration-unit">
+                                  <SelectValue placeholder="Select unit" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="minutes">Minutes</SelectItem>
+                                  <SelectItem value="hours">Hours</SelectItem>
+                                  <SelectItem value="days">Days</SelectItem>
+                                  <SelectItem value="weeks">Weeks</SelectItem>
+                                  <SelectItem value="months">Months</SelectItem>
+                                  <SelectItem value="years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
