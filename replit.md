@@ -39,8 +39,15 @@ Preferred communication style: Simple, everyday language.
 - Implemented quick action templates for common Malaysian emergencies
 - Created streamlined assessment form with AVPU consciousness scale
 - Added ABC (Airway, Breathing, Circulation) intervention tracking
-- Integrated Malaysian emergency contact numbers (999, 991, 15454, 112)
+- Integrated Malaysian emergency contact numbers using current NG999 system
 - Optimized for rapid field use during emergency response scenarios
+
+**NG999 System Update (August 30, 2025)**
+- Updated emergency contact numbers to reflect Malaysia's current NG999 unified system
+- All emergency services (Police, Fire & Rescue, Medical) now use single 999 number
+- Removed outdated separate 991 Fire & Rescue number
+- Maintained 15454 (MERS 999) and 112 (Mobile Emergency) as secondary contacts
+- Enhanced UI to prominently display 999 as primary emergency number
 
 ## System Architecture
 

@@ -219,22 +219,21 @@ export default function QuickActions({ onTemplateSelect }: QuickActionsProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-            <div className="text-center">
-              <div className="font-bold text-blue-700">999</div>
-              <div className="text-xs text-gray-600">Emergency Services</div>
+          <div className="space-y-3">
+            <div className="text-center p-4 bg-blue-100 rounded-lg">
+              <div className="font-bold text-2xl text-blue-700">999</div>
+              <div className="text-sm font-medium text-blue-800">NG999 - All Emergency Services</div>
+              <div className="text-xs text-gray-600 mt-1">Police • Fire & Rescue • Medical Emergency</div>
             </div>
-            <div className="text-center">
-              <div className="font-bold text-blue-700">991</div>
-              <div className="text-xs text-gray-600">Fire & Rescue</div>
-            </div>
-            <div className="text-center">
-              <div className="font-bold text-blue-700">15454</div>
-              <div className="text-xs text-gray-600">MERS 999</div>
-            </div>
-            <div className="text-center">
-              <div className="font-bold text-blue-700">112</div>
-              <div className="text-xs text-gray-600">Mobile Emergency</div>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="text-center">
+                <div className="font-bold text-blue-700">15454</div>
+                <div className="text-xs text-gray-600">MERS 999</div>
+              </div>
+              <div className="text-center">
+                <div className="font-bold text-blue-700">112</div>
+                <div className="text-xs text-gray-600">Mobile Emergency</div>
+              </div>
             </div>
           </div>
         </CardContent>
