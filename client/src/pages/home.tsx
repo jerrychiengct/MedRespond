@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import EmergencyMode from '@/components/EmergencyMode';
 import PatientAssessment from '@/components/PatientAssessment';
 import ClinicalCalculators from '@/components/ClinicalCalculators';
 import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
@@ -7,27 +8,32 @@ import About from '@/components/About';
 import { Button } from '@/components/ui/button';
 import { Save, Stethoscope } from 'lucide-react';
 
-type TabType = 'assessment-report' | 'calculators' | 'care-notes' | 'about';
+type TabType = 'emergency' | 'assessment-report' | 'calculators' | 'care-notes' | 'about';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<TabType>('assessment-report');
+  const [activeTab, setActiveTab] = useState<TabType>('emergency');
   const [currentPatientId, setCurrentPatientId] = useState<string | null>(null);
   const [currentAssessmentId, setCurrentAssessmentId] = useState<string | null>(null);
 
   const tabs = [
     {
+      id: 'emergency' as const,
+      label: 'Emergency Mode',
+      icon: 'local_hospital',
+    },
+    {
       id: 'assessment-report' as const,
-      label: 'Assessment and Report',
+      label: 'Full Assessment',
       icon: 'assignment',
     },
     {
       id: 'calculators' as const,
-      label: 'Clinical Calculators', 
+      label: 'Calculators', 
       icon: 'calculate',
     },
     {
       id: 'care-notes' as const,
-      label: 'Pre-Hospital Care Notes',
+      label: 'Care Notes',
       icon: 'note_add',
     },
     {
@@ -63,10 +69,10 @@ export default function Home() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              className={`flex-shrink-0 px-6 py-4 text-sm font-medium flex items-center space-x-2 ${
+              className={`flex-shrink-0 px-4 py-4 text-xs font-medium flex items-center space-x-2 ${
                 activeTab === tab.id
-                  ? 'tab-active text-medical-blue border-b-2 border-medical-blue'
-                  : 'text-gray-600 hover:text-medical-blue'
+                  ? (tab.id === 'emergency' ? 'tab-active text-red-600 border-b-2 border-red-600' : 'tab-active text-medical-blue border-b-2 border-medical-blue')
+                  : (tab.id === 'emergency' ? 'text-red-600 hover:text-red-700' : 'text-gray-600 hover:text-medical-blue')
               }`}
               onClick={() => setActiveTab(tab.id)}
               data-testid={`tab-${tab.id}`}
@@ -80,6 +86,9 @@ export default function Home() {
 
       {/* Tab Content */}
       <div className="p-4 pb-24">
+        {activeTab === 'emergency' && (
+          <EmergencyMode />
+        )}
         {activeTab === 'assessment-report' && (
           <PatientAssessment 
             onPatientCreated={setCurrentPatientId}

@@ -34,6 +34,14 @@ Preferred communication style: Simple, everyday language.
 - Ready for Android APK/AAB generation and Google Play Store deployment
 - Maintains 90%+ code reuse from existing React web application
 
+**Emergency Mode Implementation (August 27, 2025)**
+- Added Emergency Mode as primary tab for critical situations
+- Implemented quick action templates for common Malaysian emergencies
+- Created streamlined assessment form with AVPU consciousness scale
+- Added ABC (Airway, Breathing, Circulation) intervention tracking
+- Integrated Malaysian emergency contact numbers (999, 991, 15454, 112)
+- Optimized for rapid field use during emergency response scenarios
+
 ## System Architecture
 
 ### Frontend Architecture

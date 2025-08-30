@@ -101,6 +101,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Emergency save endpoint for critical situations
+  app.post("/api/emergency-save", async (req, res) => {
+    try {
+      const emergencyData = req.body;
+      
+      // Create simplified patient record
+      const patient = await storage.createPatient({
+        age: emergencyData.age,
+        gender: emergencyData.gender,
+        ethnic: 'other', // Default for emergency mode
+      });
+
+      // Create emergency assessment record
+      const assessment = await storage.createAssessment({
+        primaryComplaint: emergencyData.complaint,
+        complaintDetails: `Emergency Type: ${emergencyData.emergencyType}, Priority: ${emergencyData.priority}`,
+        systolic: emergencyData.systolic,
+        diastolic: emergencyData.diastolic,
+        pulse: emergencyData.pulse,
+        respiratoryRate: emergencyData.respirations,
+        alteredConsciousness: emergencyData.consciousness !== 'alert',
+        airwayCompromise: emergencyData.airway,
+        breathingIssues: emergencyData.breathing,
+        circulatoryShock: emergencyData.circulation,
+        triageLevel: emergencyData.priority === 'critical' ? 'l1' : emergencyData.priority === 'urgent' ? 'l3' : 'l4',
+        destination: emergencyData.destination,
+        patientId: patient.id,
+      });
+
+      res.json({ 
+        success: true, 
+        patient, 
+        assessment,
+        emergencyData: {
+          timestamp: emergencyData.timestamp,
+          mode: 'emergency',
+          type: emergencyData.emergencyType,
+          priority: emergencyData.priority
+        }
+      });
+    } catch (error) {
+      console.error('Emergency save error:', error);
+      res.status(500).json({ error: 'Failed to save emergency data' });
+    }
+  });
+
   // Quick save endpoint for auto-save functionality
   app.post("/api/quick-save", async (req, res) => {
     try {
