@@ -79,11 +79,7 @@ export default function About() {
               </p>
               
               <div className="border-t pt-3 mt-4">
-                <h4 className="font-medium text-gray-900 mb-2">Connect & Support</h4>
-                <p className="text-gray-700 text-sm leading-relaxed mb-2">
-                  I would greatly value your support by sharing your views on this tool. 
-                  If you wish to contribute through donations, please feel free to contact me directly.
-                </p>
+                <h4 className="font-medium text-gray-900 mb-2">Connect</h4>
                 <div className="flex items-center space-x-2">
                   <span className="text-sm text-gray-600">Facebook:</span>
                   <a 
@@ -137,6 +133,68 @@ export default function About() {
             <p className="text-gray-600">
               Built with modern web technologies for optimal performance and accessibility 
               in emergency medical response scenarios.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Support This Project */}
+      <Card className="elevation-2 border-orange-200 bg-orange-50">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Heart className="h-5 w-5 text-orange-500" />
+            <span>Support This Project</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              This Malaysian EMTS Assist Tool is developed and maintained as a free resource 
+              to support our emergency medical services personnel. If you find this tool helpful 
+              and would like to support its continued development and improvement, your donations 
+              are greatly appreciated.
+            </p>
+            
+            <p className="text-gray-700 leading-relaxed mb-4">
+              Your support helps ensure this tool remains free, up-to-date with Malaysian medical 
+              protocols, and continuously improved based on field feedback from EMTs and paramedics.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 border-2 border-orange-300">
+            <h4 className="font-medium text-gray-900 mb-3 text-center">Donate via QR Code</h4>
+            
+            {/* QR Code Placeholder - You can replace this div with your actual QR code image */}
+            <div className="flex justify-center mb-4">
+              <div className="w-48 h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                <div className="text-center text-gray-500">
+                  <div className="text-sm mb-2">QR Code</div>
+                  <div className="text-xs">Add your payment QR code here</div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <p className="text-sm text-gray-600 mb-2">
+                Scan the QR code above to donate and support this project
+              </p>
+              <p className="text-xs text-gray-500">
+                All donations go directly to supporting the development and maintenance of this tool
+              </p>
+            </div>
+          </div>
+
+          <div className="text-sm text-gray-600 text-center">
+            <p>Questions about donations? Contact Jerry Chieng Chin Tung: 
+              <a 
+                href="https://facebook.com/jerrycct" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline ml-1"
+                data-testid="link-donation-contact"
+              >
+                facebook.com/jerrycct
+              </a>
             </p>
           </div>
         </CardContent>
