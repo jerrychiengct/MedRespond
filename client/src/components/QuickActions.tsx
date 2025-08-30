@@ -215,26 +215,15 @@ export default function QuickActions({ onTemplateSelect }: QuickActionsProps) {
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center space-x-2">
             <Phone className="h-4 w-4 text-blue-600" />
-            <span>Malaysian Emergency Numbers</span>
+            <span>Malaysian Emergency Number</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-3">
-            <div className="text-center p-4 bg-blue-100 rounded-lg">
-              <div className="font-bold text-2xl text-blue-700">999</div>
-              <div className="text-sm font-medium text-blue-800">NG999 - All Emergency Services</div>
-              <div className="text-xs text-gray-600 mt-1">Police • Fire & Rescue • Medical Emergency</div>
-            </div>
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="text-center">
-                <div className="font-bold text-blue-700">15454</div>
-                <div className="text-xs text-gray-600">MERS 999</div>
-              </div>
-              <div className="text-center">
-                <div className="font-bold text-blue-700">112</div>
-                <div className="text-xs text-gray-600">Mobile Emergency</div>
-              </div>
-            </div>
+          <div className="text-center p-6 bg-blue-100 rounded-lg">
+            <div className="font-bold text-3xl text-blue-700 mb-2">999</div>
+            <div className="text-lg font-medium text-blue-800 mb-1">NG999</div>
+            <div className="text-sm text-gray-700">All Emergency Services</div>
+            <div className="text-xs text-gray-600 mt-2">Police • Fire & Rescue • Medical Emergency</div>
           </div>
         </CardContent>
       </Card>
