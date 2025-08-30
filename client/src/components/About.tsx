@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, User, Code, Heart } from 'lucide-react';
+import qrCodeImage from '@assets/WhatsApp Image 2025-08-30 at 8.36.46 PM_1756557817024.jpeg';
 
 export default function About() {
   return (
@@ -167,9 +168,9 @@ export default function About() {
             {/* QR Code for Donations */}
             <div className="flex justify-center mb-4">
               <img 
-                src="/attached_assets/WhatsApp Image 2025-08-30 at 8.36.46 PM_1756557817024.jpeg"
+                src={qrCodeImage}
                 alt="Donation QR Code"
-                className="w-48 h-48 rounded-lg border-2 border-gray-200 shadow-sm"
+                className="w-48 h-48 rounded-lg border-2 border-gray-200 shadow-sm object-cover"
               />
             </div>
             
