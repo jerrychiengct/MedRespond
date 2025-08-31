@@ -17,9 +17,29 @@ export default function About() {
         <CardContent className="space-y-4">
           <div>
             <h3 className="font-semibold text-lg mb-2">Malaysian EMTS Assist Tool</h3>
+            
+            {/* Educational Use Disclaimer */}
+            <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4 rounded-r-lg">
+              <div className="flex">
+                <div className="flex-shrink-0">
+                  <Info className="h-5 w-5 text-blue-400" />
+                </div>
+                <div className="ml-3">
+                  <p className="text-sm text-blue-700 font-medium">
+                    Educational Simulation Tool
+                  </p>
+                  <p className="text-sm text-blue-600 mt-1">
+                    This tool is currently designed for educational simulation purposes only. 
+                    We hope that one day it will be able to serve pre-hospital care providers 
+                    in real emergency situations.
+                  </p>
+                </div>
+              </div>
+            </div>
+            
             <p className="text-gray-600 leading-relaxed">
-              A comprehensive pre-hospital emergency response application designed specifically for 
-              Emergency Medical Technicians and Support staff (EMTS) in Malaysia. This tool streamlines 
+              A comprehensive pre-hospital emergency response simulation application designed specifically for 
+              Emergency Medical Technicians and Support staff (EMTS) in Malaysia. This tool helps practice 
               patient assessment, clinical calculations, and emergency documentation following Malaysian 
               medical protocols and standards.
             </p>
@@ -40,10 +60,11 @@ export default function About() {
           <div>
             <h4 className="font-medium mb-2">Target Users:</h4>
             <ul className="list-disc list-inside space-y-1 text-gray-600">
-              <li>Emergency Medical Technicians (EMT)</li>
-              <li>Emergency Medical Support Staff (EMTS)</li>
-              <li>Paramedics and Assistant Medical Officers</li>
-              <li>Emergency Response Personnel in Malaysia</li>
+              <li>Emergency Medical Technicians (EMT) - for training and simulation</li>
+              <li>Emergency Medical Support Staff (EMTS) - for educational purposes</li>
+              <li>Paramedics and Assistant Medical Officers - for practice scenarios</li>
+              <li>Emergency Response Personnel in Malaysia - for learning and simulation</li>
+              <li>Medical students and healthcare educators</li>
             </ul>
           </div>
         </CardContent>
