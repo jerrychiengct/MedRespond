@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, User, Code, Heart } from 'lucide-react';
-import qrCodeImage from '@assets/QR_1756560753691.png';
+import bankQrCode from '@assets/QR_1756560753691.png';
+import bitcoinQrCode from '@assets/qr_code_png_1756635425093.png';
 
 export default function About() {
   return (
@@ -169,20 +170,47 @@ export default function About() {
           </div>
 
           <div className="bg-white rounded-lg p-6 border-2 border-orange-300">
-            <h4 className="font-medium text-gray-900 mb-3 text-center">Donate via QR Code</h4>
+            <h4 className="font-medium text-gray-900 mb-4 text-center">Donation Options</h4>
             
-            {/* QR Code for Donations */}
-            <div className="flex justify-center mb-4">
-              <img 
-                src={qrCodeImage}
-                alt="Donation QR Code"
-                className="w-48 h-48 rounded-lg border-2 border-gray-200 shadow-sm object-cover"
-              />
+            {/* Donation Methods */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Malaysian Bank QR */}
+              <div className="text-center">
+                <h5 className="font-medium text-gray-800 mb-3">Malaysian Bank Transfer</h5>
+                <div className="flex justify-center mb-3">
+                  <img 
+                    src={bankQrCode}
+                    alt="Malaysian Bank QR Code"
+                    className="w-40 h-40 rounded-lg border-2 border-gray-200 shadow-sm object-cover"
+                  />
+                </div>
+                <p className="text-xs text-gray-600">
+                  Scan for local bank transfer (Malaysia)
+                </p>
+              </div>
+              
+              {/* Bitcoin QR */}
+              <div className="text-center">
+                <h5 className="font-medium text-gray-800 mb-3">Bitcoin Wallet</h5>
+                <div className="flex justify-center mb-3">
+                  <img 
+                    src={bitcoinQrCode}
+                    alt="Bitcoin Wallet QR Code"
+                    className="w-40 h-40 rounded-lg border-2 border-gray-200 shadow-sm object-contain"
+                  />
+                </div>
+                <div className="text-xs text-gray-600 space-y-1">
+                  <p>Bitcoin Address:</p>
+                  <code className="bg-gray-100 px-2 py-1 rounded text-xs break-all">
+                    1BwmqVTgrhtk2o7e9Tqpg9T3fPQL5K2b6K
+                  </code>
+                </div>
+              </div>
             </div>
             
-            <div className="text-center">
-              <p className="text-sm text-gray-600 mb-2">
-                Scan the QR code above to donate and support this project
+            <div className="text-center mt-4 pt-4 border-t border-gray-200">
+              <p className="text-sm text-gray-600 mb-1">
+                Choose your preferred donation method above
               </p>
               <p className="text-xs text-gray-500">
                 All donations go directly to supporting the development and maintenance of this tool
