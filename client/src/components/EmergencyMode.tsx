@@ -333,7 +333,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                 <div>
                   <FormLabel className="text-xs">BP Systolic</FormLabel>
                   <FormField
@@ -412,6 +412,27 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                             {...field}
                             onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
                             data-testid="input-respirations-emergency"
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <div>
+                  <FormLabel className="text-xs">SPO2 (%)</FormLabel>
+                  <FormField
+                    control={form.control}
+                    name="spo2"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder="98"
+                            className="text-center"
+                            {...field}
+                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                            data-testid="input-spo2-emergency"
                           />
                         </FormControl>
                       </FormItem>
