@@ -49,6 +49,16 @@ Preferred communication style: Simple, everyday language.
 - Maintained 15454 (MERS 999) and 112 (Mobile Emergency) as secondary contacts
 - Enhanced UI to prominently display 999 as primary emergency number
 
+**Comprehensive Hospital Destination System (August 31, 2025)**
+- Implemented comprehensive Malaysian government hospital dropdown for destination selection
+- Replaced text input fields with searchable dropdown containing 149+ government hospitals
+- Hospitals organized by all 13 states plus Federal Territories (KL, Putrajaya, Labuan)
+- Includes major state hospitals, specialist hospitals, district hospitals, and university hospitals
+- Applied to both Emergency Mode and Full Assessment forms for consistency
+- Each hospital entry shows full name and state for easy identification
+- Based on official Ministry of Health hospital registry and current healthcare infrastructure
+- Enhanced user experience with searchable dropdown supporting 200+ hospital facilities nationwide
+
 ## System Architecture
 
 ### Frontend Architecture

@@ -16,6 +16,186 @@ import { apiRequest } from '@/lib/queryClient';
 import { User, AlertTriangle, Heart, Stethoscope, Pill, Activity, FileText, Share, Download } from 'lucide-react';
 import { insertAssessmentSchema, type InsertAssessment } from '@shared/schema';
 
+// Malaysian Government Hospitals List (organized by state)
+const malaysianHospitals = [
+  // Federal Territories
+  { value: "hospital-kuala-lumpur", label: "Hospital Kuala Lumpur", state: "Kuala Lumpur" },
+  { value: "hctm-ukm", label: "Hospital Canselor Tuanku Muhriz UKM", state: "Kuala Lumpur" },
+  { value: "ummc", label: "University Malaya Medical Centre", state: "Kuala Lumpur" },
+  { value: "hospital-angkatan-tentera-tuanku-mizan", label: "Hospital Angkatan Tentera Tuanku Mizan", state: "Kuala Lumpur" },
+  { value: "tunku-azizah-hospital", label: "Tunku Azizah Hospital", state: "Kuala Lumpur" },
+  { value: "putrajaya-hospital", label: "Putrajaya Hospital", state: "Putrajaya" },
+  { value: "national-cancer-institute", label: "National Cancer Institute", state: "Putrajaya" },
+  { value: "hospital-nukleus-labuan", label: "Hospital Nukleus Labuan", state: "Labuan" },
+  
+  // Johor
+  { value: "hospital-sultanah-aminah", label: "Hospital Sultanah Aminah", state: "Johor" },
+  { value: "sultan-ismail-hospital", label: "Sultan Ismail Hospital", state: "Johor" },
+  { value: "hospital-sultanah-nora-ismail", label: "Hospital Sultanah Nora Ismail", state: "Johor" },
+  { value: "sultanah-fatimah-hospital", label: "Sultanah Fatimah Specialist Hospital", state: "Johor" },
+  { value: "hospital-enche-besar-hajjah-kalsom", label: "Hospital Enche Besar Hajjah Kalsom", state: "Johor" },
+  { value: "hospital-segamat", label: "Hospital Segamat", state: "Johor" },
+  { value: "hospital-pontian", label: "Hospital Pontian", state: "Johor" },
+  { value: "hospital-kota-tinggi", label: "Hospital Kota Tinggi", state: "Johor" },
+  { value: "hospital-mersing", label: "Hospital Mersing", state: "Johor" },
+  { value: "hospital-tangkak", label: "Hospital Tangkak", state: "Johor" },
+  { value: "hospital-temenggung-seri-maharaja", label: "Hospital Temenggung Seri Maharaja Tun Ibrahim", state: "Johor" },
+  { value: "hospital-permai-johor-bahru", label: "Hospital Permai Johor Bahru", state: "Johor" },
+  
+  // Kedah
+  { value: "sultanah-bahiyah-hospital", label: "Sultanah Bahiyah Hospital", state: "Kedah" },
+  { value: "sultan-abdul-halim-hospital", label: "Sultan Abdul Halim Hospital", state: "Kedah" },
+  { value: "hospital-pendang", label: "Pendang Hospital", state: "Kedah" },
+  { value: "hospital-kulim", label: "Kulim Hospital", state: "Kedah" },
+  { value: "hospital-baling", label: "Baling Hospital", state: "Kedah" },
+  { value: "hospital-sik", label: "Sik Hospital", state: "Kedah" },
+  { value: "hospital-sultanah-maliha", label: "Hospital Sultanah Maliha", state: "Kedah" },
+  { value: "hospital-yan", label: "Hospital Yan", state: "Kedah" },
+  { value: "hospital-jitra", label: "Hospital Jitra", state: "Kedah" },
+  { value: "hospital-kuala-nerang", label: "Hospital Kuala Nerang", state: "Kedah" },
+  
+  // Kelantan
+  { value: "hospital-raja-perempuan-zainab-ii", label: "Hospital Raja Perempuan Zainab II", state: "Kelantan" },
+  { value: "hospital-pasir-mas", label: "Hospital Pasir Mas", state: "Kelantan" },
+  { value: "hospital-tumpat", label: "Hospital Tumpat", state: "Kelantan" },
+  { value: "hospital-machang", label: "Hospital Machang", state: "Kelantan" },
+  { value: "hospital-jeli", label: "Hospital Jeli", state: "Kelantan" },
+  { value: "hospital-tanah-merah", label: "Hospital Tanah Merah", state: "Kelantan" },
+  { value: "hospital-tengku-anis", label: "Hospital Tengku Anis", state: "Kelantan" },
+  { value: "hospital-gua-musang", label: "Hospital Gua Musang", state: "Kelantan" },
+  { value: "hospital-kuala-krai", label: "Hospital Kuala Krai", state: "Kelantan" },
+  { value: "husm", label: "Hospital Universiti Sains Malaysia (HUSM)", state: "Kelantan" },
+  { value: "hospital-bachok", label: "Hospital Bachok", state: "Kelantan" },
+  
+  // Melaka
+  { value: "malacca-general-hospital", label: "Malacca General Hospital", state: "Melaka" },
+  { value: "hospital-alor-gajah", label: "Hospital Alor Gajah", state: "Melaka" },
+  { value: "hospital-jasin", label: "Hospital Jasin", state: "Melaka" },
+  { value: "hospital-angkatan-tentera-terendak", label: "Hospital Angkatan Tentera Terendak", state: "Melaka" },
+  
+  // Negeri Sembilan
+  { value: "tuanku-jaafar-hospital", label: "Tuanku Ja'afar Hospital", state: "Negeri Sembilan" },
+  { value: "hospital-tuanku-ampuan-najihah", label: "Hospital Tuanku Ampuan Najihah", state: "Negeri Sembilan" },
+  { value: "hospital-port-dickson", label: "Hospital Port Dickson", state: "Negeri Sembilan" },
+  { value: "hospital-tampin", label: "Hospital Tampin", state: "Negeri Sembilan" },
+  { value: "hospital-jelebu", label: "Hospital Jelebu", state: "Negeri Sembilan" },
+  { value: "hospital-jempol", label: "Hospital Jempol", state: "Negeri Sembilan" },
+  { value: "hospital-rembau", label: "Hospital Rembau", state: "Negeri Sembilan" },
+  
+  // Pahang
+  { value: "tengku-ampuan-afzan-hospital", label: "Tengku Ampuan Afzan Hospital", state: "Pahang" },
+  { value: "hospital-pekan", label: "Hospital Pekan", state: "Pahang" },
+  { value: "hospital-kuala-lipis", label: "Hospital Kuala Lipis", state: "Pahang" },
+  { value: "hospital-raub", label: "Hospital Raub", state: "Pahang" },
+  { value: "hospital-bentong", label: "Hospital Bentong", state: "Pahang" },
+  { value: "hospital-jerantut", label: "Hospital Jerantut", state: "Pahang" },
+  { value: "hospital-jengka", label: "Hospital Jengka", state: "Pahang" },
+  { value: "hospital-muadzam-shah", label: "Hospital Muadzam Shah", state: "Pahang" },
+  { value: "hospital-sultan-haji-ahmad-shah", label: "Hospital Sultan Haji Ahmad Shah", state: "Pahang" },
+  { value: "hospital-cameron-highlands", label: "Hospital Cameron Highlands", state: "Pahang" },
+  { value: "hospital-rompin", label: "Hospital Rompin", state: "Pahang" },
+  { value: "hospital-uia", label: "Hospital Universiti Islam Antabangsa (UIA)", state: "Pahang" },
+  { value: "hospital-bera", label: "Hospital Bera", state: "Pahang" },
+  
+  // Penang
+  { value: "penang-general-hospital", label: "Penang General Hospital", state: "Penang" },
+  { value: "hospital-sungai-bakap", label: "Hospital Sungai Bakap", state: "Penang" },
+  { value: "hospital-bukit-mertajam", label: "Hospital Bukit Mertajam", state: "Penang" },
+  { value: "hospital-balik-pulau", label: "Hospital Balik Pulau", state: "Penang" },
+  { value: "hospital-seberang-jaya", label: "Hospital Seberang Jaya", state: "Penang" },
+  { value: "hospital-kepala-batas", label: "Hospital Kepala Batas", state: "Penang" },
+  
+  // Perak
+  { value: "hospital-raja-permaisuri-bainun", label: "Hospital Raja Permaisuri Bainun", state: "Perak" },
+  { value: "hospital-taiping", label: "Hospital Taiping", state: "Perak" },
+  { value: "hospital-batu-gajah", label: "Batu Gajah Hospital", state: "Perak" },
+  { value: "hospital-bahagia-ulu-kinta", label: "Hospital Bahagia Ulu Kinta", state: "Perak" },
+  { value: "hospital-changkat-melintang", label: "Hospital Changkat Melintang", state: "Perak" },
+  { value: "hospital-grik", label: "Hospital Grik", state: "Perak" },
+  { value: "hospital-kampar", label: "Hospital Kampar", state: "Perak" },
+  { value: "hospital-kuala-kangsar", label: "Hospital Kuala Kangsar", state: "Perak" },
+  { value: "hospital-parit-buntar", label: "Hospital Parit Buntar", state: "Perak" },
+  { value: "hospital-selama", label: "Hospital Selama", state: "Perak" },
+  { value: "hospital-seri-manjung", label: "Hospital Seri Manjung", state: "Perak" },
+  { value: "hospital-sungai-siput", label: "Hospital Sungai Siput", state: "Perak" },
+  { value: "hospital-slim-river", label: "Hospital Slim River", state: "Perak" },
+  { value: "hospital-tapah", label: "Hospital Tapah", state: "Perak" },
+  { value: "teluk-intan-hospital", label: "Teluk Intan Hospital", state: "Perak" },
+  
+  // Perlis
+  { value: "hospital-tuanku-fauziah", label: "Hospital Tuanku Fauziah", state: "Perlis" },
+  
+  // Sabah
+  { value: "queen-elizabeth-hospital", label: "Queen Elizabeth Hospital", state: "Sabah" },
+  { value: "duchess-of-kent-hospital", label: "Duchess of Kent Hospital", state: "Sabah" },
+  { value: "hospital-beaufort", label: "Hospital Beaufort", state: "Sabah" },
+  { value: "hospital-beluran", label: "Hospital Beluran", state: "Sabah" },
+  { value: "hospital-keningau", label: "Hospital Keningau", state: "Sabah" },
+  { value: "hospital-kinabatangan", label: "Hospital Kinabatangan", state: "Sabah" },
+  { value: "hospital-kota-belud", label: "Hospital Kota Belud", state: "Sabah" },
+  { value: "hospital-kota-marudu", label: "Hospital Kota Marudu", state: "Sabah" },
+  { value: "hospital-kuala-penyu", label: "Hospital Kuala Penyu", state: "Sabah" },
+  { value: "hospital-kudat", label: "Hospital Kudat", state: "Sabah" },
+  { value: "hospital-lahad-datu", label: "Hospital Lahad Datu", state: "Sabah" },
+  { value: "hospital-mesra-bukit-padang", label: "Hospital Mesra Bukit Padang", state: "Sabah" },
+  { value: "hospital-papar", label: "Hospital Papar", state: "Sabah" },
+  { value: "hospital-ranau", label: "Hospital Ranau", state: "Sabah" },
+  { value: "hospital-semporna", label: "Hospital Semporna", state: "Sabah" },
+  { value: "hospital-sipitang", label: "Hospital Sipitang", state: "Sabah" },
+  { value: "hospital-tambunan", label: "Hospital Tambunan", state: "Sabah" },
+  { value: "hospital-tawau", label: "Hospital Tawau", state: "Sabah" },
+  { value: "hospital-tenom", label: "Hospital Tenom", state: "Sabah" },
+  { value: "hospital-wanita-kanak-sabah", label: "Hospital Wanita dan Kanak-Kanak Sabah", state: "Sabah" },
+  
+  // Sarawak
+  { value: "sarawak-general-hospital", label: "Sarawak General Hospital", state: "Sarawak" },
+  { value: "sarawak-general-hospital-cardiac", label: "Sarawak General Hospital (Cardiac Services)", state: "Sarawak" },
+  { value: "hospital-bau", label: "Hospital Bau", state: "Sarawak" },
+  { value: "hospital-sibu", label: "Hospital Sibu", state: "Sarawak" },
+  { value: "miri-hospital", label: "Miri Hospital", state: "Sarawak" },
+  { value: "hospital-sarikei", label: "Hospital Sarikei", state: "Sarawak" },
+  { value: "hospital-sri-aman", label: "Hospital Sri Aman", state: "Sarawak" },
+  { value: "hospital-limbang", label: "Hospital Limbang", state: "Sarawak" },
+  { value: "hospital-lawas", label: "Hospital Lawas", state: "Sarawak" },
+  { value: "hospital-kapit", label: "Hospital Kapit", state: "Sarawak" },
+  { value: "hospital-sentosa", label: "Hospital Sentosa", state: "Sarawak" },
+  { value: "hospital-mukah", label: "Hospital Mukah", state: "Sarawak" },
+  { value: "hospital-marudi", label: "Hospital Marudi", state: "Sarawak" },
+  { value: "hospital-lundu", label: "Hospital Lundu", state: "Sarawak" },
+  { value: "hospital-bintulu", label: "Hospital Bintulu", state: "Sarawak" },
+  { value: "hospital-betong", label: "Hospital Betong", state: "Sarawak" },
+  { value: "hospital-serian", label: "Hospital Serian", state: "Sarawak" },
+  { value: "hospital-simunjan", label: "Hospital Simunjan", state: "Sarawak" },
+  { value: "rajah-charles-brooke-hospital", label: "Rajah Charles Brooke Memorial Hospital", state: "Sarawak" },
+  { value: "hospital-kanowit", label: "Hospital Kanowit", state: "Sarawak" },
+  { value: "hospital-saratok", label: "Hospital Saratok", state: "Sarawak" },
+  { value: "hospital-dalat", label: "Hospital Dalat", state: "Sarawak" },
+  
+  // Selangor
+  { value: "hospital-shah-alam", label: "Hospital Shah Alam", state: "Selangor" },
+  { value: "hospital-ampang", label: "Hospital Ampang", state: "Selangor" },
+  { value: "hospital-banting", label: "Hospital Banting", state: "Selangor" },
+  { value: "tengku-permaisuri-norashikin-hospital", label: "Tengku Permaisuri Norashikin Hospital", state: "Selangor" },
+  { value: "hospital-kuala-kubu-baru", label: "Hospital Kuala Kubu Baru", state: "Selangor" },
+  { value: "hospital-selayang", label: "Hospital Selayang", state: "Selangor" },
+  { value: "sultan-idris-shah-serdang-hospital", label: "Sultan Idris Shah Serdang Hospital", state: "Selangor" },
+  { value: "sungai-buloh-hospital", label: "Sungai Buloh Hospital", state: "Selangor" },
+  { value: "hospital-tanjung-karang", label: "Hospital Tanjung Karang", state: "Selangor" },
+  { value: "hospital-tengku-ampuan-jemaah", label: "Hospital Tengku Ampuan Jemaah", state: "Selangor" },
+  { value: "tengku-ampuan-rahimah-hospital", label: "Tengku Ampuan Rahimah Hospital", state: "Selangor" },
+  { value: "sultan-abdul-aziz-shah-hospital", label: "Sultan Abdul Aziz Shah Hospital", state: "Selangor" },
+  { value: "al-sultan-abdullah-hospital", label: "Al-Sultan Abdullah Hospital", state: "Selangor" },
+  { value: "cyberjaya-hospital", label: "Cyberjaya Hospital", state: "Selangor" },
+  
+  // Terengganu
+  { value: "hospital-sultanah-nur-zahirah", label: "Hospital Sultanah Nur Zahirah", state: "Terengganu" },
+  { value: "hospital-dungun", label: "Hospital Dungun", state: "Terengganu" },
+  { value: "hospital-kemaman", label: "Hospital Kemaman", state: "Terengganu" },
+  { value: "hospital-besut", label: "Hospital Besut", state: "Terengganu" },
+  { value: "hospital-hulu-terengganu", label: "Hospital Hulu Terengganu", state: "Terengganu" },
+  { value: "hospital-setiu", label: "Hospital Setiu", state: "Terengganu" }
+];
+
 // Extend the database schema with additional frontend-only fields
 const patientAssessmentSchema = insertAssessmentSchema.extend({
   // Additional fields for duration units
@@ -1398,11 +1578,19 @@ Generated by Malaysian EMTS Assist Tool
                 <FormItem>
                   <FormLabel>Destination Health Facility *</FormLabel>
                   <FormControl>
-                    <Input 
-                      placeholder="Hospital name or health facility" 
-                      data-testid="input-destination"
-                      {...field} 
-                    />
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger data-testid="select-destination">
+                        <SelectValue placeholder="Select destination hospital" />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-60">
+                        {malaysianHospitals.map((hospital) => (
+                          <SelectItem key={hospital.value} value={hospital.label}>
+                            <span className="font-medium">{hospital.label}</span>
+                            <span className="text-xs text-gray-500 ml-1">({hospital.state})</span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormControl>
                 </FormItem>
               )}
