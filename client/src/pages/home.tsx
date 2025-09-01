@@ -4,6 +4,8 @@ import PatientAssessment from '@/components/PatientAssessment';
 import ClinicalCalculators from '@/components/ClinicalCalculators';
 import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
 import About from '@/components/About';
+import InstallPrompt from '@/components/InstallPrompt';
+import { ConnectionIndicator } from '@/components/NetworkStatus';
 
 import { Button } from '@/components/ui/button';
 import { Save, Stethoscope } from 'lucide-react';
@@ -49,16 +51,19 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans">
+    <div className="bg-gray-50 min-h-screen font-sans touch-form safe-area-top safe-area-bottom">
       {/* App Header */}
-      <header className="bg-medical-blue text-white elevation-4 sticky top-0 z-50">
+      <header className="bg-medical-blue text-white elevation-4 sticky top-0 z-50 safe-area-top">
         <div className="px-4 py-4">
-          <div className="flex items-center space-x-3">
-            <Stethoscope className="text-2xl" />
-            <div>
-              <h1 className="text-lg font-medium">Malaysian EMTS Assist Tool</h1>
-              <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <Stethoscope className="text-2xl" />
+              <div>
+                <h1 className="text-lg font-medium">Malaysian EMTS Assist Tool</h1>
+                <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
+              </div>
             </div>
+            <ConnectionIndicator />
           </div>
         </div>
       </header>
@@ -112,12 +117,15 @@ export default function Home() {
 
       {/* Floating Action Button */}
       <Button
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-50"
+        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-50 safe-area-bottom"
         onClick={handleSaveData}
         data-testid="fab-save"
       >
         <Save className="h-6 w-6" />
       </Button>
+
+      {/* PWA Install Prompt */}
+      <InstallPrompt />
     </div>
   );
 }
