@@ -52,23 +52,25 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans touch-form safe-area-top safe-area-bottom">
-      {/* App Header */}
-      <header className="bg-medical-blue text-white elevation-4 sticky top-0 z-50 safe-area-top">
-        <div className="px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-medium">MedRespond</h1>
-              <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
+    <div className="bg-gray-50 min-h-screen font-sans touch-form">
+      {/* Fixed Header Container */}
+      <div className="fixed top-0 left-0 right-0 z-50">
+        {/* App Header */}
+        <header className="bg-medical-blue text-white elevation-4" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+          <div className="px-4 py-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-lg font-medium">MedRespond</h1>
+                <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
+              </div>
+              <ConnectionIndicator />
             </div>
-            <ConnectionIndicator />
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Tab Navigation */}
-      <nav className="bg-white elevation-2 sticky top-16 z-40">
-        <div className="flex overflow-x-auto">
+        {/* Tab Navigation */}
+        <nav className="bg-white elevation-2 border-t border-gray-200">
+          <div className="flex overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -84,11 +86,15 @@ export default function Home() {
               <span>{tab.label}</span>
             </button>
           ))}
-        </div>
-      </nav>
+          </div>
+        </nav>
+      </div>
 
-      {/* Tab Content */}
-      <div className="p-4 pb-24">
+      {/* Tab Content with proper top margin */}
+      <div className="p-4 pb-24" style={{ 
+        marginTop: 'calc(140px + env(safe-area-inset-top))',
+        paddingBottom: 'calc(6rem + env(safe-area-inset-bottom))'
+      }}>
         {activeTab === 'emergency' && (
           <EmergencyMode />
         )}
@@ -115,7 +121,8 @@ export default function Home() {
 
       {/* Floating Action Button */}
       <Button
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-50 safe-area-bottom"
+        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-40"
+        style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}
         onClick={handleSaveData}
         data-testid="fab-save"
       >

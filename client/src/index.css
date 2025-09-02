@@ -97,18 +97,28 @@
     padding-right: env(safe-area-inset-right);
   }
 
-  /* Fullscreen app styles */
-  .fullscreen-app {
-    height: 100vh;
-    height: 100dvh; /* Dynamic viewport height for mobile browsers */
-    overflow: hidden;
+  /* Fixed scrolling for mobile browsers */
+  html, body {
+    height: 100%;
+    position: relative;
   }
 
-  /* Improve scrolling performance */
-  .scroll-container {
-    -webkit-overflow-scrolling: touch;
+  #root {
+    height: 100%;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+  }
+
+  /* Prevent viewport jumping on mobile */
+  .fixed-viewport {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
