@@ -55,13 +55,13 @@ export default function Home() {
     <div className="bg-gray-50 min-h-screen font-sans touch-form safe-area-top safe-area-bottom">
       {/* App Header */}
       <header className="bg-medical-blue text-white elevation-4 sticky top-0 z-50 safe-area-top">
-        <div className="px-4 py-4">
+        <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <img 
                 src={logoUrl} 
                 alt="MedRespond Logo" 
-                className="h-10 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
               <div>
                 <h1 className="text-lg font-medium">MedRespond</h1>

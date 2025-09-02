@@ -20,7 +20,7 @@ export default function About() {
             <img 
               src={logoUrl} 
               alt="MedRespond Logo" 
-              className="h-16 w-auto object-contain"
+              className="h-20 w-auto object-contain"
             />
             <h3 className="font-semibold text-lg">MedRespond</h3>
           </div>
