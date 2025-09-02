@@ -1,7 +1,7 @@
 {
-  "name": "Malaysian EMTS Assist Tool",
-  "short_name": "EMTS Assist",
-  "description": "Emergency Medical Technician Support tool for Malaysian healthcare providers",
+  "name": "MedRespond",
+  "short_name": "MedRespond",
+  "description": "Professional emergency medical response tool for Malaysian EMTs featuring patient assessment, clinical calculators, and ATMIST reporting.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

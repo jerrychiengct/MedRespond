@@ -59,7 +59,7 @@ export default function Home() {
             <div className="flex items-center space-x-3">
               <Stethoscope className="text-2xl" />
               <div>
-                <h1 className="text-lg font-medium">Malaysian EMTS Assist Tool</h1>
+                <h1 className="text-lg font-medium">MedRespond</h1>
                 <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
               </div>
             </div>

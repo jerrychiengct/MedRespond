@@ -1,8 +1,8 @@
-# Malaysian EMTS Assist Tool
+# MedRespond
 
 ## Overview
 
-The Malaysian EMTS Assist Tool is a pre-hospital emergency response simulation application designed for Emergency Medical Technicians and Support staff (EMTS) in Malaysia. Currently built for educational and training purposes, this tool provides comprehensive patient assessment simulations, clinical calculators, and automated ATMIST (Age, Trauma, Mechanism, Illness, Signs/Symptoms, Treatment) report generation. Built as a full-stack web application with React frontend and Express backend, it serves as a learning platform for emergency patient documentation and handover processes, with hopes of one day serving real pre-hospital care providers.
+MedRespond is a professional pre-hospital emergency response application designed for Emergency Medical Technicians and Support staff (EMTS) in Malaysia. Currently built for educational and training purposes, this tool provides comprehensive patient assessment simulations, clinical calculators, and automated ATMIST (Age, Trauma, Mechanism, Illness, Signs/Symptoms, Treatment) report generation. Built as a full-stack web application with React frontend and Express backend, it serves as a learning platform for emergency patient documentation and handover processes, with hopes of one day serving real pre-hospital care providers.
 
 ## User Preferences
 

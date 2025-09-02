@@ -82,7 +82,7 @@ export default function InstallPrompt() {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-medium text-blue-900">
-              Install EMTS Assist App
+              Install MedRespond App
             </h3>
             <p className="text-xs text-blue-700 mt-1">
               {isIOS 
@@ -146,7 +146,7 @@ export function IOSInstallInstructions() {
       <Card className="w-full max-w-sm">
         <CardContent className="p-6 text-center">
           <Smartphone className="h-12 w-12 mx-auto text-blue-600 mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Install EMTS Assist</h3>
+          <h3 className="text-lg font-semibold mb-2">Install MedRespond</h3>
           <p className="text-sm text-gray-600 mb-4">
             To install this app on your iPhone:
           </p>

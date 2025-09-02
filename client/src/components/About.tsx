@@ -16,7 +16,7 @@ export default function About() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <h3 className="font-semibold text-lg mb-2">Malaysian EMTS Assist Tool</h3>
+            <h3 className="font-semibold text-lg mb-2">MedRespond</h3>
             
             {/* Educational Use Disclaimer */}
             <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4 rounded-r-lg">
@@ -38,10 +38,9 @@ export default function About() {
             </div>
             
             <p className="text-gray-600 leading-relaxed">
-              A comprehensive pre-hospital emergency response simulation application designed specifically for 
-              Emergency Medical Technicians and Support staff (EMTS) in Malaysia. This tool helps practice 
-              patient assessment, clinical calculations, and emergency documentation following Malaysian 
-              medical protocols and standards.
+              A professional pre-hospital emergency response application designed for Emergency Medical 
+              Technicians and Support staff (EMTS) in Malaysia. MedRespond helps practice patient assessment, 
+              clinical calculations, and emergency documentation following Malaysian medical protocols and standards.
             </p>
           </div>
           
