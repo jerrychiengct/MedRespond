@@ -1,6 +1,6 @@
 // Service Worker for Malaysian EMTS Assist Tool
-const CACHE_NAME = 'emts-assist-v1.0.0';
-const API_CACHE_NAME = 'emts-api-cache-v1.0.0';
+const CACHE_NAME = 'emts-assist-v1.0.1';
+const API_CACHE_NAME = 'emts-api-cache-v1.0.1';
 
 // Static assets to cache for offline use
 const STATIC_ASSETS = [
