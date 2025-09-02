@@ -56,13 +56,7 @@ export default function Home() {
       {/* App Header */}
       <header className="bg-medical-blue text-white elevation-4 sticky top-0 z-50 safe-area-top">
         <div className="px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div>
-                <h1 className="text-lg font-medium">MedRespond</h1>
-                <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
-              </div>
-            </div>
+          <div className="flex items-center justify-end">
             <ConnectionIndicator />
           </div>
         </div>
