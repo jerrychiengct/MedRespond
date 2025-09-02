@@ -15,7 +15,7 @@
       "purpose": "maskable any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
@@ -46,7 +46,7 @@
     },
     {
       "name": "Patient Assessment",
-      "short_name": "Assessment",
+      "short_name": "Assessment", 
       "description": "Full patient assessment form",
       "url": "/?tab=assessment",
       "icons": [

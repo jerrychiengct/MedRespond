@@ -8,7 +8,8 @@ import InstallPrompt from '@/components/InstallPrompt';
 import { ConnectionIndicator } from '@/components/NetworkStatus';
 
 import { Button } from '@/components/ui/button';
-import { Save, Stethoscope } from 'lucide-react';
+import { Save } from 'lucide-react';
+import logoUrl from '@assets/1756817025944_1756819491673.jpg';
 
 type TabType = 'emergency' | 'assessment-report' | 'calculators' | 'care-notes' | 'about';
 
@@ -57,7 +58,11 @@ export default function Home() {
         <div className="px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <Stethoscope className="text-2xl" />
+              <img 
+                src={logoUrl} 
+                alt="MedRespond Logo" 
+                className="h-10 w-auto object-contain"
+              />
               <div>
                 <h1 className="text-lg font-medium">MedRespond</h1>
                 <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
