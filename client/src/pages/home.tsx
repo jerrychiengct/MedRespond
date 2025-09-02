@@ -9,7 +9,7 @@ import { ConnectionIndicator } from '@/components/NetworkStatus';
 
 import { Button } from '@/components/ui/button';
 import { Save } from 'lucide-react';
-import logoUrl from '/logo-transparent-bold.png';
+import logoUrl from '@assets/1756824647468_1756824670832.jpg';
 
 type TabType = 'emergency' | 'assessment-report' | 'calculators' | 'care-notes' | 'about';
 
