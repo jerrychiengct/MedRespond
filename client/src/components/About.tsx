@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, User, Code, Heart } from 'lucide-react';
 import bankQrCode from '@assets/QR_1756560753691.png';
 import bitcoinQrCode from '@assets/qr_code_png_1756635425093.png';
-import logoUrl from '@assets/1756824647468_1756824670832.jpg';
+import logoUrl from '@assets/generated_images/MedRespond_logo_white_text_e6e06643.png';
 
 export default function About() {
   return (
