@@ -9,7 +9,7 @@ import { ConnectionIndicator } from '@/components/NetworkStatus';
 
 import { Button } from '@/components/ui/button';
 import { Save } from 'lucide-react';
-import logoUrl from '@assets/generated_images/MedRespond_logo_white_text_e6e06643.png';
+
 
 type TabType = 'emergency' | 'assessment-report' | 'calculators' | 'care-notes' | 'about';
 
@@ -58,11 +58,6 @@ export default function Home() {
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <img 
-                src={logoUrl} 
-                alt="MedRespond Logo" 
-                className="h-16 w-auto object-contain"
-              />
               <div>
                 <h1 className="text-lg font-medium">MedRespond</h1>
                 <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
