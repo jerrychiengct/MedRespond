@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, User, Code, Heart } from 'lucide-react';
 import bankQrCode from '@assets/QR_1756560753691.png';
 import bitcoinQrCode from '@assets/qr_code_png_1756635425093.png';
-import logoUrl from '/logo-transparent.png';
+import logoUrl from '/logo-transparent-bold.png';
 
 export default function About() {
   return (
@@ -20,7 +20,7 @@ export default function About() {
             <img 
               src={logoUrl} 
               alt="MedRespond Logo" 
-              className="h-20 w-auto object-contain"
+              className="h-24 w-auto object-contain"
             />
             <h3 className="font-semibold text-lg">MedRespond</h3>
           </div>
