@@ -26,7 +26,7 @@ export default function Home() {
     },
     {
       id: 'assessment-report' as const,
-      label: 'Full Assessment',
+      label: 'Assessment & Report',
       icon: 'assignment',
     },
     {
