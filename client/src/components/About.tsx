@@ -72,6 +72,39 @@ export default function About() {
         </CardContent>
       </Card>
 
+      {/* Early Patrons Section */}
+      <Card className="elevation-2 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Heart className="h-5 w-5 text-red-500" />
+            <span>Early Patrons & Supporters</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-gray-700 leading-relaxed">
+            Special recognition for our early supporters who believe in improving emergency medical care in Malaysia.
+          </p>
+          
+          <div className="bg-white rounded-lg p-4 border border-blue-100">
+            <h4 className="font-medium text-blue-900 mb-3">🌟 Founding Patrons</h4>
+            <div className="text-center py-4">
+              <p className="text-gray-500 text-sm italic">
+                Be the first to support MedRespond development and have your name featured here as a founding patron!
+              </p>
+              <p className="text-xs text-gray-400 mt-2">
+                Early supporters will be permanently recognized for their contribution to Malaysian emergency medical services.
+              </p>
+            </div>
+            {/* Future patron names will be added here dynamically
+            <div className="grid md:grid-cols-2 gap-2">
+              <div className="text-blue-700 font-medium">🎖️ [Patron Name 1]</div>
+              <div className="text-blue-700 font-medium">🎖️ [Patron Name 2]</div>
+            </div>
+            */}
+          </div>
+        </CardContent>
+      </Card>
+
       {/* About the Author */}
       <Card className="elevation-2">
         <CardHeader>
