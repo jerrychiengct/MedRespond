@@ -14,6 +14,12 @@ export const patients = pgTable("patients", {
 export const assessments = pgTable("assessments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   patientId: varchar("patient_id").references(() => patients.id),
+  
+  // Patient demographics (duplicated for form handling)
+  age: integer("age"),
+  gender: text("gender"),
+  ethnic: text("ethnic"),
+  
   primaryComplaint: text("primary_complaint").notNull(),
   complaintDetails: text("complaint_details"),
   
