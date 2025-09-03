@@ -31,14 +31,21 @@ export default function PWAInstallButton() {
   useEffect(() => {
     // Check if running in standalone mode (already installed)
     const standalone = window.matchMedia('(display-mode: standalone)').matches ||
-                      (window.navigator as any).standalone === true;
+                      (window.navigator as any).standalone === true ||
+                      window.matchMedia('(display-mode: fullscreen)').matches;
     setIsStandalone(standalone);
 
     // Check if iOS
     const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     setIsIOS(iOS);
 
-    console.log('PWA Install Button initialized:', { standalone, iOS });
+    console.log('PWA Install Button initialized:', { standalone, iOS, userAgent: navigator.userAgent });
+
+    // Always show button initially for iOS or if not standalone
+    if (iOS && !standalone) {
+      setCanInstall(true);
+      console.log('iOS device detected, showing install button');
+    }
 
     // Listen for the beforeinstallprompt event
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -50,18 +57,30 @@ export default function PWAInstallButton() {
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // Set initial install capability
-    setTimeout(() => {
-      setCanInstall(iOS || deferredPrompt !== null);
-    }, 1000);
+    // For non-iOS devices, show button regardless to enable manual install
+    if (!iOS && !standalone) {
+      setTimeout(() => {
+        console.log('Non-iOS device, showing install button for manual install');
+        setCanInstall(true); // Always show for manual install instructions
+      }, 1000);
+    }
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
-  }, []);
+  }, [deferredPrompt]);
 
-  const handleInstall = async () => {
-    console.log('Install button clicked', { deferredPrompt, isIOS, isStandalone });
+  const handleInstall = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    console.log('Install button clicked', { 
+      deferredPrompt: !!deferredPrompt, 
+      isIOS, 
+      isStandalone,
+      canInstall,
+      userAgent: navigator.userAgent 
+    });
     
     if (deferredPrompt) {
       try {
@@ -75,34 +94,46 @@ export default function PWAInstallButton() {
             title: "App Installing",
             description: "MedRespond is being installed to your device.",
           });
+        } else {
+          console.log('User dismissed install prompt');
         }
         
         setDeferredPrompt(null);
+        setCanInstall(false);
       } catch (error) {
         console.error('Install prompt failed:', error);
-        toast({
-          title: "Install Failed", 
-          description: "Unable to install the app. Please try again later.",
-          variant: "destructive",
-        });
+        // Still show iOS instructions as fallback
+        if (isIOS) {
+          setShowInstructions(true);
+        } else {
+          toast({
+            title: "Install Error", 
+            description: "Please try manually: share menu → Add to Home Screen",
+            variant: "destructive",
+          });
+        }
       }
     } else if (isIOS) {
       console.log('Showing iOS instructions');
       setShowInstructions(true);
     } else {
-      console.log('Install not available');
+      console.log('No install method available, showing instructions anyway');
       toast({
-        title: "Install Not Available",
-        description: "App installation is not available on this device.",
-        variant: "destructive",
+        title: "Manual Install",
+        description: "Use your browser's menu to 'Add to Home Screen' or 'Install App'",
       });
     }
   };
 
   // Don't show if already installed
   if (isStandalone) {
+    console.log('App already installed, hiding button');
     return null;
   }
+
+  // Always show button for debugging, but indicate state
+  const buttonText = canInstall ? 'Install App' : 'Install';
+  const buttonColor = canInstall ? 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700' : 'bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700';
 
   return (
     <>
@@ -110,14 +141,21 @@ export default function PWAInstallButton() {
         variant="outline" 
         size="sm"
         onClick={handleInstall}
-        disabled={!canInstall}
-        className="flex items-center space-x-2 bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
+        className={`flex items-center space-x-2 ${buttonColor}`}
         data-testid="button-pwa-install"
+        title={canInstall ? 'Install MedRespond app' : 'Install options available'}
       >
         <Download className="h-4 w-4" />
-        <span className="hidden sm:inline">Install App</span>
+        <span className="hidden sm:inline">{buttonText}</span>
         <span className="sm:hidden">Install</span>
       </Button>
+      
+      {/* Debug info for troubleshooting */}
+      {process.env.NODE_ENV === 'development' && (
+        <div className="fixed bottom-2 left-2 bg-black text-white text-xs p-2 rounded opacity-50 pointer-events-none">
+          PWA: {canInstall ? 'Ready' : 'Waiting'} | iOS: {isIOS ? 'Yes' : 'No'} | Standalone: {isStandalone ? 'Yes' : 'No'}
+        </div>
+      )}
 
       {/* iOS Installation Instructions Dialog */}
       <Dialog open={showInstructions} onOpenChange={setShowInstructions}>

@@ -18,6 +18,8 @@
     }
   ],
   "prefer_related_applications": false,
+  "scope": "/",
+  "lang": "en",
   "shortcuts": [
     {
       "name": "Emergency Mode",
