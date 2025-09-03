@@ -665,13 +665,13 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
                 <FormField
                   control={form.control}
                   name="airway"
                   render={({ field }) => (
                     <FormItem>
-                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                      <div className={`p-3 md:p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-red-100 border-red-400 shadow-md' 
                           : 'bg-white border-red-200 hover:border-red-300'
@@ -682,14 +682,14 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                               checked={field.value}
                               onCheckedChange={field.onChange}
                               data-testid="checkbox-airway"
-                              className="data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600"
+                              className="data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600 h-5 w-5"
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-red-600 text-lg cursor-pointer">
+                            <FormLabel className="font-bold text-red-600 text-base md:text-lg cursor-pointer">
                               AIRWAY
                             </FormLabel>
-                            <p className="text-sm text-gray-700 mt-1">Management needed</p>
+                            <p className="text-xs md:text-sm text-gray-700 mt-1">Management needed</p>
                           </div>
                         </div>
                       </div>
@@ -701,7 +701,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   name="breathing"
                   render={({ field }) => (
                     <FormItem>
-                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                      <div className={`p-3 md:p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-blue-100 border-blue-400 shadow-md' 
                           : 'bg-white border-blue-200 hover:border-blue-300'
@@ -712,14 +712,14 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                               checked={field.value}
                               onCheckedChange={field.onChange}
                               data-testid="checkbox-breathing"
-                              className="data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                              className="data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600 h-5 w-5"
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-blue-600 text-lg cursor-pointer">
+                            <FormLabel className="font-bold text-blue-600 text-base md:text-lg cursor-pointer">
                               BREATHING
                             </FormLabel>
-                            <p className="text-sm text-gray-700 mt-1">Support provided</p>
+                            <p className="text-xs md:text-sm text-gray-700 mt-1">Support provided</p>
                           </div>
                         </div>
                       </div>
@@ -731,7 +731,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   name="circulation"
                   render={({ field }) => (
                     <FormItem>
-                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                      <div className={`p-3 md:p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-green-100 border-green-400 shadow-md' 
                           : 'bg-white border-green-200 hover:border-green-300'
@@ -742,14 +742,14 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                               checked={field.value}
                               onCheckedChange={field.onChange}
                               data-testid="checkbox-circulation"
-                              className="data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+                              className="data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 h-5 w-5"
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-green-600 text-lg cursor-pointer">
+                            <FormLabel className="font-bold text-green-600 text-base md:text-lg cursor-pointer">
                               CIRCULATION
                             </FormLabel>
-                            <p className="text-sm text-gray-700 mt-1">IV/Bleeding control</p>
+                            <p className="text-xs md:text-sm text-gray-700 mt-1">IV/Bleeding control</p>
                           </div>
                         </div>
                       </div>
