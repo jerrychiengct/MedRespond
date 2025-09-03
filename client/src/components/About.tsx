@@ -155,20 +155,24 @@ export default function About() {
           
           <div className="bg-white rounded-lg p-4 border border-blue-100">
             <h4 className="font-medium text-blue-900 mb-3">🌟 Founding Patrons</h4>
-            <div className="text-center py-4">
-              <p className="text-gray-500 text-sm italic">
-                Be the first to support MedRespond development and have your name featured here as a founding patron!
-              </p>
-              <p className="text-xs text-gray-400 mt-2">
-                Early supporters will be permanently recognized for their contribution to Malaysian emergency medical services.
-              </p>
+            <div className="space-y-3">
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
+                <div className="flex items-center space-x-3">
+                  <div className="text-2xl">🎖️</div>
+                  <div>
+                    <div className="text-blue-800 font-semibold">The AMO Updates</div>
+                    <div className="text-blue-700 text-sm">Mohd Amizam bin Omar</div>
+                    <div className="text-blue-600 text-xs mt-1">First Founding Patron • Early Supporter of Malaysian Emergency Medical Services</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="text-center py-2 border-t border-blue-100">
+                <p className="text-xs text-gray-500">
+                  Thank you to our founding patron for believing in improving emergency medical care in Malaysia.
+                </p>
+              </div>
             </div>
-            {/* Future patron names will be added here dynamically
-            <div className="grid md:grid-cols-2 gap-2">
-              <div className="text-blue-700 font-medium">🎖️ [Patron Name 1]</div>
-              <div className="text-blue-700 font-medium">🎖️ [Patron Name 2]</div>
-            </div>
-            */}
           </div>
         </CardContent>
       </Card>
