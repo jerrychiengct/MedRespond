@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useMalaysianTime } from '@/hooks/useMalaysianTime';
 import { 
   Heart, 
   Zap, 
@@ -9,7 +10,9 @@ import {
   Car, 
   AlertTriangle,
   Timer,
-  Phone
+  Phone,
+  Wifi,
+  WifiOff
 } from 'lucide-react';
 
 interface QuickActionsProps {
@@ -111,6 +114,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
 
 export default function QuickActions({ onTemplateSelect }: QuickActionsProps) {
   const [showCriticalOnly, setShowCriticalOnly] = useState(false);
+  const { time, date, isOfficial, syncNow } = useMalaysianTime();
   
   const filteredTemplates = showCriticalOnly 
     ? emergencyTemplates.filter(t => t.priority === 'critical')
@@ -129,10 +133,28 @@ export default function QuickActions({ onTemplateSelect }: QuickActionsProps) {
             </div>
           </div>
           <div className="text-right">
-            <div className="text-2xl font-mono font-bold">
-              {new Date().toLocaleTimeString('en-MY', { hour12: false })}
+            <div className="text-2xl font-mono font-bold flex items-center space-x-2">
+              <span>{time}</span>
+              {isOfficial ? (
+                <span title="Synced with SIRIM MST">
+                  <Wifi className="h-4 w-4 text-green-300" />
+                </span>
+              ) : (
+                <span title="Local time (SIRIM sync unavailable)">
+                  <WifiOff className="h-4 w-4 text-yellow-300" />
+                </span>
+              )}
             </div>
-            <div className="text-xs text-red-100">Current Time</div>
+            <div className="text-xs text-red-100">
+              {isOfficial ? 'Official MST (SIRIM)' : 'Local Malaysian Time'}
+            </div>
+            <button 
+              onClick={syncNow}
+              className="text-xs text-red-200 hover:text-white underline mt-1"
+              title="Sync with SIRIM now"
+            >
+              Sync Now
+            </button>
           </div>
         </div>
       </div>
