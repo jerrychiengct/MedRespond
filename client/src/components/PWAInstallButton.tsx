@@ -26,24 +26,34 @@ export default function PWAInstallButton() {
   const [isStandalone, setIsStandalone] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const { toast } = useToast();
+  const [canInstall, setCanInstall] = useState(false);
 
   useEffect(() => {
     // Check if running in standalone mode (already installed)
-    setIsStandalone(
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true
-    );
+    const standalone = window.matchMedia('(display-mode: standalone)').matches ||
+                      (window.navigator as any).standalone === true;
+    setIsStandalone(standalone);
 
     // Check if iOS
-    setIsIOS(/iPad|iPhone|iPod/.test(navigator.userAgent));
+    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    setIsIOS(iOS);
+
+    console.log('PWA Install Button initialized:', { standalone, iOS });
 
     // Listen for the beforeinstallprompt event
     const handleBeforeInstallPrompt = (e: Event) => {
+      console.log('beforeinstallprompt event fired');
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
+      setCanInstall(true);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    // Set initial install capability
+    setTimeout(() => {
+      setCanInstall(iOS || deferredPrompt !== null);
+    }, 1000);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -51,11 +61,15 @@ export default function PWAInstallButton() {
   }, []);
 
   const handleInstall = async () => {
+    console.log('Install button clicked', { deferredPrompt, isIOS, isStandalone });
+    
     if (deferredPrompt) {
       try {
+        console.log('Using native install prompt');
         await deferredPrompt.prompt();
         const choiceResult = await deferredPrompt.userChoice;
         
+        console.log('Install choice:', choiceResult.outcome);
         if (choiceResult.outcome === 'accepted') {
           toast({
             title: "App Installing",
@@ -73,8 +87,10 @@ export default function PWAInstallButton() {
         });
       }
     } else if (isIOS) {
+      console.log('Showing iOS instructions');
       setShowInstructions(true);
     } else {
+      console.log('Install not available');
       toast({
         title: "Install Not Available",
         description: "App installation is not available on this device.",
@@ -87,8 +103,6 @@ export default function PWAInstallButton() {
   if (isStandalone) {
     return null;
   }
-
-  const canInstall = deferredPrompt || isIOS;
 
   return (
     <>

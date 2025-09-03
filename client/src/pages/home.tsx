@@ -21,11 +21,11 @@ export default function Home() {
   const [currentPatientId, setCurrentPatientId] = useState<string | null>(null);
   const [currentAssessmentId, setCurrentAssessmentId] = useState<string | null>(null);
 
-  // Enable privacy cleanup on app close/hide
-  usePrivacyCleanup();
-  
   // Enable performance optimizations
   const { debounce, throttle } = usePerformanceOptimization();
+  
+  // Re-enable privacy cleanup (now safe)
+  usePrivacyCleanup();
 
   const tabs = [
     {

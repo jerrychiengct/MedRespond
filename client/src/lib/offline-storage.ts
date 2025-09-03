@@ -22,9 +22,10 @@ class OfflineStorage {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(this.dbName, this.version);
 
-      request.onerror = () => {
-        console.error('Failed to open IndexedDB');
-        reject(request.error);
+      request.onerror = (error) => {
+        console.error('Failed to open IndexedDB:', error);
+        // Don't reject, resolve to allow app to continue
+        resolve();
       };
 
       request.onsuccess = () => {
