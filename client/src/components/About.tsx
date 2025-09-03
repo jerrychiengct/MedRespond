@@ -33,7 +33,7 @@ export default function About() {
                   </p>
                   <p className="text-sm text-blue-600 mt-1">
                     This tool is currently designed for educational simulation purposes only. 
-                    We hope that one day it will be able to serve pre-hospital care providers 
+                    I hope that one day it will be able to serve pre-hospital care providers 
                     in real emergency situations.
                   </p>
                 </div>
@@ -112,7 +112,7 @@ export default function About() {
         </CardHeader>
         <CardContent>
           <p className="text-blue-700 mb-4">
-            We value your input! Join our community to share your views, recommendations, and suggestions for improving MedRespond. Your feedback helps us enhance the tool for Malaysian emergency medical professionals.
+            I value your input! Join our community to share your views, recommendations, and suggestions for improving MedRespond. Your feedback helps me enhance the tool for Malaysian emergency medical professionals.
           </p>
           <div className="bg-white rounded-lg p-4 border border-blue-200">
             <div className="flex items-center space-x-3">
