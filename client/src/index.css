@@ -5,22 +5,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Force ABC Assessment vertical layout on mobile */
-@media (max-width: 767px) {
-  .abc-mobile-vertical {
-    display: block !important;
-    flex-direction: column !important;
-  }
-  
-  .abc-mobile-vertical > * {
-    display: block !important;
-    width: 100% !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  .abc-mobile-vertical > *:last-child {
-    margin-bottom: 0 !important;
-  }
+/* Force ABC Assessment vertical layout on ALL devices */
+.abc-vertical-forced {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+.abc-vertical-forced > * {
+  display: block !important;
+  width: 100% !important;
+  flex-shrink: 0 !important;
 }
 
 /* PWA and Mobile Optimizations */
