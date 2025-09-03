@@ -754,17 +754,20 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   )}
                 />
                 
-                {/* State Filter for Destination */}
+                {/* Step 1: Select State */}
                 <div>
-                  <label htmlFor="state-filter-emergency" className="block text-sm font-medium text-gray-700 mb-2">
-                    Filter by State (Optional)
-                  </label>
-                  <Select value={selectedState} onValueChange={setSelectedState}>
-                    <SelectTrigger data-testid="select-state-filter-emergency">
-                      <SelectValue placeholder="Select state to filter hospitals" />
+                  <FormLabel className="text-sm font-medium text-gray-700 mb-2 block">
+                    Step 1: Select State *
+                  </FormLabel>
+                  <Select value={selectedState} onValueChange={(value) => {
+                    setSelectedState(value);
+                    // Clear destination when state changes
+                    form.setValue('destination', '');
+                  }}>
+                    <SelectTrigger data-testid="select-state-emergency" className="mb-3">
+                      <SelectValue placeholder="Choose state first" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All States</SelectItem>
                       {malaysianStates.map((state) => (
                         <SelectItem key={state} value={state}>
                           {state}
@@ -774,6 +777,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   </Select>
                 </div>
 
+                {/* Step 2: Select Hospital */}
                 <FormField
                   control={form.control}
                   name="destination"
@@ -781,41 +785,50 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                     <FormItem>
                       <FormLabel className="flex items-center space-x-2">
                         <Phone className="h-4 w-4" />
-                        <span>Destination *</span>
+                        <span>Step 2: Destination Hospital *</span>
+                        {selectedState && (
+                          <span className="text-xs text-blue-600 ml-2">
+                            ({filteredHospitals.length} in {selectedState})
+                          </span>
+                        )}
                       </FormLabel>
                       <FormControl>
-                        <Select onValueChange={field.onChange} value={field.value || ''}>
+                        <Select 
+                          onValueChange={field.onChange} 
+                          value={field.value || ''}
+                          disabled={!selectedState}
+                        >
                           <SelectTrigger data-testid="select-destination-emergency">
                             <SelectValue placeholder={
-                              selectedState 
-                                ? `Select hospital in ${selectedState}` 
-                                : "Select destination hospital"
+                              !selectedState 
+                                ? "Select state first" 
+                                : `Choose hospital in ${selectedState}`
                             } />
                           </SelectTrigger>
                           <SelectContent className="max-h-60">
-                            {filteredHospitals.length > 0 ? (
+                            {selectedState && filteredHospitals.length > 0 ? (
                               filteredHospitals.map((hospital) => (
                                 <SelectItem key={hospital.value} value={hospital.label}>
-                                  <div className="flex flex-col">
-                                    <span className="font-medium">{hospital.label}</span>
-                                    <span className="text-xs text-gray-500">{hospital.state}</span>
-                                  </div>
+                                  <span className="font-medium">{hospital.label}</span>
                                 </SelectItem>
                               ))
+                            ) : selectedState ? (
+                              <div className="p-2 text-sm text-gray-500 text-center">
+                                No hospitals found in {selectedState}
+                              </div>
                             ) : (
                               <div className="p-2 text-sm text-gray-500 text-center">
-                                No hospitals found for selected state
+                                Please select a state first
                               </div>
                             )}
                           </SelectContent>
                         </Select>
                       </FormControl>
-                      <p className="text-xs text-gray-500 mt-1">
-                        {selectedState 
-                          ? `Showing ${filteredHospitals.length} hospitals in ${selectedState}`
-                          : `Showing all ${malaysianHospitals.length} hospitals across Malaysia`
-                        }
-                      </p>
+                      {!selectedState && (
+                        <p className="text-xs text-amber-600 mt-1">
+                          Select a state above to see hospitals
+                        </p>
+                      )}
                     </FormItem>
                   )}
                 />
