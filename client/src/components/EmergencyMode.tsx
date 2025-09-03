@@ -257,7 +257,16 @@ interface EmergencyModeProps {
 export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
   const [currentTime] = useState(new Date().toLocaleTimeString('en-MY', { hour12: false }));
   const [showQuickActions, setShowQuickActions] = useState(true);
+  const [selectedState, setSelectedState] = useState<string>('');
   const { toast } = useToast();
+
+  // Get unique states for the state filter
+  const malaysianStates = Array.from(new Set(malaysianHospitals.map(h => h.state))).sort();
+  
+  // Filter hospitals based on selected state
+  const filteredHospitals = selectedState 
+    ? malaysianHospitals.filter(hospital => hospital.state === selectedState)
+    : malaysianHospitals;
   
   const form = useForm<EmergencyForm>({
     resolver: zodResolver(emergencySchema),
@@ -745,6 +754,26 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   )}
                 />
                 
+                {/* State Filter for Destination */}
+                <div>
+                  <label htmlFor="state-filter-emergency" className="block text-sm font-medium text-gray-700 mb-2">
+                    Filter by State (Optional)
+                  </label>
+                  <Select value={selectedState} onValueChange={setSelectedState}>
+                    <SelectTrigger data-testid="select-state-filter-emergency">
+                      <SelectValue placeholder="Select state to filter hospitals" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All States</SelectItem>
+                      {malaysianStates.map((state) => (
+                        <SelectItem key={state} value={state}>
+                          {state}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 <FormField
                   control={form.control}
                   name="destination"
@@ -755,20 +784,38 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                         <span>Destination *</span>
                       </FormLabel>
                       <FormControl>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value || ''}>
                           <SelectTrigger data-testid="select-destination-emergency">
-                            <SelectValue placeholder="Select destination hospital" />
+                            <SelectValue placeholder={
+                              selectedState 
+                                ? `Select hospital in ${selectedState}` 
+                                : "Select destination hospital"
+                            } />
                           </SelectTrigger>
                           <SelectContent className="max-h-60">
-                            {malaysianHospitals.map((hospital) => (
-                              <SelectItem key={hospital.value} value={hospital.label}>
-                                <span className="font-medium">{hospital.label}</span>
-                                <span className="text-xs text-gray-500 ml-1">({hospital.state})</span>
-                              </SelectItem>
-                            ))}
+                            {filteredHospitals.length > 0 ? (
+                              filteredHospitals.map((hospital) => (
+                                <SelectItem key={hospital.value} value={hospital.label}>
+                                  <div className="flex flex-col">
+                                    <span className="font-medium">{hospital.label}</span>
+                                    <span className="text-xs text-gray-500">{hospital.state}</span>
+                                  </div>
+                                </SelectItem>
+                              ))
+                            ) : (
+                              <div className="p-2 text-sm text-gray-500 text-center">
+                                No hospitals found for selected state
+                              </div>
+                            )}
                           </SelectContent>
                         </Select>
                       </FormControl>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {selectedState 
+                          ? `Showing ${filteredHospitals.length} hospitals in ${selectedState}`
+                          : `Showing all ${malaysianHospitals.length} hospitals across Malaysia`
+                        }
+                      </p>
                     </FormItem>
                   )}
                 />
