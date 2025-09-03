@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download, Smartphone, Share, Plus, Square } from 'lucide-react';
+import { Download, Smartphone, Share, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -8,7 +8,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -22,118 +21,93 @@ interface BeforeInstallPromptEvent extends Event {
 
 export default function PWAInstallButton() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isIOS, setIsIOS] = useState(false);
-  const [isStandalone, setIsStandalone] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const { toast } = useToast();
-  const [canInstall, setCanInstall] = useState(false);
+
+  // Device detection
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                      (window.navigator as any).standalone === true;
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
 
   useEffect(() => {
-    // Check if running in standalone mode (already installed)
-    const standalone = window.matchMedia('(display-mode: standalone)').matches ||
-                      (window.navigator as any).standalone === true ||
-                      window.matchMedia('(display-mode: fullscreen)').matches;
-    setIsStandalone(standalone);
-
-    // Check if iOS
-    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    setIsIOS(iOS);
-
-    console.log('PWA Install Button initialized:', { standalone, iOS, userAgent: navigator.userAgent });
-
-    // Always show button initially for iOS or if not standalone
-    if (iOS && !standalone) {
-      setCanInstall(true);
-      console.log('iOS device detected, showing install button');
-    }
-
-    // Listen for the beforeinstallprompt event
+    // Listen for the beforeinstallprompt event (Chrome/Edge)
     const handleBeforeInstallPrompt = (e: Event) => {
-      console.log('beforeinstallprompt event fired');
+      console.log('PWA: beforeinstallprompt event detected');
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setCanInstall(true);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // For non-iOS devices, show button regardless to enable manual install
-    if (!iOS && !standalone) {
-      setTimeout(() => {
-        console.log('Non-iOS device, showing install button for manual install');
-        setCanInstall(true); // Always show for manual install instructions
-      }, 1000);
-    }
+    console.log('PWA Install Button initialized:', {
+      isIOS,
+      isStandalone,
+      isSafari,
+      isChrome,
+      userAgent: navigator.userAgent
+    });
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
-  }, [deferredPrompt]);
+  }, []);
 
-  const handleInstall = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    console.log('Install button clicked', { 
-      deferredPrompt: !!deferredPrompt, 
-      isIOS, 
+  const handleInstall = async () => {
+    console.log('PWA: Install button clicked', {
+      hasPrompt: !!deferredPrompt,
+      isIOS,
       isStandalone,
-      canInstall,
-      userAgent: navigator.userAgent 
+      isSafari,
+      isChrome
     });
-    
+
+    // If we have a native install prompt (Chrome/Edge), use it
     if (deferredPrompt) {
       try {
-        console.log('Using native install prompt');
+        console.log('PWA: Using native install prompt');
         await deferredPrompt.prompt();
         const choiceResult = await deferredPrompt.userChoice;
         
-        console.log('Install choice:', choiceResult.outcome);
         if (choiceResult.outcome === 'accepted') {
           toast({
-            title: "App Installing",
+            title: "Installing App",
             description: "MedRespond is being installed to your device.",
           });
+          setDeferredPrompt(null);
         } else {
-          console.log('User dismissed install prompt');
+          console.log('PWA: User dismissed install prompt');
         }
-        
-        setDeferredPrompt(null);
-        setCanInstall(false);
       } catch (error) {
-        console.error('Install prompt failed:', error);
-        // Still show iOS instructions as fallback
-        if (isIOS) {
-          setShowInstructions(true);
-        } else {
-          toast({
-            title: "Install Error", 
-            description: "Please try manually: share menu → Add to Home Screen",
-            variant: "destructive",
-          });
-        }
+        console.error('PWA: Install prompt failed:', error);
+        showManualInstructions();
       }
-    } else if (isIOS) {
-      console.log('Showing iOS instructions');
+    } else {
+      // No native prompt available, show manual instructions
+      showManualInstructions();
+    }
+  };
+
+  const showManualInstructions = () => {
+    if (isIOS) {
+      console.log('PWA: Showing iOS Safari instructions');
       setShowInstructions(true);
     } else {
-      console.log('No install method available, showing instructions anyway');
+      console.log('PWA: Showing general manual install instructions');
       toast({
-        title: "Manual Install",
-        description: "Use your browser's menu to 'Add to Home Screen' or 'Install App'",
+        title: "Manual Installation",
+        description: "Look for 'Add to Home Screen' or 'Install App' in your browser menu",
+        duration: 5000,
       });
     }
   };
 
   // Don't show if already installed
   if (isStandalone) {
-    console.log('App already installed, hiding button');
+    console.log('PWA: App already installed, hiding button');
     return null;
   }
-
-  // Always show button for debugging, but indicate state
-  const buttonText = canInstall ? 'Install App' : 'Install';
-  const buttonColor = canInstall ? 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700' : 'bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700';
 
   return (
     <>
@@ -141,21 +115,14 @@ export default function PWAInstallButton() {
         variant="outline" 
         size="sm"
         onClick={handleInstall}
-        className={`flex items-center space-x-2 ${buttonColor}`}
+        className="flex items-center space-x-2 bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
         data-testid="button-pwa-install"
-        title={canInstall ? 'Install MedRespond app' : 'Install options available'}
+        title="Install MedRespond app to your device"
       >
         <Download className="h-4 w-4" />
-        <span className="hidden sm:inline">{buttonText}</span>
+        <span className="hidden sm:inline">Install App</span>
         <span className="sm:hidden">Install</span>
       </Button>
-      
-      {/* Debug info for troubleshooting */}
-      {process.env.NODE_ENV === 'development' && (
-        <div className="fixed bottom-2 left-2 bg-black text-white text-xs p-2 rounded opacity-50 pointer-events-none">
-          PWA: {canInstall ? 'Ready' : 'Waiting'} | iOS: {isIOS ? 'Yes' : 'No'} | Standalone: {isStandalone ? 'Yes' : 'No'}
-        </div>
-      )}
 
       {/* iOS Installation Instructions Dialog */}
       <Dialog open={showInstructions} onOpenChange={setShowInstructions}>
@@ -166,7 +133,7 @@ export default function PWAInstallButton() {
               <span>Install MedRespond</span>
             </DialogTitle>
             <DialogDescription>
-              Add this app to your home screen for quick access and offline use.
+              Add this app to your home screen for quick access and offline capabilities.
             </DialogDescription>
           </DialogHeader>
           
@@ -177,53 +144,49 @@ export default function PWAInstallButton() {
               </div>
             </div>
             
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <div className="flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full text-xs font-medium text-blue-600 flex-shrink-0 mt-0.5">
+                <div className="flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full text-sm font-medium text-blue-600 flex-shrink-0">
                   1
                 </div>
-                <div>
-                  <p className="text-sm font-medium">Tap the Share button</p>
-                  <div className="flex items-center space-x-1 mt-1">
-                    <Square className="h-4 w-4 text-gray-400" />
-                    <Share className="h-3 w-3 text-gray-400" />
-                    <span className="text-xs text-gray-500">at the bottom of Safari</span>
-                  </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Tap the Share button</p>
+                  <p className="text-xs text-gray-500 mt-1">Look for the share icon at the bottom of Safari</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-3">
-                <div className="flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full text-xs font-medium text-blue-600 flex-shrink-0 mt-0.5">
+                <div className="flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full text-sm font-medium text-blue-600 flex-shrink-0">
                   2
                 </div>
-                <div>
-                  <p className="text-sm font-medium">Select "Add to Home Screen"</p>
-                  <div className="flex items-center space-x-1 mt-1">
-                    <Plus className="h-3 w-3 text-gray-400" />
-                    <span className="text-xs text-gray-500">Scroll down if needed</span>
-                  </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Select "Add to Home Screen"</p>
+                  <p className="text-xs text-gray-500 mt-1">Scroll down in the menu if you don't see it</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-3">
-                <div className="flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full text-xs font-medium text-blue-600 flex-shrink-0 mt-0.5">
+                <div className="flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full text-sm font-medium text-blue-600 flex-shrink-0">
                   3
                 </div>
-                <div>
-                  <p className="text-sm font-medium">Tap "Add" to confirm</p>
-                  <p className="text-xs text-gray-500 mt-1">The app will appear on your home screen</p>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Tap "Add"</p>
+                  <p className="text-xs text-gray-500 mt-1">The app icon will appear on your home screen</p>
                 </div>
               </div>
             </div>
             
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-              <p className="text-xs text-blue-700">
-                <strong>Benefits:</strong> Faster access, offline functionality, and better performance for emergency situations.
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+              <p className="text-xs text-green-700">
+                <strong>Benefits:</strong> Instant access, offline functionality, and optimized performance for emergency situations.
               </p>
             </div>
           </div>
           
-          <div className="flex justify-end">
+          <div className="flex justify-end space-x-2">
+            <Button variant="outline" onClick={() => setShowInstructions(false)}>
+              Cancel
+            </Button>
             <Button onClick={() => setShowInstructions(false)}>
               Got it!
             </Button>

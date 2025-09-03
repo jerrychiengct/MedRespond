@@ -1,73 +1,96 @@
-// Enhanced Service Worker for Privacy and Performance
-const CACHE_NAME = 'medrespond-v1';
-const urlsToCache = [
+// Simple and reliable service worker for PWA functionality
+const CACHE_NAME = 'medrespond-v2';
+const STATIC_CACHE = 'medrespond-static-v2';
+
+// Essential files to cache
+const ESSENTIAL_FILES = [
   '/',
-  '/manifest.json',
-  '/static/js/bundle.js',
-  '/static/css/main.css'
+  '/manifest.json'
 ];
 
-// Privacy-focused cache management
-const PRIVACY_MODE = true;
-
+// Install event - cache essential files
 self.addEventListener('install', (event) => {
+  console.log('Service Worker: Installing...');
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(urlsToCache))
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request)
-      .then((response) => {
-        // Return cached version or fetch from network
-        return response || fetch(event.request);
+    caches.open(STATIC_CACHE)
+      .then((cache) => {
+        console.log('Service Worker: Caching essential files');
+        return cache.addAll(ESSENTIAL_FILES);
+      })
+      .then(() => {
+        console.log('Service Worker: Install complete');
+        return self.skipWaiting();
+      })
+      .catch((error) => {
+        console.error('Service Worker: Install failed', error);
       })
   );
 });
 
-// Clear caches when app is closed (privacy feature)
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'CLEAR_CACHE') {
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          return caches.delete(cacheName);
-        })
-      );
-    });
-  }
+// Activate event - clean up old caches
+self.addEventListener('activate', (event) => {
+  console.log('Service Worker: Activating...');
+  event.waitUntil(
+    caches.keys()
+      .then((cacheNames) => {
+        return Promise.all(
+          cacheNames.map((cacheName) => {
+            if (cacheName !== CACHE_NAME && cacheName !== STATIC_CACHE) {
+              console.log('Service Worker: Deleting old cache', cacheName);
+              return caches.delete(cacheName);
+            }
+          })
+        );
+      })
+      .then(() => {
+        console.log('Service Worker: Activation complete');
+        return self.clients.claim();
+      })
+  );
 });
 
-// Handle app visibility change for privacy cleanup
-self.addEventListener('visibilitychange', () => {
-  if (document.hidden && PRIVACY_MODE) {
-    // Clear sensitive data when app becomes hidden
-    caches.keys().then((cacheNames) => {
-      cacheNames.forEach((cacheName) => {
-        if (cacheName.includes('sensitive') || cacheName.includes('patient')) {
-          caches.delete(cacheName);
+// Fetch event - simple cache-first strategy for essential files
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request)
+      .then((response) => {
+        // Return cached version if available
+        if (response) {
+          return response;
         }
-      });
-    });
-  }
+        
+        // Otherwise fetch from network
+        return fetch(event.request)
+          .then((response) => {
+            // Only cache successful responses
+            if (!response || response.status !== 200 || response.type !== 'basic') {
+              return response;
+            }
+            
+            // Clone the response
+            const responseToCache = response.clone();
+            
+            // Cache the response for future use
+            caches.open(CACHE_NAME)
+              .then((cache) => {
+                cache.put(event.request, responseToCache);
+              });
+            
+            return response;
+          })
+          .catch(() => {
+            // Return offline page if available
+            if (event.request.destination === 'document') {
+              return caches.match('/offline.html');
+            }
+          });
+      })
+  );
 });
 
-// Periodic cleanup for privacy
-setInterval(() => {
-  if (PRIVACY_MODE) {
-    // Clear old caches every 30 minutes
-    caches.keys().then((cacheNames) => {
-      cacheNames.forEach((cacheName) => {
-        caches.open(cacheName).then((cache) => {
-          cache.keys().then((requests) => {
-            requests.forEach((request) => {
-              cache.delete(request);
-            });
-          });
-        });
-      });
-    });
+// Message handling for PWA updates
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
   }
-}, 30 * 60 * 1000); // 30 minutes
+});
