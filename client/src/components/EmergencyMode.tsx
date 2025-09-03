@@ -665,17 +665,17 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="abc-vertical-forced space-y-4">
+              <div className="abc-vertical-nuclear">
                 <FormField
                   control={form.control}
                   name="airway"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem style={{display: 'block', width: '100%', marginBottom: '16px'}}>
                       <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-red-100 border-red-400 shadow-md' 
                           : 'bg-white border-red-200 hover:border-red-300'
-                      }`}>
+                      }`} style={{display: 'block', width: '100%'}}>
                         <div className="flex items-center space-x-3">
                           <FormControl>
                             <Checkbox
@@ -700,12 +700,12 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="breathing"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem style={{display: 'block', width: '100%', marginBottom: '16px'}}>
                       <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-blue-100 border-blue-400 shadow-md' 
                           : 'bg-white border-blue-200 hover:border-blue-300'
-                      }`}>
+                      }`} style={{display: 'block', width: '100%'}}>
                         <div className="flex items-center space-x-3">
                           <FormControl>
                             <Checkbox
@@ -730,12 +730,12 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="circulation"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem style={{display: 'block', width: '100%', marginBottom: '0px'}}>
                       <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-green-100 border-green-400 shadow-md' 
                           : 'bg-white border-green-200 hover:border-green-300'
-                      }`}>
+                      }`} style={{display: 'block', width: '100%'}}>
                         <div className="flex items-center space-x-3">
                           <FormControl>
                             <Checkbox

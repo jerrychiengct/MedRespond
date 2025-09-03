@@ -5,17 +5,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Force ABC Assessment vertical layout on ALL devices */
-.abc-vertical-forced {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1rem !important;
+/* Force ABC Assessment vertical layout - Nuclear Option */
+.abc-vertical-nuclear {
+  display: block !important;
 }
 
-.abc-vertical-forced > * {
+.abc-vertical-nuclear > * {
   display: block !important;
   width: 100% !important;
-  flex-shrink: 0 !important;
+  margin-bottom: 1rem !important;
+  float: none !important;
+  clear: both !important;
+}
+
+.abc-vertical-nuclear > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Override any flex or grid that might interfere */
+.abc-vertical-nuclear,
+.abc-vertical-nuclear > *,
+.abc-vertical-nuclear * {
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
 }
 
 /* PWA and Mobile Optimizations */
