@@ -128,6 +128,21 @@ export type PatientWithAssessment = Patient & {
   calculatorResults?: CalculatorResult[];
 };
 
+// Photo documentation table for medical images
+export const photoDocuments = pgTable("photo_documents", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  imageData: varchar("image_data", { length: 10000000 }), // Base64 image data
+  description: varchar("description", { length: 1000 }),
+  category: varchar("category", { length: 50 }), // 'injury', 'condition', 'scene', 'treatment'
+  patientId: varchar("patient_id"),
+  assessmentId: varchar("assessment_id"),
+  timestamp: timestamp("timestamp").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export type PhotoDocument = typeof photoDocuments.$inferSelect;
+export type UpsertPhotoDocument = typeof photoDocuments.$inferInsert;
+
 export type ATMISTData = {
   age: string;
   trauma: string;

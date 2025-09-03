@@ -15,7 +15,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { AlertTriangle, Clock, Heart, MapPin, Phone, Zap } from 'lucide-react';
+import { AlertTriangle, Clock, Heart, MapPin, Phone, Zap, Camera } from 'lucide-react';
+import PhotoCapture, { type PhotoDocument } from '@/components/PhotoCapture';
 
 // Malaysian Government Hospitals List (organized by state)
 const malaysianHospitals = [
@@ -224,6 +225,9 @@ const emergencySchema = z.object({
   complaint: z.string().min(1, 'Primary complaint required'),
   location: z.string().optional(),
   destination: z.string().min(1, 'Destination required'),
+  
+  // Photo documentation
+  photos: z.array(z.any()).optional(),
 });
 
 type EmergencyForm = z.infer<typeof emergencySchema>;
@@ -258,6 +262,7 @@ export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
   const [currentTime] = useState(new Date().toLocaleTimeString('en-MY', { hour12: false }));
   const [showQuickActions, setShowQuickActions] = useState(true);
   const [selectedState, setSelectedState] = useState<string>('');
+  const [photos, setPhotos] = useState<PhotoDocument[]>([]);
   const { toast } = useToast();
 
   // Get unique states for the state filter
@@ -280,6 +285,7 @@ export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
       complaint: '',
       location: '',
       destination: '',
+      photos: [],
     },
   });
 
@@ -311,7 +317,16 @@ export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
   });
 
   const onSubmit = (data: EmergencyForm) => {
-    saveMutation.mutate(data);
+    const emergencyData = {
+      ...data,
+      photos: photos,
+    };
+    saveMutation.mutate(emergencyData);
+  };
+
+  const handlePhotosUpdate = (updatedPhotos: PhotoDocument[]) => {
+    setPhotos(updatedPhotos);
+    form.setValue('photos', updatedPhotos);
   };
 
   const handleTemplateSelect = (template: any) => {
@@ -347,7 +362,8 @@ Type: ${formData.emergencyType}
 Consciousness: ${formData.consciousness?.toUpperCase()}
 Complaint: ${formData.complaint}
 Destination: ${formData.destination}
-ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.circulation ? 'C' : ''}`;
+ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.circulation ? 'C' : ''}
+Photos: ${photos.length} captured`;
   };
 
   // Show quick actions first, then assessment form
@@ -887,6 +903,19 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardContent>
             </Card>
           </div>
+
+          {/* Photo Documentation */}
+          <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center space-x-2 text-purple-800">
+                <Camera className="h-5 w-5" />
+                <span>Photo Documentation</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <PhotoCapture onPhotosUpdate={handlePhotosUpdate} initialPhotos={photos} />
+            </CardContent>
+          </Card>
 
           {/* Quick Report Preview */}
           {form.watch('complaint') && (
