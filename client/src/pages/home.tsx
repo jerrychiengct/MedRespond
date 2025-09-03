@@ -45,7 +45,7 @@ export default function Home() {
     },
     {
       id: 'care-notes' as const,
-      label: 'Care Notes',
+      label: 'Patient Notes',
       icon: 'note_add',
     },
     {
