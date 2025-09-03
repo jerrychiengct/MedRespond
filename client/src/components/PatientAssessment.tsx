@@ -222,15 +222,12 @@ export default function PatientAssessment({ onPatientCreated, onAssessmentCreate
   // Get unique states for the state filter
   const malaysianStates = Array.from(new Set(malaysianHospitals.map(h => h.state))).sort();
   
-  // Debug logging
-  console.log('Malaysian states:', malaysianStates);
-  console.log('Selected state:', selectedState);
-  console.log('Filtered hospitals:', filteredHospitals.length);
-  
   // Filter hospitals based on selected state
   const filteredHospitals = selectedState 
     ? malaysianHospitals.filter(hospital => hospital.state === selectedState)
     : malaysianHospitals;
+  
+
 
   const form = useForm<PatientAssessmentForm>({
     resolver: zodResolver(patientAssessmentSchema),
