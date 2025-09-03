@@ -5,6 +5,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Force ABC Assessment vertical layout on mobile */
+@media (max-width: 767px) {
+  .abc-mobile-vertical {
+    display: block !important;
+    flex-direction: column !important;
+  }
+  
+  .abc-mobile-vertical > * {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .abc-mobile-vertical > *:last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
 /* PWA and Mobile Optimizations */
 @layer base {
   html {

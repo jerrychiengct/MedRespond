@@ -665,7 +665,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="block space-y-4 md:flex md:flex-row md:gap-4 md:space-y-0">
+              <div className="abc-mobile-vertical block space-y-4 md:flex md:flex-row md:gap-4 md:space-y-0">
                 <FormField
                   control={form.control}
                   name="airway"
