@@ -665,13 +665,13 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-col gap-4 md:flex-row md:gap-4">
+              <div className="block space-y-4 md:flex md:flex-row md:gap-4 md:space-y-0">
                 <FormField
                   control={form.control}
                   name="airway"
                   render={({ field }) => (
-                    <FormItem>
-                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
+                    <FormItem className="block w-full">
+                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
                         field.value 
                           ? 'bg-red-100 border-red-400 shadow-md' 
                           : 'bg-white border-red-200 hover:border-red-300'
@@ -700,8 +700,8 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="breathing"
                   render={({ field }) => (
-                    <FormItem>
-                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
+                    <FormItem className="block w-full">
+                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
                         field.value 
                           ? 'bg-blue-100 border-blue-400 shadow-md' 
                           : 'bg-white border-blue-200 hover:border-blue-300'
@@ -730,8 +730,8 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="circulation"
                   render={({ field }) => (
-                    <FormItem>
-                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
+                    <FormItem className="block w-full">
+                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
                         field.value 
                           ? 'bg-green-100 border-green-400 shadow-md' 
                           : 'bg-white border-green-200 hover:border-green-300'
