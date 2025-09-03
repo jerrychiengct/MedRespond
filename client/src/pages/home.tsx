@@ -7,6 +7,8 @@ import About from '@/components/About';
 import InstallPrompt from '@/components/InstallPrompt';
 import PWAInstallButton from '@/components/PWAInstallButton';
 import { ConnectionIndicator } from '@/components/NetworkStatus';
+import { usePrivacyCleanup } from '@/hooks/usePrivacyCleanup';
+import { usePerformanceOptimization } from '@/hooks/usePerformanceOptimization';
 
 import { Button } from '@/components/ui/button';
 import { Save } from 'lucide-react';
@@ -18,6 +20,12 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>('emergency');
   const [currentPatientId, setCurrentPatientId] = useState<string | null>(null);
   const [currentAssessmentId, setCurrentAssessmentId] = useState<string | null>(null);
+
+  // Enable privacy cleanup on app close/hide
+  usePrivacyCleanup();
+  
+  // Enable performance optimizations
+  const { debounce, throttle } = usePerformanceOptimization();
 
   const tabs = [
     {

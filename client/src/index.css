@@ -5,6 +5,99 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Performance optimizations for all devices */
+.reduced-motion,
+.reduced-motion *,
+.reduced-motion *:before,
+.reduced-motion *:after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Touch optimization */
+html {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Optimize scrolling performance */
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+}
+
+/* Reduce repaints and improve rendering */
+.elevation-1,
+.elevation-2,
+.elevation-3,
+.elevation-4 {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Optimize button interactions */
+button,
+.btn,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Optimize form elements */
+input,
+textarea,
+select {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* GPU acceleration for animations */
+@keyframes optimized-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Memory efficient transitions */
+.transition-all {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Optimize images */
+img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Low-end device optimizations */
+@media (max-width: 768px) and (max-resolution: 1.5dppx) {
+  * {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+  
+  .elevation-1,
+  .elevation-2,
+  .elevation-3,
+  .elevation-4 {
+    box-shadow: none !important;
+  }
+}
+
 /* Force ABC Assessment vertical layout - Nuclear Option */
 .abc-vertical-nuclear {
   display: block !important;
