@@ -5,6 +5,7 @@ import ClinicalCalculators from '@/components/ClinicalCalculators';
 import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
 import About from '@/components/About';
 import InstallPrompt from '@/components/InstallPrompt';
+import PWAInstallButton from '@/components/PWAInstallButton';
 import { ConnectionIndicator } from '@/components/NetworkStatus';
 
 import { Button } from '@/components/ui/button';
@@ -63,7 +64,10 @@ export default function Home() {
                 <h1 className="text-lg font-medium">MedRespond</h1>
                 <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
               </div>
-              <ConnectionIndicator />
+              <div className="flex items-center space-x-2">
+                <PWAInstallButton />
+                <ConnectionIndicator />
+              </div>
             </div>
           </div>
         </header>

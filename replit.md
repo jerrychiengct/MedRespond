@@ -79,6 +79,16 @@ Preferred communication style: Simple, everyday language.
 - Enhanced button responsiveness with flex-1 sizing and improved touch targets (min-height 44px)
 - Photo data integrated with emergency reports and database schema updated for persistent storage
 
+**PWA Installation Enhancement (September 3, 2025)**
+- Added prominent PWA install button in main header for immediate access
+- Created comprehensive iOS installation instructions dialog with step-by-step guide
+- Enhanced Android installation with native browser prompt integration
+- Button automatically detects device capability and shows appropriate install method
+- iOS users get detailed instructions for Safari "Add to Home Screen" process
+- Includes visual indicators and benefits explanation for app installation
+- Install button hides automatically once app is installed to avoid redundancy
+- Improved PWA discoverability and conversion rate with persistent header placement
+
 **NG999 System Update (August 30, 2025)**
 - Updated emergency contact numbers to reflect Malaysia's current NG999 unified system
 - All emergency services (Police, Fire & Rescue, Medical) now use single 999 number
