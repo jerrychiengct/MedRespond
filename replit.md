@@ -49,6 +49,8 @@ Preferred communication style: Simple, everyday language.
 - Implemented comprehensive safe area support for notched devices
 - Added smooth mobile scrolling optimizations with proper touch handling
 - Resolved TypeScript form field null handling for production deployment
+- Added Telegram feedback group integration for user community engagement
+- Implemented comprehensive medical disclaimers clarifying MOH non-endorsement
 - Application now fully ready for beta testing launch with stable mobile UI
 
 **NG999 System Update (August 30, 2025)**

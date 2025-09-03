@@ -39,6 +39,36 @@ export default function About() {
                 </div>
               </div>
             </div>
+
+            {/* Important Medical Disclaimer */}
+            <div className="bg-red-50 border-l-4 border-red-400 p-4 mb-4 rounded-r-lg">
+              <div className="flex">
+                <div className="flex-shrink-0">
+                  <Info className="h-5 w-5 text-red-400" />
+                </div>
+                <div className="ml-3">
+                  <p className="text-sm text-red-700 font-medium">
+                    Important Medical Disclaimer
+                  </p>
+                  <div className="text-sm text-red-600 mt-1 space-y-2">
+                    <p>
+                      <strong>This application is NOT endorsed by the Ministry of Health (MOH) Malaysia</strong> 
+                      and is not associated with any official medical body or organization.
+                    </p>
+                    <p>
+                      This tool is created solely for reference purposes. Any medical protocols applied 
+                      should refer to your local institutional policies or according to official 
+                      MOH guidelines and Clinical Practice Guidelines (CPG).
+                    </p>
+                    <p>
+                      The creator strives to upload information from reliable sources, including 
+                      Clinical Practice Guidelines produced by Malaysia's MOH, but users must 
+                      verify all information against current official guidelines.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
             
             <p className="text-gray-600 leading-relaxed">
               A professional pre-hospital emergency response application designed for Emergency Medical 
