@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Info, User, Code, Heart } from 'lucide-react';
+import { Info, User, Code, Heart, MessageSquare } from 'lucide-react';
 import bankQrCode from '@assets/QR_1756560753691.png';
 import bitcoinQrCode from '@assets/qr_code_png_1756635425093.png';
 
@@ -68,6 +68,44 @@ export default function About() {
               <li>Emergency Response Personnel in Malaysia - for learning and simulation</li>
               <li>Medical students and healthcare educators</li>
             </ul>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* User Feedback Section */}
+      <Card className="elevation-2 border-blue-200 bg-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2 text-blue-800">
+            <MessageSquare className="h-5 w-5" />
+            <span>Share Your Feedback & Recommendations</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-blue-700 mb-4">
+            We value your input! Join our community to share your views, recommendations, and suggestions for improving MedRespond. Your feedback helps us enhance the tool for Malaysian emergency medical professionals.
+          </p>
+          <div className="bg-white rounded-lg p-4 border border-blue-200">
+            <div className="flex items-center space-x-3">
+              <div className="bg-blue-500 p-2 rounded-full">
+                <MessageSquare className="h-5 w-5 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-blue-800 mb-1">Join our Telegram Discussion Group</p>
+                <p className="text-sm text-blue-600 mb-2">
+                  Connect with other users, share experiences, and help shape the future of MedRespond
+                </p>
+                <a 
+                  href="https://t.me/+LqkKKZnaTq9iNDFl" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium"
+                  data-testid="link-telegram-feedback"
+                >
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Join Telegram Group
+                </a>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>
