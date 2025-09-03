@@ -383,20 +383,23 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
       </div>
 
       {/* Emergency Header */}
-      <div className="bg-red-600 text-white p-4 rounded-lg">
+      <div className="bg-gradient-to-r from-red-600 to-red-700 text-white p-6 rounded-xl shadow-lg border-l-4 border-red-400">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <Zap className="h-6 w-6" />
+          <div className="flex items-center space-x-4">
+            <div className="bg-white bg-opacity-20 p-3 rounded-full">
+              <Zap className="h-8 w-8" />
+            </div>
             <div>
-              <h2 className="text-lg font-bold">EMERGENCY MODE</h2>
-              <p className="text-red-100 text-sm">Quick Assessment & Response</p>
+              <h2 className="text-2xl font-bold tracking-wide">EMERGENCY MODE</h2>
+              <p className="text-red-100 text-sm font-medium">Rapid Assessment & Critical Care</p>
             </div>
           </div>
-          <div className="text-right">
+          <div className="text-right bg-white bg-opacity-10 p-3 rounded-lg">
             <div className="flex items-center space-x-2">
-              <Clock className="h-4 w-4" />
-              <span className="font-mono font-bold">{currentTime}</span>
+              <Clock className="h-5 w-5" />
+              <span className="font-mono font-bold text-lg">{currentTime}</span>
             </div>
+            <div className="text-xs text-red-100 mt-1">Live Timer</div>
           </div>
         </div>
       </div>
@@ -516,147 +519,178 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
           </div>
 
           {/* Quick Vitals */}
-          <Card>
+          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center space-x-2">
-                <Heart className="h-4 w-4" />
-                <span>Quick Vitals</span>
+              <CardTitle className="text-base flex items-center space-x-2 text-blue-800">
+                <Heart className="h-5 w-5 text-red-500" />
+                <span>Quick Vitals Assessment</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-                <div>
-                  <FormLabel className="text-xs">BP Systolic</FormLabel>
-                  <FormField
-                    control={form.control}
-                    name="systolic"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="120"
-                            className="text-center"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                            data-testid="input-systolic-emergency"
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {/* Blood Pressure */}
+                <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                  <div className="text-center mb-3">
+                    <div className="text-sm font-semibold text-gray-700 mb-1">Blood Pressure</div>
+                    <div className="flex items-center justify-center space-x-2">
+                      <FormField
+                        control={form.control}
+                        name="systolic"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="120"
+                                className="text-center text-lg font-bold w-16 h-12 border-2 border-blue-300"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                data-testid="input-systolic-emergency"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <span className="text-xl font-bold text-gray-600">/</span>
+                      <FormField
+                        control={form.control}
+                        name="diastolic"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="80"
+                                className="text-center text-lg font-bold w-16 h-12 border-2 border-blue-300"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                data-testid="input-diastolic-emergency"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">mmHg</div>
+                  </div>
                 </div>
-                <div>
-                  <FormLabel className="text-xs">BP Diastolic</FormLabel>
-                  <FormField
-                    control={form.control}
-                    name="diastolic"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="80"
-                            className="text-center"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                            data-testid="input-diastolic-emergency"
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+
+                {/* Pulse */}
+                <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-gray-700 mb-3">Heart Rate</div>
+                    <FormField
+                      control={form.control}
+                      name="pulse"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              placeholder="72"
+                              className="text-center text-2xl font-bold h-16 border-2 border-red-300 text-red-600"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              data-testid="input-pulse-emergency"
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <div className="text-xs text-gray-500 mt-1">bpm</div>
+                  </div>
                 </div>
-                <div>
-                  <FormLabel className="text-xs">Pulse</FormLabel>
-                  <FormField
-                    control={form.control}
-                    name="pulse"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="72"
-                            className="text-center"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                            data-testid="input-pulse-emergency"
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+
+                {/* Respirations */}
+                <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-gray-700 mb-3">Respirations</div>
+                    <FormField
+                      control={form.control}
+                      name="respirations"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              placeholder="16"
+                              className="text-center text-2xl font-bold h-16 border-2 border-green-300 text-green-600"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              data-testid="input-respirations-emergency"
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <div className="text-xs text-gray-500 mt-1">breaths/min</div>
+                  </div>
                 </div>
-                <div>
-                  <FormLabel className="text-xs">Respirations</FormLabel>
-                  <FormField
-                    control={form.control}
-                    name="respirations"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="16"
-                            className="text-center"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                            data-testid="input-respirations-emergency"
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <div>
-                  <FormLabel className="text-xs">SPO2 (%)</FormLabel>
-                  <FormField
-                    control={form.control}
-                    name="spo2"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="98"
-                            className="text-center"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                            data-testid="input-spo2-emergency"
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+
+                {/* SPO2 */}
+                <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm md:col-span-2 lg:col-span-1">
+                  <div className="text-center">
+                    <div className="text-sm font-semibold text-gray-700 mb-3">Oxygen Saturation</div>
+                    <FormField
+                      control={form.control}
+                      name="spo2"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              placeholder="98"
+                              className="text-center text-2xl font-bold h-16 border-2 border-purple-300 text-purple-600"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                              data-testid="input-spo2-emergency"
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                    <div className="text-xs text-gray-500 mt-1">SPO2 %</div>
+                  </div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* ABC Assessment */}
-          <Card>
+          <Card className="bg-gradient-to-r from-red-50 to-orange-50 border-red-200">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">ABC Assessment & Interventions</CardTitle>
+              <CardTitle className="text-base flex items-center space-x-2 text-red-800">
+                <AlertTriangle className="h-5 w-5" />
+                <span>ABC Assessment & Interventions</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormField
                   control={form.control}
                   name="airway"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="flex items-center space-x-2 p-3 border-2 border-red-200 rounded-lg">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                            data-testid="checkbox-airway"
-                          />
-                        </FormControl>
-                        <div>
-                          <FormLabel className="font-bold text-red-600">AIRWAY</FormLabel>
-                          <p className="text-xs text-gray-600">Management needed</p>
+                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                        field.value 
+                          ? 'bg-red-100 border-red-400 shadow-md' 
+                          : 'bg-white border-red-200 hover:border-red-300'
+                      }`}>
+                        <div className="flex items-center space-x-3">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid="checkbox-airway"
+                              className="data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600"
+                            />
+                          </FormControl>
+                          <div className="flex-1">
+                            <FormLabel className="font-bold text-red-600 text-lg cursor-pointer">
+                              AIRWAY
+                            </FormLabel>
+                            <p className="text-sm text-gray-700 mt-1">Management needed</p>
+                          </div>
                         </div>
                       </div>
                     </FormItem>
@@ -667,17 +701,26 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   name="breathing"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="flex items-center space-x-2 p-3 border-2 border-blue-200 rounded-lg">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                            data-testid="checkbox-breathing"
-                          />
-                        </FormControl>
-                        <div>
-                          <FormLabel className="font-bold text-blue-600">BREATHING</FormLabel>
-                          <p className="text-xs text-gray-600">Support provided</p>
+                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                        field.value 
+                          ? 'bg-blue-100 border-blue-400 shadow-md' 
+                          : 'bg-white border-blue-200 hover:border-blue-300'
+                      }`}>
+                        <div className="flex items-center space-x-3">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid="checkbox-breathing"
+                              className="data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                            />
+                          </FormControl>
+                          <div className="flex-1">
+                            <FormLabel className="font-bold text-blue-600 text-lg cursor-pointer">
+                              BREATHING
+                            </FormLabel>
+                            <p className="text-sm text-gray-700 mt-1">Support provided</p>
+                          </div>
                         </div>
                       </div>
                     </FormItem>
@@ -688,17 +731,26 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   name="circulation"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="flex items-center space-x-2 p-3 border-2 border-green-200 rounded-lg">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                            data-testid="checkbox-circulation"
-                          />
-                        </FormControl>
-                        <div>
-                          <FormLabel className="font-bold text-green-600">CIRCULATION</FormLabel>
-                          <p className="text-xs text-gray-600">IV/Bleeding control</p>
+                      <div className={`p-4 rounded-xl border-2 transition-all duration-200 ${
+                        field.value 
+                          ? 'bg-green-100 border-green-400 shadow-md' 
+                          : 'bg-white border-green-200 hover:border-green-300'
+                      }`}>
+                        <div className="flex items-center space-x-3">
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                              data-testid="checkbox-circulation"
+                              className="data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+                            />
+                          </FormControl>
+                          <div className="flex-1">
+                            <FormLabel className="font-bold text-green-600 text-lg cursor-pointer">
+                              CIRCULATION
+                            </FormLabel>
+                            <p className="text-sm text-gray-700 mt-1">IV/Bleeding control</p>
+                          </div>
                         </div>
                       </div>
                     </FormItem>
