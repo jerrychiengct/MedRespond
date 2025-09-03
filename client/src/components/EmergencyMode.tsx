@@ -665,13 +665,13 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="abc-mobile-vertical block space-y-4 md:flex md:flex-row md:gap-4 md:space-y-0">
+              <div className="space-y-4">
                 <FormField
                   control={form.control}
                   name="airway"
                   render={({ field }) => (
-                    <FormItem className="block w-full">
-                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
+                    <FormItem>
+                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-red-100 border-red-400 shadow-md' 
                           : 'bg-white border-red-200 hover:border-red-300'
@@ -686,7 +686,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-red-600 text-lg cursor-pointer block">
+                            <FormLabel className="font-bold text-red-600 text-lg cursor-pointer">
                               AIRWAY
                             </FormLabel>
                             <p className="text-sm text-gray-700 mt-1">Management needed</p>
@@ -700,8 +700,8 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="breathing"
                   render={({ field }) => (
-                    <FormItem className="block w-full">
-                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
+                    <FormItem>
+                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-blue-100 border-blue-400 shadow-md' 
                           : 'bg-white border-blue-200 hover:border-blue-300'
@@ -716,7 +716,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-blue-600 text-lg cursor-pointer block">
+                            <FormLabel className="font-bold text-blue-600 text-lg cursor-pointer">
                               BREATHING
                             </FormLabel>
                             <p className="text-sm text-gray-700 mt-1">Support provided</p>
@@ -730,8 +730,8 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                   control={form.control}
                   name="circulation"
                   render={({ field }) => (
-                    <FormItem className="block w-full">
-                      <div className={`block w-full p-4 rounded-xl border-2 transition-all duration-200 md:flex-1 ${
+                    <FormItem>
+                      <div className={`w-full p-4 rounded-xl border-2 transition-all duration-200 ${
                         field.value 
                           ? 'bg-green-100 border-green-400 shadow-md' 
                           : 'bg-white border-green-200 hover:border-green-300'
@@ -746,7 +746,7 @@ ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.cir
                             />
                           </FormControl>
                           <div className="flex-1">
-                            <FormLabel className="font-bold text-green-600 text-lg cursor-pointer block">
+                            <FormLabel className="font-bold text-green-600 text-lg cursor-pointer">
                               CIRCULATION
                             </FormLabel>
                             <p className="text-sm text-gray-700 mt-1">IV/Bleeding control</p>
