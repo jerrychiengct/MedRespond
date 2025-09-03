@@ -53,6 +53,23 @@ Preferred communication style: Simple, everyday language.
 - Implemented comprehensive medical disclaimers clarifying MOH non-endorsement
 - Application now fully ready for beta testing launch with stable mobile UI
 
+**Two-Step Destination Selection Implementation (September 3, 2025)**
+- Implemented intuitive two-step hospital destination selection system
+- Step 1: Users select Malaysian state from dropdown (16 states + territories)
+- Step 2: Hospital dropdown becomes enabled, showing only hospitals in selected state
+- Applied consistently across both Emergency Mode and Assessment & Report forms
+- Fixed initialization order error that was preventing state dropdown from functioning
+- Reduced cognitive load by filtering 149+ hospitals into manageable state-based groups
+- Enhanced user experience with clear step-by-step selection process and hospital count indicators
+
+**Project File Cleanup (September 3, 2025)**
+- Removed unnecessary attached assets reducing project size by ~18MB (from ~20MB to ~2MB)
+- Deleted duplicate photos, design mockups, and temporary screenshot files
+- Cleaned up development artifacts including dist/ directory
+- Retained essential assets: ATMIST flowchart, QR codes, app icon, and medical reference images
+- Streamlined project structure for better maintainability and deployment efficiency
+- Final attached_assets contains only 8 essential files vs. original 19+ files
+
 **NG999 System Update (August 30, 2025)**
 - Updated emergency contact numbers to reflect Malaysia's current NG999 unified system
 - All emergency services (Police, Fire & Rescue, Medical) now use single 999 number
