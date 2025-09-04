@@ -153,26 +153,28 @@ export default function About() {
             Special recognition for our early supporters who believe in improving emergency medical care in Malaysia.
           </p>
           
-          <div className="bg-white rounded-lg p-4 border border-blue-100">
-            {/* Founding Patrons List - The AMO Updates, Mohd Amizam bin Omar */}
-            <h4 className="font-medium text-blue-900 mb-3">🌟 Founding Patrons</h4>
-            <div className="space-y-3">
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
-                <div className="flex items-center space-x-3">
-                  <div className="text-2xl">🎖️</div>
-                  <div>
-                    <div className="text-blue-800 font-semibold">The AMO Updates</div>
-                    <div className="text-blue-700 text-sm">Mohd Amizam bin Omar</div>
-                    <div className="text-blue-600 text-xs mt-1">First Founding Patron • Early Supporter of Malaysian Emergency Medical Services</div>
+          {/* FORCED UPDATE - PATRON INFORMATION MUST DISPLAY */}
+          <div className="bg-white rounded-lg p-6 border border-blue-200 shadow-sm">
+            <h4 className="font-semibold text-blue-900 mb-4 text-lg">🌟 Founding Patrons</h4>
+            
+            {/* PATRON: The AMO Updates, Mohd Amizam bin Omar - MUST SHOW */}
+            <div className="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 border-2 border-amber-200 mb-4">
+              <div className="flex items-center space-x-4">
+                <div className="text-3xl">🏆</div>
+                <div className="flex-1">
+                  <div className="text-amber-800 font-bold text-lg">The AMO Updates</div>
+                  <div className="text-amber-700 font-medium">Mohd Amizam bin Omar</div>
+                  <div className="text-amber-600 text-sm mt-1 font-medium">
+                    🥇 First Founding Patron • Champion of Malaysian Emergency Medical Services
                   </div>
                 </div>
               </div>
-              
-              <div className="text-center py-2 border-t border-blue-100">
-                <p className="text-xs text-gray-500">
-                  Thank you to our founding patron for believing in improving emergency medical care in Malaysia.
-                </p>
-              </div>
+            </div>
+            
+            <div className="text-center py-3 border-t border-blue-100 bg-blue-50 rounded-lg">
+              <p className="text-sm font-medium text-blue-800">
+                🙏 Heartfelt gratitude to our founding patron for believing in improving emergency medical care in Malaysia
+              </p>
             </div>
           </div>
         </CardContent>
