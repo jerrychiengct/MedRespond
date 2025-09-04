@@ -157,15 +157,27 @@ export default function About() {
           <div className="bg-white rounded-lg p-6 border border-blue-200 shadow-sm">
             <h4 className="font-semibold text-blue-900 mb-4 text-lg">🌟 Founding Patrons</h4>
             
-            {/* PATRON: The AMO Updates, Mohd Amizam bin Omar - MUST SHOW */}
-            <div className="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 border-2 border-amber-200 mb-4">
+            {/* FIRST FOUNDING PATRON: The AMO Updates */}
+            <div className="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 border-2 border-amber-200 mb-3">
               <div className="flex items-center space-x-4">
-                <div className="text-3xl">🏆</div>
+                <div className="text-3xl">🥇</div>
                 <div className="flex-1">
                   <div className="text-amber-800 font-bold text-lg">The AMO Updates</div>
-                  <div className="text-amber-700 font-medium">Mohd Amizam bin Omar</div>
                   <div className="text-amber-600 text-sm mt-1 font-medium">
-                    🥇 First Founding Patron • Champion of Malaysian Emergency Medical Services
+                    First Founding Patron • Champion of Malaysian Emergency Medical Services
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* SECOND FOUNDING PATRON: Mohd Amizam bin Omar */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-200 mb-4">
+              <div className="flex items-center space-x-4">
+                <div className="text-3xl">🥈</div>
+                <div className="flex-1">
+                  <div className="text-blue-800 font-bold text-lg">Mohd Amizam bin Omar</div>
+                  <div className="text-blue-600 text-sm mt-1 font-medium">
+                    Second Founding Patron • Supporter of Malaysian Emergency Medical Services
                   </div>
                 </div>
               </div>
@@ -173,7 +185,7 @@ export default function About() {
             
             <div className="text-center py-3 border-t border-blue-100 bg-blue-50 rounded-lg">
               <p className="text-sm font-medium text-blue-800">
-                🙏 Heartfelt gratitude to our founding patron for believing in improving emergency medical care in Malaysia
+                🙏 Heartfelt gratitude to our founding patrons for believing in improving emergency medical care in Malaysia
               </p>
             </div>
           </div>
