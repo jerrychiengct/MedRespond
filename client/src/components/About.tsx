@@ -157,31 +157,17 @@ export default function About() {
           <div className="bg-white rounded-lg p-6 border border-blue-200 shadow-sm">
             <h4 className="font-semibold text-blue-900 mb-4 text-lg">🌟 Founding Patrons</h4>
             
-            {/* FIRST FOUNDING PATRON: The AMO Updates */}
-            <div className="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 border-2 border-amber-200 mb-3">
-              <div className="flex items-center space-x-4">
-                <div className="text-3xl">🥇</div>
-                <div className="flex-1">
-                  <div className="text-amber-800 font-bold text-lg">The AMO Updates</div>
-                  <div className="text-amber-600 text-sm mt-1 font-medium">
-                    First Founding Patron • Champion of Malaysian Emergency Medical Services
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* SECOND FOUNDING PATRON: Mohd Amizam bin Omar */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-200 mb-4">
-              <div className="flex items-center space-x-4">
-                <div className="text-3xl">🥈</div>
-                <div className="flex-1">
-                  <div className="text-blue-800 font-bold text-lg">Mohd Amizam bin Omar</div>
-                  <div className="text-blue-600 text-sm mt-1 font-medium">
-                    Second Founding Patron • Supporter of Malaysian Emergency Medical Services
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* FOUNDING PATRONS LIST - COMPACT STYLE */}
+            <ul className="space-y-2 mb-4">
+              <li className="flex items-center space-x-3 p-2 bg-amber-50 rounded-lg border border-amber-200">
+                <span className="text-lg">🥇</span>
+                <span className="font-semibold text-amber-800">The AMO Updates</span>
+              </li>
+              <li className="flex items-center space-x-3 p-2 bg-blue-50 rounded-lg border border-blue-200">
+                <span className="text-lg">🥈</span>
+                <span className="font-semibold text-blue-800">Mohd Amizam bin Omar</span>
+              </li>
+            </ul>
             
             <div className="text-center py-3 border-t border-blue-100 bg-blue-50 rounded-lg">
               <p className="text-sm font-medium text-blue-800">
