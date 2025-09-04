@@ -154,6 +154,7 @@ export default function About() {
           </p>
           
           <div className="bg-white rounded-lg p-4 border border-blue-100">
+            {/* Founding Patrons List - Updated */}
             <h4 className="font-medium text-blue-900 mb-3">🌟 Founding Patrons</h4>
             <div className="space-y-3">
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
