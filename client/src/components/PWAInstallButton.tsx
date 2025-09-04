@@ -115,7 +115,7 @@ export default function PWAInstallButton() {
         variant="outline" 
         size="sm"
         onClick={handleInstall}
-        className="flex items-center space-x-2 bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
+        className="flex items-center space-x-2 bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700 pwa-pulse"
         data-testid="button-pwa-install"
         title="Install MedRespond app to your device"
       >

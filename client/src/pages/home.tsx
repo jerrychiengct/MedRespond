@@ -86,10 +86,10 @@ export default function Home() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              className={`flex-shrink-0 px-4 py-4 text-xs font-medium flex items-center space-x-2 ${
+              className={`flex-shrink-0 px-4 py-4 text-xs font-medium flex items-center space-x-2 tab-item ${
                 activeTab === tab.id
-                  ? (tab.id === 'emergency' ? 'tab-active text-red-600 border-b-2 border-red-600' : 'tab-active text-medical-blue border-b-2 border-medical-blue')
-                  : (tab.id === 'emergency' ? 'text-red-600 hover:text-red-700' : 'text-gray-600 hover:text-medical-blue')
+                  ? (tab.id === 'emergency' ? 'active text-red-600' : 'active text-medical-blue')
+                  : (tab.id === 'emergency' ? 'text-red-600' : 'text-gray-600')
               }`}
               onClick={() => setActiveTab(tab.id)}
               data-testid={`tab-${tab.id}`}
@@ -133,7 +133,7 @@ export default function Home() {
 
       {/* Floating Action Button */}
       <Button
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-40"
+        className="fixed bottom-6 right-6 w-14 h-14 rounded-full elevation-8 bg-medical-blue hover:bg-blue-700 z-40 btn-medical"
         style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}
         onClick={handleSaveData}
         data-testid="fab-save"
