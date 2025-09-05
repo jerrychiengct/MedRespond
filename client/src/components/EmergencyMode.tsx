@@ -356,14 +356,42 @@ export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
     const formData = form.getValues();
     const timeStamp = new Date().toLocaleTimeString('en-MY', { hour12: false });
     
-    return `EMERGENCY REPORT - ${timeStamp}
-Priority: ${formData.priority?.toUpperCase()}
-Type: ${formData.emergencyType}
-Consciousness: ${formData.consciousness?.toUpperCase()}
-Complaint: ${formData.complaint}
-Destination: ${formData.destination}
-ABC: ${formData.airway ? 'A' : ''}${formData.breathing ? 'B' : ''}${formData.circulation ? 'C' : ''}
-Photos: ${photos.length} captured`;
+    // Get hospital name for destination
+    const selectedHospital = malaysianHospitals.find(h => h.value === formData.destination);
+    const destinationName = selectedHospital ? selectedHospital.label : formData.destination;
+    
+    // Format vitals if available
+    const vitals = [];
+    if (formData.systolic && formData.diastolic) vitals.push(`BP: ${formData.systolic}/${formData.diastolic}`);
+    if (formData.pulse) vitals.push(`HR: ${formData.pulse}`);
+    if (formData.respirations) vitals.push(`RR: ${formData.respirations}`);
+    if (formData.spo2) vitals.push(`SpO2: ${formData.spo2}%`);
+    
+    // Generate interventions summary
+    const interventions = [];
+    if (formData.airway) interventions.push('Airway management');
+    if (formData.breathing) interventions.push('Breathing support');
+    if (formData.circulation) interventions.push('Circulation support');
+    
+    return `ATMIST HANDOVER REPORT - ${timeStamp}
+
+A - AGE: ${formData.age || 'Unknown'} years old ${formData.gender ? `(${formData.gender})` : ''}
+
+T - TIME/TRAUMA: ${timeStamp} / ${formData.emergencyType === 'trauma' ? 'TRAUMA ALERT' : 'Medical Emergency'}
+
+M - MECHANISM: ${formData.complaint}
+
+I - ILLNESS/INJURIES: ${formData.emergencyType?.toUpperCase()} emergency
+   Consciousness: ${formData.consciousness?.toUpperCase()}
+   Priority: ${formData.priority?.toUpperCase()}
+
+S - SIGNS/SYMPTOMS: ${vitals.length > 0 ? vitals.join(', ') : 'Vitals pending'}
+   Location: ${formData.location || 'Field location'}
+
+T - TREATMENT/TRANSPORT:
+   Interventions: ${interventions.length > 0 ? interventions.join(', ') : 'None required at this time'}
+   Destination: ${destinationName}
+   Photos: ${photos.length} documented`;
   };
 
   // Show quick actions first, then assessment form

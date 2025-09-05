@@ -50,7 +50,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'cardiac',
     priority: 'critical',
     consciousness: 'unresponsive',
-    complaint: 'Cardiac arrest - patient unresponsive, no pulse',
+    complaint: 'Sudden cardiac arrest, witnessed collapse, no pulse detected, CPR in progress',
     vitals: { pulse: 0, respirations: 0 },
     interventions: { airway: true, breathing: true, circulation: true }
   },
@@ -62,7 +62,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'trauma',
     priority: 'critical',
     consciousness: 'voice',
-    complaint: 'Major trauma - motor vehicle accident with multiple injuries',
+    complaint: 'High-speed motor vehicle collision, multiple trauma, significant mechanism of injury',
     interventions: { airway: true, breathing: false, circulation: true }
   },
   {
@@ -73,7 +73,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'respiratory',
     priority: 'urgent',
     consciousness: 'alert',
-    complaint: 'Severe shortness of breath, difficulty breathing',
+    complaint: 'Acute respiratory failure, severe dyspnea, possible respiratory pathology',
     vitals: { respirations: 28 },
     interventions: { airway: false, breathing: true, circulation: false }
   },
@@ -85,7 +85,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'neurological',
     priority: 'critical',
     consciousness: 'voice',
-    complaint: 'Suspected stroke - facial droop, speech difficulty, weakness',
+    complaint: 'Acute neurological event, sudden onset FAST positive symptoms, suspected CVA',
     interventions: { airway: true, breathing: false, circulation: false }
   },
   {
@@ -96,7 +96,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'obstetric',
     priority: 'urgent',
     consciousness: 'alert',
-    complaint: 'Obstetric emergency - active labor or complications',
+    complaint: 'Obstetric complications, emergency delivery or maternal/fetal distress',
     interventions: { airway: false, breathing: false, circulation: true }
   },
   {
@@ -107,7 +107,7 @@ const emergencyTemplates: EmergencyTemplate[] = [
     type: 'medical',
     priority: 'urgent',
     consciousness: 'alert',
-    complaint: 'General medical emergency requiring assessment',
+    complaint: 'Acute medical condition requiring immediate evaluation and treatment',
     interventions: { airway: false, breathing: false, circulation: false }
   }
 ];
