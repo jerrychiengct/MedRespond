@@ -247,7 +247,7 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{dashboard.label}</span>
                         <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
-                          FREE
+                          Free To Access
                         </span>
                       </div>
                       <div className="text-xs opacity-75 mt-1">
