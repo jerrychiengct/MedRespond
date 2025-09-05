@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { Clipboard, Truck, Plus, Save, FileText } from 'lucide-react';
+import { Clipboard, Truck, Search, FileText, Heart, Zap, Shield, Activity } from 'lucide-react';
 
 interface PreHospitalCareNotesProps {
   assessmentId?: string | null;
@@ -11,111 +10,201 @@ interface PreHospitalCareNotesProps {
 
 type DashboardType = 'basic-medical' | 'pre-hospital';
 
+// Sample medical references data
+const basicMedicalReferences = [
+  {
+    id: 1,
+    title: "Normal Vital Signs Ranges",
+    category: "Assessment",
+    icon: Heart,
+    content: [
+      "Adult Heart Rate: 60-100 bpm",
+      "Adult Blood Pressure: 120/80 mmHg (normal)",
+      "Adult Respiratory Rate: 12-20 breaths/min",
+      "Adult Temperature: 36.1-37.2°C",
+      "Oxygen Saturation: >95%"
+    ]
+  },
+  {
+    id: 2,
+    title: "Pain Assessment Scale",
+    category: "Assessment",
+    icon: Activity,
+    content: [
+      "0: No pain",
+      "1-3: Mild pain",
+      "4-6: Moderate pain", 
+      "7-9: Severe pain",
+      "10: Worst possible pain"
+    ]
+  },
+  {
+    id: 3,
+    title: "Glasgow Coma Scale (GCS)",
+    category: "Neurological",
+    icon: Shield,
+    content: [
+      "Eye Opening: Spontaneous (4), To voice (3), To pain (2), None (1)",
+      "Verbal Response: Oriented (5), Confused (4), Inappropriate (3), Incomprehensible (2), None (1)",
+      "Motor Response: Obeys commands (6), Localizes pain (5), Withdraws (4), Flexion (3), Extension (2), None (1)",
+      "Total Score: 15 (normal) to 3 (lowest)"
+    ]
+  }
+];
+
+const preHospitalReferences = [
+  {
+    id: 1,
+    title: "Cardiac Arrest Protocol",
+    category: "Emergency",
+    icon: Heart,
+    content: [
+      "1. Check responsiveness and breathing",
+      "2. Call for help and get AED/defibrillator", 
+      "3. Start CPR: 30 chest compressions, 2 rescue breaths",
+      "4. Continue CPR cycles until emergency services arrive",
+      "5. Follow AED instructions if available"
+    ]
+  },
+  {
+    id: 2,
+    title: "Trauma Assessment (ABCDE)",
+    category: "Trauma",
+    icon: Shield,
+    content: [
+      "A - Airway (with cervical spine control)",
+      "B - Breathing and ventilation",
+      "C - Circulation with hemorrhage control", 
+      "D - Disability (neurological status)",
+      "E - Exposure/Environment (prevent hypothermia)"
+    ]
+  },
+  {
+    id: 3,
+    title: "SAMPLE History",
+    category: "Assessment", 
+    icon: Clipboard,
+    content: [
+      "S - Signs and Symptoms",
+      "A - Allergies",
+      "M - Medications",
+      "P - Past medical history",
+      "L - Last oral intake",
+      "E - Events leading to incident"
+    ]
+  },
+  {
+    id: 4,
+    title: "ATMIST Handover Format",
+    category: "Communication",
+    icon: Zap,
+    content: [
+      "A - Age and gender",
+      "T - Time of incident",
+      "M - Mechanism of injury/illness",
+      "I - Injuries/Illness found",
+      "S - Signs (vital signs and observations)",
+      "T - Treatment given"
+    ]
+  }
+];
+
 export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNotesProps) {
   const [activeDashboard, setActiveDashboard] = useState<DashboardType>('basic-medical');
-  const [basicNotes, setBasicNotes] = useState<string>('');
-  const [preHospitalNotes, setPreHospitalNotes] = useState<string>('');
-  const [noteTitle, setNoteTitle] = useState<string>('');
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
   const dashboards = [
     {
       id: 'basic-medical' as const,
       label: 'Basic Medical Notes',
       icon: Clipboard,
-      description: 'General medical observations and notes'
+      description: 'Medical references and clinical guidelines'
     },
     {
       id: 'pre-hospital' as const, 
       label: 'Pre-Hospital Care Notes',
       icon: Truck,
-      description: 'Emergency response protocols and field notes'
+      description: 'Emergency protocols and field procedures'
     }
   ];
 
-  const handleSaveNote = () => {
-    // TODO: Implement save functionality
-    console.log('Saving note:', { title: noteTitle, content: activeDashboard === 'basic-medical' ? basicNotes : preHospitalNotes });
+  const getCurrentReferences = () => {
+    const references = activeDashboard === 'basic-medical' ? basicMedicalReferences : preHospitalReferences;
+    if (!searchTerm) return references;
+    
+    return references.filter(ref => 
+      ref.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      ref.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      ref.content.some(item => item.toLowerCase().includes(searchTerm.toLowerCase()))
+    );
   };
 
-  const renderBasicMedicalNotes = () => (
-    <div className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Note Title
-        </label>
-        <Input
-          placeholder="e.g., Patient Observation, Treatment Notes..."
-          value={noteTitle}
-          onChange={(e) => setNoteTitle(e.target.value)}
-          data-testid="input-note-title"
-        />
-      </div>
-      
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Medical Notes
-        </label>
-        <Textarea
-          placeholder="Enter your medical observations, patient interactions, treatment notes, or general medical comments here..."
-          value={basicNotes}
-          onChange={(e) => setBasicNotes(e.target.value)}
-          rows={8}
-          className="resize-none"
-          data-testid="textarea-basic-notes"
-        />
-      </div>
+  const renderReferenceCard = (reference: any) => {
+    const IconComponent = reference.icon;
+    return (
+      <Card key={reference.id} className="mb-4 hover:shadow-md transition-shadow">
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center space-x-2 text-lg">
+            <IconComponent className="h-5 w-5 text-medical-blue" />
+            <span>{reference.title}</span>
+            <span className="text-xs bg-gray-100 px-2 py-1 rounded-full text-gray-600 ml-auto">
+              {reference.category}
+            </span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-1">
+            {reference.content.map((item: string, index: number) => (
+              <li key={index} className="text-sm text-gray-700 flex items-start">
+                <span className="text-medical-blue mr-2">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+    );
+  };
 
-      <div className="flex gap-2">
-        <Button onClick={handleSaveNote} className="flex items-center gap-2" data-testid="button-save-basic">
-          <Save className="h-4 w-4" />
-          Save Note
-        </Button>
-        <Button variant="outline" onClick={() => { setBasicNotes(''); setNoteTitle(''); }} data-testid="button-clear-basic">
-          Clear
-        </Button>
-      </div>
-    </div>
-  );
+  const renderReferencesView = () => {
+    const references = getCurrentReferences();
+    
+    return (
+      <div className="space-y-4">
+        {/* Search Bar */}
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+          <Input
+            placeholder="Search references, protocols, or guidelines..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10"
+            data-testid="input-search-references"
+          />
+        </div>
 
-  const renderPreHospitalNotes = () => (
-    <div className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Protocol Reference / Title
-        </label>
-        <Input
-          placeholder="e.g., Cardiac Arrest Protocol, Trauma Assessment..."
-          value={noteTitle}
-          onChange={(e) => setNoteTitle(e.target.value)}
-          data-testid="input-protocol-title"
-        />
-      </div>
+        {/* References List */}
+        <div className="space-y-4">
+          {references.length === 0 ? (
+            <div className="text-center py-8 text-gray-500">
+              <Search className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+              <p>No references found matching your search.</p>
+            </div>
+          ) : (
+            references.map(renderReferenceCard)
+          )}
+        </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Pre-Hospital Care Notes
-        </label>
-        <Textarea
-          placeholder="Enter emergency response protocols, field assessment notes, treatment procedures, or pre-hospital care guidelines here..."
-          value={preHospitalNotes}
-          onChange={(e) => setPreHospitalNotes(e.target.value)}
-          rows={8}
-          className="resize-none"
-          data-testid="textarea-prehospital-notes"
-        />
+        {/* Footer Info */}
+        <div className="text-center text-xs text-gray-500 mt-8 p-4 bg-gray-50 rounded-lg">
+          {activeDashboard === 'basic-medical' 
+            ? "Basic medical references for general patient care and assessment"
+            : "Pre-hospital emergency protocols based on Malaysian Emergency Medical Services guidelines"
+          }
+        </div>
       </div>
-
-      <div className="flex gap-2">
-        <Button onClick={handleSaveNote} className="flex items-center gap-2" data-testid="button-save-prehospital">
-          <Save className="h-4 w-4" />
-          Save Protocol Note
-        </Button>
-        <Button variant="outline" onClick={() => { setPreHospitalNotes(''); setNoteTitle(''); }} data-testid="button-clear-prehospital">
-          Clear
-        </Button>
-      </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -177,7 +266,7 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {activeDashboard === 'basic-medical' ? renderBasicMedicalNotes() : renderPreHospitalNotes()}
+          {renderReferencesView()}
         </CardContent>
       </Card>
     </div>
