@@ -12,100 +12,7 @@ const pediatricMedicalReferences = [
     category: "Assessment", 
     icon: Heart,
     isTable: true,
-    content: [
-      "<div class='text-sm font-semibold mb-3 text-blue-800'>PALS Guidelines 2015</div>",
-      "<div class='overflow-x-auto'>",
-      "<table class='min-w-full border border-gray-300 text-xs'>",
-      "<thead class='bg-blue-50'>",
-      "<tr>",
-      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Age</th>",
-      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Heart Rate (bpm)</th>",
-      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Respiratory Rate</th>",
-      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Blood Pressure (mmHg)</th>",
-      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Hypotension</th>",
-      "</tr>",
-      "</thead>",
-      "<tbody class='bg-white'>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Birth (12h) <1kg</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>39-59 / 16-36</td>",
-      "<td class='border border-gray-300 px-2 py-1'><40-50</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Birth (12h) 3kg</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>60-76 / 31-45</td>",
-      "<td class='border border-gray-300 px-2 py-1'><50</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Neonate (<28d)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>100-205 awake<br>90-160 asleep</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>67-84 / 35-53</td>",
-      "<td class='border border-gray-300 px-2 py-1'><60</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Infant (1-12 mos)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>100-190 awake</td>",
-      "<td class='border border-gray-300 px-2 py-1'>30-53</td>",
-      "<td class='border border-gray-300 px-2 py-1'>72-104 / 37-56</td>",
-      "<td class='border border-gray-300 px-2 py-1'><70</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Toddler (1-2y)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>98-140 awake<br>80-120 asleep</td>",
-      "<td class='border border-gray-300 px-2 py-1'>22-37</td>",
-      "<td class='border border-gray-300 px-2 py-1'>86-106 / 42-63</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Preschool (3-5y)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>80-120 awake<br>65-100 asleep</td>",
-      "<td class='border border-gray-300 px-2 py-1'>20-28</td>",
-      "<td class='border border-gray-300 px-2 py-1'>89-112 / 46-72</td>",
-      "<td class='border border-gray-300 px-2 py-1'><70 + (age × 2)</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>School-age (6-11y)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>75-118 awake<br>58-90 asleep</td>",
-      "<td class='border border-gray-300 px-2 py-1'>18-25</td>",
-      "<td class='border border-gray-300 px-2 py-1'>97-115 / 57-76</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Preadolescent (10-11y)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "<td class='border border-gray-300 px-2 py-1'>102-120 / 61-80</td>",
-      "<td class='border border-gray-300 px-2 py-1'>-</td>",
-      "</tr>",
-      "<tr class='hover:bg-gray-50'>",
-      "<td class='border border-gray-300 px-2 py-1 font-medium'>Adolescent (12-15y)</td>",
-      "<td class='border border-gray-300 px-2 py-1'>60-100 awake<br>50-90 asleep</td>",
-      "<td class='border border-gray-300 px-2 py-1'>12-20</td>",
-      "<td class='border border-gray-300 px-2 py-1'>110-131 / 64-83</td>",
-      "<td class='border border-gray-300 px-2 py-1'><90</td>",
-      "</tr>",
-      "</tbody>",
-      "</table>",
-      "</div>",
-      "",
-      "<div class='mt-4 space-y-2 text-xs'>",
-      "<div class='font-semibold text-gray-700'>Temperature (°C) - All Ages:</div>",
-      "<div class='grid grid-cols-2 gap-2 text-xs'>",
-      "<div>• Rectal: 36.6-38.0</div>",
-      "<div>• Tympanic: 35.8-38.0</div>",
-      "<div>• Oral: 35.5-37.5</div>",
-      "<div>• Axillary: 36.5-37.5</div>",
-      "</div>",
-      "<div class='font-semibold text-gray-700 mt-3'>Oxygen Saturation (SpO2):</div>",
-      "<div>• Lower in immediate newborn period</div>",
-      "<div>• Beyond newborn: SpO2 <90-92% may suggest respiratory condition or cyanotic heart disease</div>",
-      "</div>"
-    ]
+    content: [] // Content is now rendered as React components
   },
   {
     id: 2,
@@ -146,12 +53,110 @@ export default function PediatricMedicalNotes() {
         </CardHeader>
         <CardContent>
           {reference.isTable ? (
-            <div 
-              className="text-sm text-gray-700"
-              dangerouslySetInnerHTML={{ 
-                __html: reference.content.join('') 
-              }}
-            />
+            <div className="text-sm text-gray-700">
+              <div className="text-sm font-semibold mb-3 text-blue-800">PALS Guidelines 2015</div>
+              <div className="overflow-x-auto">
+                <table className="min-w-full border border-gray-300 text-xs">
+                  <thead className="bg-blue-50">
+                    <tr>
+                      <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Age</th>
+                      <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Heart Rate (bpm)</th>
+                      <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Respiratory Rate</th>
+                      <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Blood Pressure (mmHg)</th>
+                      <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Hypotension</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white">
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Birth (12h) &lt;1kg</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">39-59 / 16-36</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;40-50</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Birth (12h) 3kg</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">60-76 / 31-45</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;50</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Neonate (&lt;28d)</td>
+                      <td className="border border-gray-300 px-2 py-1">
+                        100-205 awake<br />90-160 asleep
+                      </td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">67-84 / 35-53</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;60</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Infant (1-12 mos)</td>
+                      <td className="border border-gray-300 px-2 py-1">100-190 awake</td>
+                      <td className="border border-gray-300 px-2 py-1">30-53</td>
+                      <td className="border border-gray-300 px-2 py-1">72-104 / 37-56</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;70</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Toddler (1-2y)</td>
+                      <td className="border border-gray-300 px-2 py-1">
+                        98-140 awake<br />80-120 asleep
+                      </td>
+                      <td className="border border-gray-300 px-2 py-1">22-37</td>
+                      <td className="border border-gray-300 px-2 py-1">86-106 / 42-63</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Preschool (3-5y)</td>
+                      <td className="border border-gray-300 px-2 py-1">
+                        80-120 awake<br />65-100 asleep
+                      </td>
+                      <td className="border border-gray-300 px-2 py-1">20-28</td>
+                      <td className="border border-gray-300 px-2 py-1">89-112 / 46-72</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;70 + (age × 2)</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">School-age (6-11y)</td>
+                      <td className="border border-gray-300 px-2 py-1">
+                        75-118 awake<br />58-90 asleep
+                      </td>
+                      <td className="border border-gray-300 px-2 py-1">18-25</td>
+                      <td className="border border-gray-300 px-2 py-1">97-115 / 57-76</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Preadolescent (10-11y)</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                      <td className="border border-gray-300 px-2 py-1">102-120 / 61-80</td>
+                      <td className="border border-gray-300 px-2 py-1">-</td>
+                    </tr>
+                    <tr className="hover:bg-gray-50">
+                      <td className="border border-gray-300 px-2 py-1 font-medium">Adolescent (12-15y)</td>
+                      <td className="border border-gray-300 px-2 py-1">
+                        60-100 awake<br />50-90 asleep
+                      </td>
+                      <td className="border border-gray-300 px-2 py-1">12-20</td>
+                      <td className="border border-gray-300 px-2 py-1">110-131 / 64-83</td>
+                      <td className="border border-gray-300 px-2 py-1">&lt;90</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <div className="mt-4 space-y-2 text-xs">
+                <div className="font-semibold text-gray-700">Temperature (°C) - All Ages:</div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>• Rectal: 36.6-38.0</div>
+                  <div>• Tympanic: 35.8-38.0</div>
+                  <div>• Oral: 35.5-37.5</div>
+                  <div>• Axillary: 36.5-37.5</div>
+                </div>
+                <div className="font-semibold text-gray-700 mt-3">Oxygen Saturation (SpO2):</div>
+                <div>• Lower in immediate newborn period</div>
+                <div>• Beyond newborn: SpO2 &lt;90-92% may suggest respiratory condition or cyanotic heart disease</div>
+              </div>
+            </div>
           ) : (
             <ul className="space-y-1">
               {reference.content.map((item: string, index: number) => (

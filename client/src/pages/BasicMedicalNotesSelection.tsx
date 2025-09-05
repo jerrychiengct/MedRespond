@@ -27,7 +27,7 @@ export default function BasicMedicalNotesSelection() {
     <div className="space-y-6 p-4">
       {/* Header */}
       <div className="flex items-center space-x-4">
-        <Link href="/care-notes">
+        <Link href="/">
           <Button variant="outline" size="sm" data-testid="button-back">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Care Notes
