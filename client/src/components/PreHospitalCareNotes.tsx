@@ -118,13 +118,15 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
       id: 'basic-medical' as const,
       label: 'Basic Medical Notes',
       icon: Clipboard,
-      description: 'Medical references and clinical guidelines'
+      description: 'Medical references and clinical guidelines',
+      status: 'free'
     },
     {
       id: 'pre-hospital' as const, 
       label: 'Pre-Hospital Care Notes',
       icon: Truck,
-      description: 'Emergency protocols and field procedures'
+      description: 'Emergency protocols and field procedures',
+      status: 'free'
     }
   ];
 
@@ -197,10 +199,17 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
 
         {/* Footer Info */}
         <div className="text-center text-xs text-gray-500 mt-8 p-4 bg-gray-50 rounded-lg">
-          {activeDashboard === 'basic-medical' 
-            ? "Basic medical references for general patient care and assessment"
-            : "Pre-hospital emergency protocols based on Malaysian Emergency Medical Services guidelines"
-          }
+          <div className="mb-2">
+            {activeDashboard === 'basic-medical' 
+              ? "Basic medical references for general patient care and assessment"
+              : "Pre-hospital emergency protocols based on Malaysian Emergency Medical Services guidelines"
+            }
+          </div>
+          <div className="flex items-center justify-center gap-1 text-green-600">
+            <span className="font-medium">✓ Free Access</span>
+            <span className="text-gray-400">•</span>
+            <span className="text-gray-500">More premium content coming soon for subscribers</span>
+          </div>
         </div>
       </div>
     );
@@ -234,8 +243,13 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
                 >
                   <div className="flex items-center space-x-3">
                     <IconComponent className="h-6 w-6 flex-shrink-0" />
-                    <div className="text-left">
-                      <div className="font-semibold">{dashboard.label}</div>
+                    <div className="text-left flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold">{dashboard.label}</span>
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
+                          FREE
+                        </span>
+                      </div>
                       <div className="text-xs opacity-75 mt-1">
                         {dashboard.description}
                       </div>
