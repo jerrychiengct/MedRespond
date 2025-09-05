@@ -69,6 +69,25 @@ export default function About() {
                 </div>
               </div>
             </div>
+
+            {/* Privacy Data Protection Disclaimer */}
+            <div className="bg-green-50 border-l-4 border-green-400 p-4 mb-4 rounded-r-lg">
+              <div className="flex">
+                <div className="flex-shrink-0">
+                  <Info className="h-5 w-5 text-green-400" />
+                </div>
+                <div className="ml-3">
+                  <p className="text-sm text-green-700 font-medium">
+                    Data Privacy Assurance
+                  </p>
+                  <p className="text-sm text-green-600 mt-1">
+                    <strong>No patient data will be at risk.</strong> This application is designed with privacy-first 
+                    principles and does not store or transmit any personal or medical information to external servers. 
+                    All data remains locally on your device and is automatically cleared when the application is closed.
+                  </p>
+                </div>
+              </div>
+            </div>
             
             <p className="text-gray-600 leading-relaxed">
               A professional pre-hospital emergency response application designed for Emergency Medical 
