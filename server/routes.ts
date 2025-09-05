@@ -173,6 +173,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Individual data retrieval endpoints for PDF generation
+  app.get("/api/patients/:id", async (req, res) => {
+    try {
+      const patient = await storage.getPatient(req.params.id);
+      if (!patient) {
+        return res.status(404).json({ message: "Patient not found" });
+      }
+      res.json(patient);
+    } catch (error) {
+      res.status(500).json({ message: error instanceof Error ? error.message : "Failed to fetch patient" });
+    }
+  });
+
+  app.get("/api/assessments/:id", async (req, res) => {
+    try {
+      const assessment = await storage.getAssessment(req.params.id);
+      if (!assessment) {
+        return res.status(404).json({ message: "Assessment not found" });
+      }
+      res.json(assessment);
+    } catch (error) {
+      res.status(500).json({ message: error instanceof Error ? error.message : "Failed to fetch assessment" });
+    }
+  });
+
+  app.get("/api/calculator-results/:assessmentId", async (req, res) => {
+    try {
+      const results = await storage.getCalculatorResultsByAssessmentId(req.params.assessmentId);
+      res.json(results);
+    } catch (error) {
+      res.status(500).json({ message: error instanceof Error ? error.message : "Failed to fetch calculator results" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

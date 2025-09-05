@@ -58,6 +58,9 @@ export class MemStorage implements IStorage {
     const assessment: Assessment = {
       ...insertAssessment,
       id,
+      age: insertAssessment.age ?? null,
+      gender: insertAssessment.gender ?? null,
+      ethnic: insertAssessment.ethnic ?? null,
       createdAt: new Date(),
       patientId: insertAssessment.patientId || null,
       complaintDetails: insertAssessment.complaintDetails || null,
