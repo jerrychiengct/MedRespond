@@ -29,44 +29,102 @@ const basicMedicalReferences = [
   {
     id: 2,
     title: "Pediatric Vital Signs",
-    category: "Pediatrics",
+    category: "Pediatrics", 
     icon: Heart,
+    isTable: true,
     content: [
-      "HEART RATE (beats/min) - PALS Guidelines 2015:",
-      "• Neonate (<28 d): 100-205 awake, 90-160 asleep",
-      "• Infant (1-12 mos): 100-190 awake",
-      "• Toddler (1-2 y): 98-140 awake, 80-120 asleep",
-      "• Preschool (3-5 y): 80-120 awake, 65-100 asleep",
-      "• School-age (6-11 y): 75-118 awake, 58-90 asleep",
-      "• Adolescent (12-15 y): 60-100 awake, 50-90 asleep",
+      "<div class='text-sm font-semibold mb-3 text-blue-800'>PALS Guidelines 2015</div>",
+      "<div class='overflow-x-auto'>",
+      "<table class='min-w-full border border-gray-300 text-xs'>",
+      "<thead class='bg-blue-50'>",
+      "<tr>",
+      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Age</th>",
+      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Heart Rate (bpm)</th>",
+      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Respiratory Rate</th>",
+      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Blood Pressure (mmHg)</th>",
+      "<th class='border border-gray-300 px-2 py-1 text-left font-semibold'>Hypotension</th>",
+      "</tr>",
+      "</thead>",
+      "<tbody class='bg-white'>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Birth (12h) <1kg</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>39-59 / 16-36</td>",
+      "<td class='border border-gray-300 px-2 py-1'><40-50</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Birth (12h) 3kg</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>60-76 / 31-45</td>",
+      "<td class='border border-gray-300 px-2 py-1'><50</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Neonate (<28d)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>100-205 awake<br>90-160 asleep</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>67-84 / 35-53</td>",
+      "<td class='border border-gray-300 px-2 py-1'><60</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Infant (1-12 mos)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>100-190 awake</td>",
+      "<td class='border border-gray-300 px-2 py-1'>30-53</td>",
+      "<td class='border border-gray-300 px-2 py-1'>72-104 / 37-56</td>",
+      "<td class='border border-gray-300 px-2 py-1'><70</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Toddler (1-2y)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>98-140 awake<br>80-120 asleep</td>",
+      "<td class='border border-gray-300 px-2 py-1'>22-37</td>",
+      "<td class='border border-gray-300 px-2 py-1'>86-106 / 42-63</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Preschool (3-5y)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>80-120 awake<br>65-100 asleep</td>",
+      "<td class='border border-gray-300 px-2 py-1'>20-28</td>",
+      "<td class='border border-gray-300 px-2 py-1'>89-112 / 46-72</td>",
+      "<td class='border border-gray-300 px-2 py-1'><70 + (age × 2)</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>School-age (6-11y)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>75-118 awake<br>58-90 asleep</td>",
+      "<td class='border border-gray-300 px-2 py-1'>18-25</td>",
+      "<td class='border border-gray-300 px-2 py-1'>97-115 / 57-76</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Preadolescent (10-11y)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "<td class='border border-gray-300 px-2 py-1'>102-120 / 61-80</td>",
+      "<td class='border border-gray-300 px-2 py-1'>-</td>",
+      "</tr>",
+      "<tr class='hover:bg-gray-50'>",
+      "<td class='border border-gray-300 px-2 py-1 font-medium'>Adolescent (12-15y)</td>",
+      "<td class='border border-gray-300 px-2 py-1'>60-100 awake<br>50-90 asleep</td>",
+      "<td class='border border-gray-300 px-2 py-1'>12-20</td>",
+      "<td class='border border-gray-300 px-2 py-1'>110-131 / 64-83</td>",
+      "<td class='border border-gray-300 px-2 py-1'><90</td>",
+      "</tr>",
+      "</tbody>",
+      "</table>",
+      "</div>",
       "",
-      "RESPIRATORY RATE (breaths/min):",
-      "• Infant (<1 y): 30-53",
-      "• Toddler (1-2 y): 22-37",
-      "• Preschool (3-5 y): 20-28",
-      "• School-age (6-11 y): 18-25",
-      "• Adolescent (12-15 y): 12-20",
-      "",
-      "BLOOD PRESSURE (mmHg) - Systolic/Diastolic:",
-      "• Birth (12 h) <1 kg: 39-59/16-36, Hypotension <40-50",
-      "• Birth (12 h) 3 kg: 60-76/31-45, Hypotension <50",
-      "• Neonate (96 h): 67-84/35-53, Hypotension <60",
-      "• Infant (1-12 mos): 72-104/37-56, Hypotension <70",
-      "• Toddler (1-2 y): 86-106/42-63",
-      "• Preschool (3-5 y): 89-112/46-72, Hypotension <70 + (age × 2)",
-      "• School-age (6-9 y): 97-115/57-76",
-      "• Preadolescent (10-11 y): 102-120/61-80",
-      "• Adolescent (12-15 y): 110-131/64-83, Hypotension <90",
-      "",
-      "TEMPERATURE (°C) - Ranges do not vary with age:",
-      "• Rectal: 36.6-38.0",
-      "• Tympanic: 35.8-38.0",
-      "• Oral: 35.5-37.5",
-      "• Axillary: 36.5-37.5",
-      "",
-      "OXYGEN SATURATION (SpO2):",
-      "• Lower in immediate newborn period",
-      "• Beyond newborn: SpO2 <90-92% may suggest respiratory condition or cyanotic heart disease"
+      "<div class='mt-4 space-y-2 text-xs'>",
+      "<div class='font-semibold text-gray-700'>Temperature (°C) - All Ages:</div>",
+      "<div class='grid grid-cols-2 gap-2 text-xs'>",
+      "<div>• Rectal: 36.6-38.0</div>",
+      "<div>• Tympanic: 35.8-38.0</div>",
+      "<div>• Oral: 35.5-37.5</div>",
+      "<div>• Axillary: 36.5-37.5</div>",
+      "</div>",
+      "<div class='font-semibold text-gray-700 mt-3'>Oxygen Saturation (SpO2):</div>",
+      "<div>• Lower in immediate newborn period</div>",
+      "<div>• Beyond newborn: SpO2 <90-92% may suggest respiratory condition or cyanotic heart disease</div>",
+      "</div>"
     ]
   },
   {
@@ -213,14 +271,23 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-1">
-            {reference.content.map((item: string, index: number) => (
-              <li key={index} className="text-sm text-gray-700 flex items-start">
-                <span className="text-medical-blue mr-2">•</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          {reference.isTable ? (
+            <div 
+              className="text-sm text-gray-700"
+              dangerouslySetInnerHTML={{ 
+                __html: reference.content.join('') 
+              }}
+            />
+          ) : (
+            <ul className="space-y-1">
+              {reference.content.map((item: string, index: number) => (
+                <li key={index} className="text-sm text-gray-700 flex items-start">
+                  <span className="text-medical-blue mr-2">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
     );
