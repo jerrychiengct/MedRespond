@@ -14,21 +14,38 @@ type DashboardType = 'basic-medical' | 'pre-hospital';
 const basicMedicalReferences = [
   {
     id: 1,
-    title: "Normal Vital Signs Ranges",
-    category: "Assessment",
+    title: "Adult Vital Signs",
+    category: "Adults",
     icon: Heart,
     content: [
-      "Adult Heart Rate: 60-100 bpm",
-      "Adult Blood Pressure: 120/80 mmHg (normal)",
-      "Adult Respiratory Rate: 12-20 breaths/min",
-      "Adult Temperature: 36.1-37.2°C",
-      "Oxygen Saturation: >95%"
+      "Heart Rate: 60-100 bpm",
+      "Blood Pressure: 120/80 mmHg (normal)",
+      "Respiratory Rate: 12-20 breaths/min",
+      "Temperature: 36.1-37.2°C",
+      "Oxygen Saturation: >95%",
+      "Pain Score: 0-10 scale (0=no pain, 10=worst possible)"
     ]
   },
   {
     id: 2,
-    title: "Pain Assessment Scale",
-    category: "Assessment",
+    title: "Pediatric Vital Signs",
+    category: "Pediatrics",
+    icon: Heart,
+    content: [
+      "Newborn (0-28 days): HR 100-160 bpm, RR 30-60/min",
+      "Infant (1-12 months): HR 100-150 bpm, RR 25-40/min",
+      "Toddler (1-3 years): HR 90-130 bpm, RR 20-30/min",
+      "Preschool (3-6 years): HR 80-120 bpm, RR 20-25/min",
+      "School age (6-12 years): HR 70-110 bpm, RR 15-20/min",
+      "Adolescent (12+ years): HR 60-100 bpm, RR 12-20/min",
+      "Temperature: 36.1-37.2°C (all ages)",
+      "Oxygen Saturation: >95% (all ages)"
+    ]
+  },
+  {
+    id: 3,
+    title: "Adult Pain Assessment",
+    category: "Adults",
     icon: Activity,
     content: [
       "0: No pain",
@@ -39,15 +56,29 @@ const basicMedicalReferences = [
     ]
   },
   {
-    id: 3,
+    id: 4,
+    title: "Pediatric Pain Assessment",
+    category: "Pediatrics",
+    icon: Activity,
+    content: [
+      "Ages 0-3: FLACC Scale (Face, Legs, Activity, Cry, Consolability)",
+      "Ages 3-7: Wong-Baker FACES Scale",
+      "Ages 8+: Numeric Rating Scale (0-10)",
+      "Behavioral indicators: Crying, restlessness, guarding",
+      "Physiological signs: Increased HR, BP, RR"
+    ]
+  },
+  {
+    id: 5,
     title: "Glasgow Coma Scale (GCS)",
-    category: "Neurological",
+    category: "Assessment",
     icon: Shield,
     content: [
       "Eye Opening: Spontaneous (4), To voice (3), To pain (2), None (1)",
       "Verbal Response: Oriented (5), Confused (4), Inappropriate (3), Incomprehensible (2), None (1)",
       "Motor Response: Obeys commands (6), Localizes pain (5), Withdraws (4), Flexion (3), Extension (2), None (1)",
-      "Total Score: 15 (normal) to 3 (lowest)"
+      "Total Score: 15 (normal) to 3 (lowest)",
+      "Pediatric modifications available for children <5 years"
     ]
   }
 ];
@@ -118,7 +149,7 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
       id: 'basic-medical' as const,
       label: 'Basic Medical Notes',
       icon: Clipboard,
-      description: 'Medical references and clinical guidelines',
+      description: 'General Notes',
       status: 'free'
     },
     {
