@@ -30,7 +30,7 @@ class OfflineStorage {
 
       request.onsuccess = () => {
         this.db = request.result;
-        console.log('IndexedDB opened successfully');
+        // IndexedDB initialized
         resolve();
       };
 
@@ -78,7 +78,7 @@ class OfflineStorage {
       const request = store.put(assessment);
 
       request.onsuccess = () => {
-        console.log('Assessment saved offline:', id);
+        // Assessment saved offline (ID logged separately for privacy)
         resolve();
       };
 
@@ -106,7 +106,7 @@ class OfflineStorage {
       const request = store.put(patient);
 
       request.onsuccess = () => {
-        console.log('Patient saved offline:', id);
+        // Patient saved offline (ID logged separately for privacy)
         resolve();
       };
 
@@ -195,6 +195,31 @@ class OfflineStorage {
     });
   }
 
+  async clearAllData(): Promise<void> {
+    if (!this.db) await this.init();
+
+    return new Promise((resolve, reject) => {
+      const transaction = this.db!.transaction(['assessments', 'patients', 'appState'], 'readwrite');
+      let completed = 0;
+      const totalStores = 3;
+
+      ['assessments', 'patients', 'appState'].forEach(storeName => {
+        const store = transaction.objectStore(storeName);
+        const request = store.clear();
+
+        request.onsuccess = () => {
+          completed++;
+          if (completed === totalStores) {
+            // All patient data cleared for privacy
+            resolve();
+          }
+        };
+
+        request.onerror = () => reject(request.error);
+      });
+    });
+  }
+
   async clearSyncedData(): Promise<void> {
     if (!this.db) await this.init();
 
@@ -216,7 +241,7 @@ class OfflineStorage {
           } else {
             completed++;
             if (completed === totalStores) {
-              console.log('Synced data cleared from offline storage');
+              // Silent cleanup for privacy
               resolve();
             }
           }

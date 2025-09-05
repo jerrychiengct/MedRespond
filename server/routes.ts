@@ -142,7 +142,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
     } catch (error) {
-      console.error('Emergency save error:', error);
+      // Emergency save error (details not logged for privacy)
       res.status(500).json({ error: 'Failed to save emergency data' });
     }
   });
