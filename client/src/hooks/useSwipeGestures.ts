@@ -91,9 +91,9 @@ export function useSwipeGestures(config: SwipeGestureConfig) {
   return {
     isSwipeActive,
     swipeHandlers: {
-      onTouchStart: handleTouchStart,
-      onTouchMove: handleTouchMove,
-      onTouchEnd: handleTouchEnd,
+      onTouchStart: (e: React.TouchEvent) => handleTouchStart(e.nativeEvent),
+      onTouchMove: (e: React.TouchEvent) => handleTouchMove(e.nativeEvent),
+      onTouchEnd: (e: React.TouchEvent) => handleTouchEnd(e.nativeEvent),
     }
   };
 }

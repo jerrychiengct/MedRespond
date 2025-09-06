@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import EmergencyMode from '@/components/EmergencyMode';
 import PatientAssessment from '@/components/PatientAssessment';
 import ClinicalCalculators from '@/components/ClinicalCalculators';
@@ -7,9 +7,12 @@ import About from '@/components/About';
 import InstallPrompt from '@/components/InstallPrompt';
 import PWAInstallButton from '@/components/PWAInstallButton';
 import UpdateButton from '@/components/UpdateButton';
-import { ConnectionIndicator } from '@/components/NetworkStatus';
+import EnhancedOfflineStatus, { ConnectionIndicator } from '@/components/EnhancedOfflineStatus';
+import TouchFeedback from '@/components/TouchFeedback';
 import { usePrivacyCleanup } from '@/hooks/usePrivacyCleanup';
 import { usePerformanceOptimization } from '@/hooks/usePerformanceOptimization';
+import { useTabSwipe } from '@/hooks/useSwipeGestures';
+import { initializeMobileOptimizations, wakeLockManager } from '@/lib/mobile-utils';
 
 
 
@@ -26,6 +29,12 @@ export default function Home() {
   // Re-enable privacy cleanup (now safe)
   usePrivacyCleanup();
 
+  // Initialize mobile optimizations
+  useEffect(() => {
+    initializeMobileOptimizations();
+  }, []);
+
+  // Tab swipe gestures
   const tabs = [
     {
       id: 'emergency' as const,
@@ -54,6 +63,24 @@ export default function Home() {
     },
   ];
 
+  const tabIds = tabs.map(tab => tab.id);
+  const { swipeHandlers } = useTabSwipe(tabIds, activeTab, (newTab) => {
+    setActiveTab(newTab as TabType);
+  });
+
+  // Wake lock for emergency mode
+  useEffect(() => {
+    if (activeTab === 'emergency') {
+      wakeLockManager.requestWakeLock();
+    } else {
+      wakeLockManager.releaseWakeLock();
+    }
+    
+    return () => {
+      wakeLockManager.releaseWakeLock();
+    };
+  }, [activeTab]);
+
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans touch-form">
@@ -77,22 +104,27 @@ export default function Home() {
         </header>
 
         {/* Tab Navigation */}
-        <nav className="bg-white elevation-2 border-t border-gray-200">
+        <nav className="bg-white elevation-2 border-t border-gray-200" {...swipeHandlers}>
           <div className="flex overflow-x-auto">
           {tabs.map((tab) => (
-            <button
+            <TouchFeedback
               key={tab.id}
-              className={`flex-shrink-0 px-4 py-4 text-xs font-medium flex items-center space-x-2 tab-item ${
-                activeTab === tab.id
-                  ? (tab.id === 'emergency' ? 'active text-red-600' : 'active text-medical-blue')
-                  : (tab.id === 'emergency' ? 'text-red-600' : 'text-gray-600')
-              }`}
-              onClick={() => setActiveTab(tab.id)}
-              data-testid={`tab-${tab.id}`}
+              hapticType={tab.id === 'emergency' ? 'notification' : 'light'}
+              onTouch={() => setActiveTab(tab.id)}
+              className="flex-shrink-0"
             >
-              <span className="material-icons text-sm">{tab.icon}</span>
-              <span>{tab.label}</span>
-            </button>
+              <button
+                className={`px-4 py-4 text-xs font-medium flex items-center space-x-2 tab-item ${
+                  activeTab === tab.id
+                    ? (tab.id === 'emergency' ? 'active text-red-600' : 'active text-medical-blue')
+                    : (tab.id === 'emergency' ? 'text-red-600' : 'text-gray-600')
+                }`}
+                data-testid={`tab-${tab.id}`}
+              >
+                <span className="material-icons text-sm">{tab.icon}</span>
+                <span>{tab.label}</span>
+              </button>
+            </TouchFeedback>
           ))}
           </div>
         </nav>
@@ -128,6 +160,9 @@ export default function Home() {
       </div>
 
 
+      {/* Enhanced Offline Status */}
+      <EnhancedOfflineStatus />
+      
       {/* PWA Install Prompt */}
       <InstallPrompt />
     </div>
