@@ -75,6 +75,11 @@ export const assessments = pgTable("assessments", {
   bloodGlucose: real("blood_glucose"),
   painScore: integer("pain_score"),
   
+  // Unrecordable vital signs flags
+  bpUnrecordable: boolean("bp_unrecordable").default(false),
+  pulseUnrecordable: boolean("pulse_unrecordable").default(false),
+  spo2Unrecordable: boolean("spo2_unrecordable").default(false),
+  
   // Management
   ivFluids: boolean("iv_fluids").default(false),
   oxygenTherapy: boolean("oxygen_therapy").default(false),

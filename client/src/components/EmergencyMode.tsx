@@ -17,6 +17,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertTriangle, Clock, Heart, MapPin, Phone, Zap, Camera } from 'lucide-react';
 import PhotoCapture, { type PhotoDocument } from '@/components/PhotoCapture';
+import TouchFeedback from '@/components/TouchFeedback';
 
 // Malaysian Government Hospitals List (organized by state)
 const malaysianHospitals = [
@@ -216,6 +217,11 @@ const emergencySchema = z.object({
   respirations: z.number().min(5).max(60).optional(),
   spo2: z.number().min(0).max(100).optional(),
   
+  // Unrecordable vital signs flags
+  bpUnrecordable: z.boolean().default(false),
+  pulseUnrecordable: z.boolean().default(false),
+  spo2Unrecordable: z.boolean().default(false),
+  
   // Critical interventions
   airway: z.boolean().default(false),
   breathing: z.boolean().default(false),
@@ -286,6 +292,9 @@ export default function EmergencyMode({ onComplete }: EmergencyModeProps) {
       location: '',
       destination: '',
       photos: [],
+      bpUnrecordable: false,
+      pulseUnrecordable: false,
+      spo2Unrecordable: false,
     },
   });
 
@@ -575,8 +584,41 @@ T - TREATMENT/TRANSPORT:
                 {/* Blood Pressure */}
                 <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
                   <div className="text-center mb-3">
-                    <div className="text-sm font-semibold text-gray-700 mb-1">Blood Pressure</div>
-                    <div className="flex items-center justify-center space-x-2">
+                    <div className="flex items-center justify-center space-x-2 mb-2">
+                      <div className="text-sm font-semibold text-gray-700">Blood Pressure</div>
+                      <FormField
+                        control={form.control}
+                        name="bpUnrecordable"
+                        render={({ field }) => (
+                          <TouchFeedback>
+                            <Button
+                              type="button"
+                              variant={field.value ? "destructive" : "outline"}
+                              size="sm"
+                              className={`text-xs px-2 py-1 h-6 transition-all duration-200 ${
+                                field.value 
+                                  ? 'bg-red-500 hover:bg-red-600 text-white' 
+                                  : 'text-red-500 hover:bg-red-50 border-red-300'
+                              }`}
+                              onClick={() => {
+                                field.onChange(!field.value);
+                                if (!field.value) {
+                                  // Clear BP values when marking as unrecordable
+                                  form.setValue('systolic', undefined);
+                                  form.setValue('diastolic', undefined);
+                                }
+                              }}
+                              data-testid="button-bp-unrecordable"
+                            >
+                              {field.value ? '✓ Unrecordable' : 'Unrecordable'}
+                            </Button>
+                          </TouchFeedback>
+                        )}
+                      />
+                    </div>
+                    <div className={`flex items-center justify-center space-x-2 transition-opacity duration-200 ${
+                      form.watch('bpUnrecordable') ? 'opacity-50 pointer-events-none' : 'opacity-100'
+                    }`}>
                       <FormField
                         control={form.control}
                         name="systolic"
@@ -589,6 +631,7 @@ T - TREATMENT/TRANSPORT:
                                 className="text-center text-lg font-bold w-16 h-12 border-2 border-blue-300"
                                 {...field}
                                 onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                disabled={form.watch('bpUnrecordable')}
                                 data-testid="input-systolic-emergency"
                               />
                             </FormControl>
@@ -608,6 +651,7 @@ T - TREATMENT/TRANSPORT:
                                 className="text-center text-lg font-bold w-16 h-12 border-2 border-blue-300"
                                 {...field}
                                 onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                disabled={form.watch('bpUnrecordable')}
                                 data-testid="input-diastolic-emergency"
                               />
                             </FormControl>
@@ -615,33 +659,71 @@ T - TREATMENT/TRANSPORT:
                         )}
                       />
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">mmHg</div>
+                    <div className="text-xs text-gray-500 mt-1">
+                      {form.watch('bpUnrecordable') ? 'Unrecordable' : 'mmHg'}
+                    </div>
                   </div>
                 </div>
 
                 {/* Pulse */}
                 <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
                   <div className="text-center">
-                    <div className="text-sm font-semibold text-gray-700 mb-3">Heart Rate</div>
-                    <FormField
-                      control={form.control}
-                      name="pulse"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormControl>
-                            <Input
-                              type="number"
-                              placeholder="72"
-                              className="text-center text-2xl font-bold h-16 border-2 border-red-300 text-red-600"
-                              {...field}
-                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                              data-testid="input-pulse-emergency"
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
-                    <div className="text-xs text-gray-500 mt-1">bpm</div>
+                    <div className="flex items-center justify-center space-x-2 mb-3">
+                      <div className="text-sm font-semibold text-gray-700">Heart Rate</div>
+                      <FormField
+                        control={form.control}
+                        name="pulseUnrecordable"
+                        render={({ field }) => (
+                          <TouchFeedback>
+                            <Button
+                              type="button"
+                              variant={field.value ? "destructive" : "outline"}
+                              size="sm"
+                              className={`text-xs px-2 py-1 h-6 transition-all duration-200 ${
+                                field.value 
+                                  ? 'bg-red-500 hover:bg-red-600 text-white' 
+                                  : 'text-red-500 hover:bg-red-50 border-red-300'
+                              }`}
+                              onClick={() => {
+                                field.onChange(!field.value);
+                                if (!field.value) {
+                                  form.setValue('pulse', undefined);
+                                }
+                              }}
+                              data-testid="button-pulse-unrecordable"
+                            >
+                              {field.value ? '✓ Unrecordable' : 'Unrecordable'}
+                            </Button>
+                          </TouchFeedback>
+                        )}
+                      />
+                    </div>
+                    <div className={`transition-opacity duration-200 ${
+                      form.watch('pulseUnrecordable') ? 'opacity-50 pointer-events-none' : 'opacity-100'
+                    }`}>
+                      <FormField
+                        control={form.control}
+                        name="pulse"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="72"
+                                className="text-center text-2xl font-bold h-16 border-2 border-red-300 text-red-600"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                disabled={form.watch('pulseUnrecordable')}
+                                data-testid="input-pulse-emergency"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">
+                      {form.watch('pulseUnrecordable') ? 'Unrecordable' : 'bpm'}
+                    </div>
                   </div>
                 </div>
 
@@ -674,26 +756,62 @@ T - TREATMENT/TRANSPORT:
                 {/* SPO2 */}
                 <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm md:col-span-2 lg:col-span-1">
                   <div className="text-center">
-                    <div className="text-sm font-semibold text-gray-700 mb-3">Oxygen Saturation</div>
-                    <FormField
-                      control={form.control}
-                      name="spo2"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormControl>
-                            <Input
-                              type="number"
-                              placeholder="98"
-                              className="text-center text-2xl font-bold h-16 border-2 border-purple-300 text-purple-600"
-                              {...field}
-                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
-                              data-testid="input-spo2-emergency"
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
-                    <div className="text-xs text-gray-500 mt-1">SPO2 %</div>
+                    <div className="flex items-center justify-center space-x-2 mb-3">
+                      <div className="text-sm font-semibold text-gray-700">Oxygen Saturation</div>
+                      <FormField
+                        control={form.control}
+                        name="spo2Unrecordable"
+                        render={({ field }) => (
+                          <TouchFeedback>
+                            <Button
+                              type="button"
+                              variant={field.value ? "destructive" : "outline"}
+                              size="sm"
+                              className={`text-xs px-2 py-1 h-6 transition-all duration-200 ${
+                                field.value 
+                                  ? 'bg-red-500 hover:bg-red-600 text-white' 
+                                  : 'text-red-500 hover:bg-red-50 border-red-300'
+                              }`}
+                              onClick={() => {
+                                field.onChange(!field.value);
+                                if (!field.value) {
+                                  form.setValue('spo2', undefined);
+                                }
+                              }}
+                              data-testid="button-spo2-unrecordable"
+                            >
+                              {field.value ? '✓ Unrecordable' : 'Unrecordable'}
+                            </Button>
+                          </TouchFeedback>
+                        )}
+                      />
+                    </div>
+                    <div className={`transition-opacity duration-200 ${
+                      form.watch('spo2Unrecordable') ? 'opacity-50 pointer-events-none' : 'opacity-100'
+                    }`}>
+                      <FormField
+                        control={form.control}
+                        name="spo2"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="98"
+                                className="text-center text-2xl font-bold h-16 border-2 border-purple-300 text-purple-600"
+                                {...field}
+                                onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                                disabled={form.watch('spo2Unrecordable')}
+                                data-testid="input-spo2-emergency"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">
+                      {form.watch('spo2Unrecordable') ? 'Unrecordable' : 'SPO2 %'}
+                    </div>
                   </div>
                 </div>
               </div>
