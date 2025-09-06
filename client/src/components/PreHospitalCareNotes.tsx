@@ -9,7 +9,7 @@ interface PreHospitalCareNotesProps {
   assessmentId?: string | null;
 }
 
-type DashboardType = 'basic-medical' | 'pre-hospital';
+type DashboardType = 'basic-medical' | 'pre-hospital' | null;
 
 // Pre-hospital emergency references data
 
@@ -71,7 +71,7 @@ const preHospitalReferences = [
 ];
 
 export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNotesProps) {
-  const [activeDashboard, setActiveDashboard] = useState<DashboardType>('pre-hospital');
+  const [activeDashboard, setActiveDashboard] = useState<DashboardType>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
 
   const dashboards = [
@@ -253,6 +253,18 @@ export default function PreHospitalCareNotes({ assessmentId }: PreHospitalCareNo
       </Card>
 
       {/* Active Dashboard Content */}
+      {activeDashboard === null && (
+        <Card className="elevation-2">
+          <CardContent className="text-center py-12">
+            <Activity className="h-16 w-16 mx-auto mb-4 text-gray-300" />
+            <h3 className="text-lg font-medium text-gray-700 mb-2">Select a Care Notes Dashboard</h3>
+            <p className="text-gray-500 text-sm">
+              Choose from Basic Medical Notes or Pre-Hospital Care Notes above to access reference materials and guidelines.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {activeDashboard === 'pre-hospital' && (
         <Card className="elevation-2">
           <CardHeader>
