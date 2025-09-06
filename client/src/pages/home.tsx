@@ -6,6 +6,7 @@ import PreHospitalCareNotes from '@/components/PreHospitalCareNotes';
 import About from '@/components/About';
 import InstallPrompt from '@/components/InstallPrompt';
 import PWAInstallButton from '@/components/PWAInstallButton';
+import UpdateButton from '@/components/UpdateButton';
 import { ConnectionIndicator } from '@/components/NetworkStatus';
 import { usePrivacyCleanup } from '@/hooks/usePrivacyCleanup';
 import { usePerformanceOptimization } from '@/hooks/usePerformanceOptimization';
@@ -67,6 +68,7 @@ export default function Home() {
                 <p className="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
               </div>
               <div className="flex items-center space-x-2">
+                <UpdateButton />
                 <PWAInstallButton />
                 <ConnectionIndicator />
               </div>

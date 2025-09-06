@@ -305,6 +305,68 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
   return null;
 }
 
+// Force refresh cache and reload app
+export async function forceAppUpdate(): Promise<void> {
+  try {
+    // Clear all caches
+    if ('caches' in window) {
+      const cacheNames = await caches.keys();
+      await Promise.all(cacheNames.map(name => caches.delete(name)));
+      console.log('All caches cleared for force update');
+    }
+
+    // Unregister current service worker
+    if ('serviceWorker' in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(registration => registration.unregister()));
+      console.log('Service worker unregistered for force update');
+    }
+
+    // Clear local storage and session storage (except essential data)
+    sessionStorage.clear();
+    
+    // Force hard reload with cache bypass
+    window.location.reload();
+  } catch (error) {
+    console.error('Force update failed:', error);
+    // Fallback to simple reload
+    window.location.reload();
+  }
+}
+
+// Check for app updates manually
+export async function checkForUpdates(): Promise<boolean> {
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (registration) {
+        await registration.update();
+        return registration.waiting !== null;
+      }
+    } catch (error) {
+      console.error('Update check failed:', error);
+    }
+  }
+  return false;
+}
+
+// Clear only app cache (keep offline data)
+export async function clearAppCache(): Promise<void> {
+  try {
+    if ('caches' in window) {
+      const cacheNames = await caches.keys();
+      // Only delete specific app caches, keep others
+      const appCacheNames = cacheNames.filter(name => 
+        name.includes('medrespond') || name.includes('static') || name.includes('dynamic')
+      );
+      await Promise.all(appCacheNames.map(name => caches.delete(name)));
+      console.log('App caches cleared');
+    }
+  } catch (error) {
+    console.error('Failed to clear app cache:', error);
+  }
+}
+
 // Background sync for offline data
 export async function requestBackgroundSync(tag: string): Promise<void> {
   if ('serviceWorker' in navigator && 'sync' in window.ServiceWorkerRegistration.prototype) {
