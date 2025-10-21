@@ -1,0 +1,442 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Medical Assistant - Malaysian AMO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'roboto': ['Roboto', 'sans-serif'],
+                },
+                colors: {
+                    'primary': '#1976D2',
+                    'secondary': '#388E3C',
+                    'surface': '#FFFFFF',
+                    'background': '#FAFAFA',
+                    'error': '#D32F2F',
+                    'warning': '#F57C00',
+                    'success': '#388E3C',
+                    'triage-red': '#D32F2F',
+                    'triage-yellow': '#F57C00',
+                    'triage-green': '#388E3C',
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        .material-shadow {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .material-shadow-lg {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.12);
+        }
+        .floating-button {
+            box-shadow: 0 6px 10px rgba(0,0,0,0.14), 0 1px 18px rgba(0,0,0,0.12);
+        }
+        .step-indicator {
+            background: linear-gradient(90deg, #1976D2 var(--progress, 0%), #E0E0E0 var(--progress, 0%));
+        }
+    </style>
+</head>
+<body class="bg-background font-roboto text-gray-800">
+    <!-- @COMPONENT: Header [navigation and progress indicator] -->
+    <header class="bg-primary text-white material-shadow-lg sticky top-0 z-50">
+        <div class="px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-ambulance text-xl"></i>
+                    <h1 class="text-lg font-medium">Emergency Medical Assistant</h1>
+                </div>
+                <button class="p-2 rounded-full hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Progress indicator -->
+            <div class="mt-3">
+                <div class="flex justify-between text-xs mb-1">
+                    <span>Step 1 of 6</span>
+                    <span>Patient Demographics</span>
+                </div>
+                <div class="step-indicator h-1 rounded-full" style="--progress: 16.67%"></div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainContent [form sections and navigation] -->
+    <main class="pb-20">
+        <!-- @COMPONENT: PatientDemographics [patient info form] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-3">1</div>
+                    <h2 class="text-xl font-medium text-gray-900">Patient Demographics</h2>
+                </div>
+                
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Patient Name</label>
+                        <input type="text" data-bind="patient.name" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="Enter full name" data-mock="true">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                            <input type="number" data-bind="patient.age" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="Age" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                            <select data-bind="patient.gender" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" data-mock="true">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">IC Number</label>
+                        <input type="text" data-bind="patient.ic" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="XXXXXX-XX-XXXX" data-mock="true">
+                    </div>
+                </form>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: PatientDemographics -->
+
+        <!-- @COMPONENT: PresentingComplaint [complaint selection and documentation] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium mr-3">2</div>
+                    <h2 class="text-xl font-medium text-gray-900">Presenting Complaint</h2>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Common Emergency Categories</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <!-- @MAP: emergencyCategories.map(category => ( -->
+                        <button type="button" class="p-3 border border-gray-300 rounded-lg text-left hover:bg-gray-50 hover:border-primary transition-colors" data-event="click:selectCategory" data-mock="true">
+                            <i class="fas fa-heart-pulse text-error mr-2"></i>
+                            <span class="text-sm">Cardiac</span>
+                        </button>
+                        <button type="button" class="p-3 border border-gray-300 rounded-lg text-left hover:bg-gray-50 hover:border-primary transition-colors" data-event="click:selectCategory" data-mock="true">
+                            <i class="fas fa-lungs text-primary mr-2"></i>
+                            <span class="text-sm">Respiratory</span>
+                        </button>
+                        <button type="button" class="p-3 border border-gray-300 rounded-lg text-left hover:bg-gray-50 hover:border-primary transition-colors" data-event="click:selectCategory" data-mock="true">
+                            <i class="fas fa-brain text-warning mr-2"></i>
+                            <span class="text-sm">Neurological</span>
+                        </button>
+                        <button type="button" class="p-3 border border-gray-300 rounded-lg text-left hover:bg-gray-50 hover:border-primary transition-colors" data-event="click:selectCategory" data-mock="true">
+                            <i class="fas fa-car-crash text-error mr-2"></i>
+                            <span class="text-sm">Trauma</span>
+                        </button>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Detailed Description</label>
+                    <textarea data-bind="patient.complaint" rows="3" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="Describe the patient's condition..." data-mock="true"></textarea>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: PresentingComplaint -->
+
+        <!-- @COMPONENT: VitalSigns [vital signs recording interface] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium mr-3">3</div>
+                    <h2 class="text-xl font-medium text-gray-900">Vital Signs</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure</label>
+                        <div class="flex space-x-2">
+                            <input type="number" data-bind="vitals.systolic" class="flex-1 px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="SYS" data-mock="true">
+                            <span class="flex items-center text-gray-500">/</span>
+                            <input type="number" data-bind="vitals.diastolic" class="flex-1 px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="DIA" data-mock="true">
+                        </div>
+                        <span class="text-xs text-gray-500">mmHg</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pulse Rate</label>
+                        <input type="number" data-bind="vitals.pulse" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="80" data-mock="true">
+                        <span class="text-xs text-gray-500">bpm</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">SpO2</label>
+                        <input type="number" data-bind="vitals.spo2" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="98" data-mock="true">
+                        <span class="text-xs text-gray-500">%</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Respiratory Rate</label>
+                        <input type="number" data-bind="vitals.rr" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="16" data-mock="true">
+                        <span class="text-xs text-gray-500">breaths/min</span>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Blood Glucose Level</label>
+                    <input type="number" step="0.1" data-bind="vitals.glucose" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="5.5" data-mock="true">
+                    <span class="text-xs text-gray-500">mmol/L</span>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: VitalSigns -->
+
+        <!-- @COMPONENT: Management [treatment options selection] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium mr-3">4</div>
+                    <h2 class="text-xl font-medium text-gray-900">Management</h2>
+                </div>
+                
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Treatment Provided</label>
+                    
+                    <!-- @MAP: managementOptions.map(option => ( -->
+                    <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <input type="checkbox" data-bind="management.ivFluids" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" data-mock="true">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">IV Fluids</div>
+                            <div class="text-sm text-gray-500">Normal saline or other IV solutions</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <input type="checkbox" data-bind="management.oxygen" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" data-mock="true">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">Oxygen Therapy</div>
+                            <div class="text-sm text-gray-500">Nasal cannula, mask, or bag-valve mask</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <input type="checkbox" data-bind="management.medication" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" data-mock="true">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">Medication</div>
+                            <div class="text-sm text-gray-500">Pain relief, emergency drugs</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <input type="checkbox" data-bind="management.immobilization" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" data-mock="true">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">Immobilization</div>
+                            <div class="text-sm text-gray-500">Splinting, spinal boards</div>
+                        </div>
+                    </label>
+                    <!-- @END_MAP )) -->
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                    <textarea data-bind="management.notes" rows="2" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="Additional treatment details..." data-mock="true"></textarea>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Management -->
+
+        <!-- @COMPONENT: Triage [Malaysian triage system] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium mr-3">5</div>
+                    <h2 class="text-xl font-medium text-gray-900">Triage Priority</h2>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Malaysian Triage Category</label>
+                    
+                    <!-- @MAP: triageCategories.map(category => ( -->
+                    <label class="flex items-center space-x-3 p-3 border-2 border-triage-red rounded-lg cursor-pointer bg-red-50">
+                        <input type="radio" name="triage" value="L1" data-bind="triage.level" class="w-4 h-4 text-triage-red border-gray-300 focus:ring-triage-red" data-mock="true">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-triage-red text-white text-xs font-medium rounded">L1</span>
+                                <span class="font-medium text-gray-900">Resuscitation</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Immediate life-threatening conditions</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border-2 border-triage-red rounded-lg cursor-pointer bg-red-50">
+                        <input type="radio" name="triage" value="L2" data-bind="triage.level" class="w-4 h-4 text-triage-red border-gray-300 focus:ring-triage-red" data-mock="true">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-triage-red text-white text-xs font-medium rounded">L2</span>
+                                <span class="font-medium text-gray-900">Emergency</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Potentially life-threatening</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border-2 border-triage-yellow rounded-lg cursor-pointer bg-yellow-50">
+                        <input type="radio" name="triage" value="L3" data-bind="triage.level" class="w-4 h-4 text-triage-yellow border-gray-300 focus:ring-triage-yellow" data-mock="true">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-triage-yellow text-white text-xs font-medium rounded">L3</span>
+                                <span class="font-medium text-gray-900">Urgent</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Urgent but not immediately life-threatening</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border-2 border-triage-green rounded-lg cursor-pointer bg-green-50">
+                        <input type="radio" name="triage" value="L4" data-bind="triage.level" class="w-4 h-4 text-triage-green border-gray-300 focus:ring-triage-green" data-mock="true">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-triage-green text-white text-xs font-medium rounded">L4</span>
+                                <span class="font-medium text-gray-900">Early Care</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Less urgent conditions</div>
+                        </div>
+                    </label>
+                    
+                    <label class="flex items-center space-x-3 p-3 border-2 border-triage-green rounded-lg cursor-pointer bg-green-50">
+                        <input type="radio" name="triage" value="L5" data-bind="triage.level" class="w-4 h-4 text-triage-green border-gray-300 focus:ring-triage-green" data-mock="true">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-triage-green text-white text-xs font-medium rounded">L5</span>
+                                <span class="font-medium text-gray-900">Routine</span>
+                            </div>
+                            <div class="text-sm text-gray-600">Non-urgent conditions</div>
+                        </div>
+                    </label>
+                    <!-- @END_MAP )) -->
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Destination Facility</label>
+                    <input type="text" data-bind="triage.destination" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base" placeholder="Hospital Kuala Lumpur" data-mock="true">
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Triage -->
+
+        <!-- @COMPONENT: ATMISTPreview [generated handover notes] -->
+        <section class="p-4">
+            <div class="bg-surface rounded-lg material-shadow p-6 mb-4">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center text-sm font-medium mr-3">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 class="text-xl font-medium text-gray-900">ATMIST Handover Notes</h2>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 space-y-3 text-sm font-mono">
+                    <div><strong>A - Age/Sex:</strong> <span data-bind="patient.age">45</span>-year-old <span data-bind="patient.gender">male</span></div>
+                    <div><strong>T - Time:</strong> <span data-bind="incident.time">14:30 hrs</span></div>
+                    <div><strong>M - Mechanism:</strong> <span data-bind="patient.complaint">Chest pain, central crushing, 8/10 severity</span></div>
+                    <div><strong>I - Injuries/Illness:</strong> <span data-bind="assessment.findings">Suspected STEMI, diaphoretic, pale</span></div>
+                    <div><strong>S - Signs:</strong> BP <span data-bind="vitals.systolic">140</span>/<span data-bind="vitals.diastolic">90</span>, PR <span data-bind="vitals.pulse">110</span>, RR <span data-bind="vitals.rr">22</span>, SpO2 <span data-bind="vitals.spo2">96</span>%, BGL <span data-bind="vitals.glucose">6.2</span> mmol/L</div>
+                    <div><strong>T - Treatment:</strong> <span data-bind="management.summary">O2 via face mask, IV access established, aspirin given</span></div>
+                </div>
+                
+                <div class="mt-4 flex space-x-3">
+                    <button class="flex-1 bg-primary text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center space-x-2 hover:bg-blue-700 transition-colors" data-event="click:shareReport">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share Report</span>
+                    </button>
+                    <button class="flex-1 bg-gray-600 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center space-x-2 hover:bg-gray-700 transition-colors" data-event="click:printReport">
+                        <i class="fas fa-print"></i>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ATMISTPreview -->
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- @COMPONENT: BottomNavigation [fixed bottom navigation] -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-surface border-t border-gray-200 material-shadow-lg">
+        <div class="flex">
+            <button class="flex-1 py-3 px-4 text-center hover:bg-gray-50 transition-colors" data-event="click:previousStep">
+                <i class="fas fa-chevron-left text-gray-600 block mb-1"></i>
+                <span class="text-xs text-gray-600">Previous</span>
+            </button>
+            
+            <button class="flex-1 py-3 px-4 text-center hover:bg-gray-50 transition-colors" data-event="click:saveProgress">
+                <i class="fas fa-save text-gray-600 block mb-1"></i>
+                <span class="text-xs text-gray-600">Save</span>
+            </button>
+            
+            <button class="flex-1 py-3 px-4 text-center bg-primary text-white hover:bg-blue-700 transition-colors" data-event="click:nextStep">
+                <i class="fas fa-chevron-right block mb-1"></i>
+                <span class="text-xs">Next</span>
+            </button>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: BottomNavigation -->
+
+    <!-- @COMPONENT: FloatingActionButton [quick access menu] -->
+    <button class="fixed bottom-20 right-4 w-14 h-14 bg-secondary text-white rounded-full floating-button flex items-center justify-center hover:bg-green-600 transition-colors" data-event="click:toggleQuickMenu">
+        <i class="fas fa-plus text-xl"></i>
+    </button>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <script>
+        // TODO: Implement form validation, data persistence, and ATMIST generation logic
+        (function() {
+            // Form step management
+            let currentStep = 1;
+            const totalSteps = 6;
+            
+            // Mock data for demonstration
+            const mockPatient = {
+                name: 'Ahmad bin Abdullah',
+                age: 45,
+                gender: 'male',
+                ic: '780123-08-1234'
+            };
+            
+            // Auto-save functionality placeholder
+            function autoSave() {
+                // TODO: Implement auto-save to local storage
+                console.log('Auto-saving form data...');
+            }
+            
+            // Form validation
+            function validateCurrentStep() {
+                // TODO: Implement step-by-step validation
+                return true;
+            }
+            
+            // ATMIST generation
+            function generateATMIST() {
+                // TODO: Generate structured ATMIST handover notes
+                console.log('Generating ATMIST handover notes...');
+            }
+            
+            // Progressive form enhancement
+            function enhanceForm() {
+                // TODO: Add keyboard shortcuts, touch gestures
+                console.log('Enhancing form interactivity...');
+            }
+            
+            // Initialize app
+            function initApp() {
+                enhanceForm();
+                setInterval(autoSave, 30000); // Auto-save every 30 seconds
+            }
+            
+            // Start the application
+            initApp();
+        })();
+    </script>
+</body>
+</html>

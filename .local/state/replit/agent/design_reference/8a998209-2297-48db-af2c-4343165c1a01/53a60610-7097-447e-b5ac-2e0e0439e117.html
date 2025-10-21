@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian AMO Emergency Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'roboto': ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'medical-blue': '#1976D2',
+                        'emergency-red': '#D32F2F',
+                        'triage-yellow': '#FFA000',
+                        'triage-green': '#388E3C',
+                        'gray-50': '#FAFAFA',
+                        'gray-100': '#F5F5F5',
+                        'gray-200': '#E0E0E0',
+                        'gray-600': '#757575',
+                        'gray-900': '#212121',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .elevation-2 {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .elevation-4 {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+        }
+        .elevation-8 {
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .tab-active {
+            color: #1976D2;
+            border-bottom: 2px solid #1976D2;
+        }
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+        .triage-red {
+            background-color: #D32F2F;
+            color: white;
+        }
+        .triage-yellow {
+            background-color: #FFA000;
+            color: white;
+        }
+        .triage-green {
+            background-color: #388E3C;
+            color: white;
+        }
+        .input-focused:focus {
+            border-color: #1976D2;
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-roboto">
+    <!-- @COMPONENT: AppHeader -->
+    <header class="bg-medical-blue text-white elevation-4 sticky top-0 z-50">
+        <div class="px-4 py-4">
+            <div class="flex items-center space-x-3">
+                <span class="material-icons text-2xl">local_hospital</span>
+                <div>
+                    <h1 class="text-lg font-medium">Malaysian AMO Assistant</h1>
+                    <p class="text-blue-100 text-sm">Pre-Hospital Emergency Response</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <!-- @COMPONENT: TabNavigation -->
+    <nav class="bg-white elevation-2 sticky top-16 z-40">
+        <div class="flex overflow-x-auto">
+            <button class="tab-button flex-shrink-0 px-6 py-4 text-sm font-medium tab-active" data-tab="patient-assessment">
+                <span class="material-icons text-sm mr-2">assignment</span>
+                Patient Assessment
+            </button>
+            <button class="tab-button flex-shrink-0 px-6 py-4 text-sm font-medium text-gray-600" data-tab="calculators">
+                <span class="material-icons text-sm mr-2">calculate</span>
+                Clinical Calculators
+            </button>
+            <button class="tab-button flex-shrink-0 px-6 py-4 text-sm font-medium text-gray-600" data-tab="atmist">
+                <span class="material-icons text-sm mr-2">description</span>
+                ATMIST Report
+            </button>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: TabNavigation -->
+
+    <!-- @COMPONENT: PatientAssessmentTab -->
+    <div id="patient-assessment" class="tab-content p-4 space-y-6 pb-24">
+        
+        <!-- Demographics Section -->
+        <!-- @COMPONENT: DemographicsCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">person</span>
+                Patient Demographics
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                    <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="Enter patient name" data-bind="patient.name" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">IC Number</label>
+                    <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="XXXXXX-XX-XXXX" data-bind="patient.ic" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Age *</label>
+                    <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="Age" data-bind="patient.age" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Gender *</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="patient.gender" data-mock="true">
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: DemographicsCard -->
+
+        <!-- Presenting Complaint Section -->
+        <!-- @COMPONENT: PresentingComplaintCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">report_problem</span>
+                Presenting Complaint
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Primary Complaint *</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="complaint.primary" data-mock="true">
+                        <option value="">Select primary complaint</option>
+                        <option value="chest-pain">Chest Pain</option>
+                        <option value="difficulty-breathing">Difficulty Breathing</option>
+                        <option value="unconscious">Unconscious/Unresponsive</option>
+                        <option value="trauma">Trauma/Injury</option>
+                        <option value="abdominal-pain">Abdominal Pain</option>
+                        <option value="cardiac-arrest">Cardiac Arrest</option>
+                        <option value="stroke">Possible Stroke</option>
+                        <option value="seizure">Seizure</option>
+                        <option value="allergic-reaction">Allergic Reaction</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Additional Details</label>
+                    <textarea class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" rows="3" placeholder="Describe symptoms, onset, duration..." data-bind="complaint.details" data-mock="true"></textarea>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: PresentingComplaintCard -->
+
+        <!-- Emergency Parameters Section -->
+        <!-- @COMPONENT: EmergencyParametersCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">warning</span>
+                Emergency Parameters
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.airwayCompromise" data-mock="true">
+                    <span class="text-sm">Airway Compromise</span>
+                </label>
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.breathingIssues" data-mock="true">
+                    <span class="text-sm">Breathing Issues</span>
+                </label>
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.circulatoryShock" data-mock="true">
+                    <span class="text-sm">Circulatory Shock</span>
+                </label>
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.alteredConsciousness" data-mock="true">
+                    <span class="text-sm">Altered Consciousness</span>
+                </label>
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.majorTrauma" data-mock="true">
+                    <span class="text-sm">Major Trauma</span>
+                </label>
+                <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox text-emergency-red" data-bind="parameters.severePain" data-mock="true">
+                    <span class="text-sm">Severe Pain</span>
+                </label>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: EmergencyParametersCard -->
+
+        <!-- Vital Signs Section -->
+        <!-- @COMPONENT: VitalSignsCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">monitor_heart</span>
+                Vital Signs
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Blood Pressure (mmHg)</label>
+                    <div class="flex space-x-2">
+                        <input type="number" class="flex-1 px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="Systolic" data-bind="vitals.systolic" data-mock="true">
+                        <span class="flex items-center text-gray-500">/</span>
+                        <input type="number" class="flex-1 px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="Diastolic" data-bind="vitals.diastolic" data-mock="true">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Pulse Rate (bpm)</label>
+                    <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 72" data-bind="vitals.pulse" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">SpO2 (%)</label>
+                    <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 98" min="0" max="100" data-bind="vitals.spo2" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Respiratory Rate (rpm)</label>
+                    <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 16" data-bind="vitals.respiratoryRate" data-mock="true">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Blood Glucose (mmol/L)</label>
+                    <input type="number" step="0.1" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 5.5" data-bind="vitals.bloodGlucose" data-mock="true">
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: VitalSignsCard -->
+
+        <!-- Management Section -->
+        <!-- @COMPONENT: ManagementCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">medical_services</span>
+                Management
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Interventions Performed</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.ivFluids" data-mock="true">
+                            <span class="text-sm">IV Fluids (Normal Saline/RL)</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.oxygenTherapy" data-mock="true">
+                            <span class="text-sm">Oxygen Therapy</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.medications" data-mock="true">
+                            <span class="text-sm">Medications</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.immobilization" data-mock="true">
+                            <span class="text-sm">Immobilization/Splinting</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.woundCare" data-mock="true">
+                            <span class="text-sm">Wound Care/Dressing</span>
+                        </label>
+                        <label class="flex items-center space-x-2 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="checkbox" class="form-checkbox text-medical-blue" data-bind="management.cpr" data-mock="true">
+                            <span class="text-sm">CPR/Resuscitation</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Additional Management Details</label>
+                    <textarea class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" rows="2" placeholder="Medication names, dosages, specific procedures..." data-bind="management.details" data-mock="true"></textarea>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ManagementCard -->
+
+        <!-- Triage Section -->
+        <!-- @COMPONENT: TriageCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">local_hospital</span>
+                Malaysian Triage Scale 2022
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Triage Level *</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="l1" class="form-radio text-emergency-red" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium triage-red">L1</span>
+                                <span class="text-sm font-medium">Resuscitation (Red)</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="l2" class="form-radio text-emergency-red" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium triage-red">L2</span>
+                                <span class="text-sm font-medium">Emergency (Red)</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="l3" class="form-radio text-triage-yellow" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium triage-yellow">L3</span>
+                                <span class="text-sm font-medium">Urgent (Yellow)</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="l4" class="form-radio text-triage-green" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium triage-green">L4</span>
+                                <span class="text-sm font-medium">Early Care (Green)</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="l5" class="form-radio text-triage-green" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium triage-green">L5</span>
+                                <span class="text-sm font-medium">Routine (Green)</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="oscc" class="form-radio text-gray-600" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-600 text-white">OSCC</span>
+                                <span class="text-sm font-medium">OSCC</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="decontamination" class="form-radio text-gray-600" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-600 text-white">DECON</span>
+                                <span class="text-sm font-medium">Decontamination</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <input type="radio" name="triage" value="isolation" class="form-radio text-gray-600" data-bind="triage.level" data-mock="true">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-600 text-white">ISO</span>
+                                <span class="text-sm font-medium">Isolation</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Destination Health Facility *</label>
+                    <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="Hospital name or health facility" data-bind="triage.destination" data-mock="true">
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: TriageCard -->
+    </div>
+    <!-- @END_COMPONENT: PatientAssessmentTab -->
+
+    <!-- @COMPONENT: ClinicalCalculatorsTab -->
+    <div id="calculators" class="tab-content hidden p-4 space-y-6 pb-24">
+        
+        <!-- Glasgow Coma Scale Calculator -->
+        <!-- @COMPONENT: GCSCalculatorCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">psychology</span>
+                Glasgow Coma Scale (GCS)
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Eye Opening Response</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="gcs.eyeOpening" data-mock="true">
+                        <option value="">Select response</option>
+                        <option value="4">Spontaneous (4)</option>
+                        <option value="3">To verbal command (3)</option>
+                        <option value="2">To pain (2)</option>
+                        <option value="1">None (1)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Verbal Response</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="gcs.verbalResponse" data-mock="true">
+                        <option value="">Select response</option>
+                        <option value="5">Oriented (5)</option>
+                        <option value="4">Confused (4)</option>
+                        <option value="3">Inappropriate words (3)</option>
+                        <option value="2">Incomprehensible sounds (2)</option>
+                        <option value="1">None (1)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Motor Response</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="gcs.motorResponse" data-mock="true">
+                        <option value="">Select response</option>
+                        <option value="6">Obeys commands (6)</option>
+                        <option value="5">Localizes pain (5)</option>
+                        <option value="4">Withdraws from pain (4)</option>
+                        <option value="3">Flexion to pain (3)</option>
+                        <option value="2">Extension to pain (2)</option>
+                        <option value="1">None (1)</option>
+                    </select>
+                </div>
+                <div class="bg-medical-blue bg-opacity-10 p-4 rounded-lg">
+                    <div class="text-center">
+                        <span class="text-sm text-gray-600">Total GCS Score</span>
+                        <div class="text-3xl font-bold text-medical-blue" data-bind="gcs.totalScore" data-mock="true">15</div>
+                        <span class="text-sm text-gray-600">/ 15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: GCSCalculatorCard -->
+
+        <!-- Pregnancy Calculator -->
+        <!-- @COMPONENT: PregnancyCalculatorCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">pregnant_woman</span>
+                Pregnancy Age Calculator
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Menstrual Period (LMP)</label>
+                    <input type="date" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="pregnancy.lmp" data-mock="true">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <span class="text-sm text-gray-600">Gestational Age</span>
+                        <div class="text-xl font-medium text-gray-900" data-bind="pregnancy.gestationalAge" data-mock="true">28 weeks, 3 days</div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <span class="text-sm text-gray-600">Expected Due Date</span>
+                        <div class="text-xl font-medium text-gray-900" data-bind="pregnancy.dueDate" data-mock="true">15 Mar 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: PregnancyCalculatorCard -->
+
+        <!-- NIH Stroke Scale -->
+        <!-- @COMPONENT: NIHSSCalculatorCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">healing</span>
+                NIH Stroke Scale (NIHSS)
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Level of Consciousness</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="nihss.consciousness" data-mock="true">
+                        <option value="0">Alert (0)</option>
+                        <option value="1">Not alert but arousable (1)</option>
+                        <option value="2">Not alert, requires repeated stimulation (2)</option>
+                        <option value="3">Responds only with reflex (3)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Best Gaze</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="nihss.gaze" data-mock="true">
+                        <option value="0">Normal (0)</option>
+                        <option value="1">Partial gaze palsy (1)</option>
+                        <option value="2">Forced deviation (2)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Facial Palsy</label>
+                    <select class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" data-bind="nihss.facialPalsy" data-mock="true">
+                        <option value="0">Normal (0)</option>
+                        <option value="1">Minor paralysis (1)</option>
+                        <option value="2">Partial paralysis (2)</option>
+                        <option value="3">Complete paralysis (3)</option>
+                    </select>
+                </div>
+                <div class="bg-emergency-red bg-opacity-10 p-4 rounded-lg">
+                    <div class="text-center">
+                        <span class="text-sm text-gray-600">NIHSS Score (Partial)</span>
+                        <div class="text-3xl font-bold text-emergency-red" data-bind="nihss.totalScore" data-mock="true">3</div>
+                        <span class="text-sm text-gray-600">/ 42</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500">*This is a simplified version. Full assessment includes all 11 items.</p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: NIHSSCalculatorCard -->
+
+        <!-- Body Weight Calculator -->
+        <!-- @COMPONENT: BodyWeightCalculatorCard -->
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">monitor_weight</span>
+                Body Weight Calculator
+            </h2>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Height (cm)</label>
+                        <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 170" data-bind="bodyWeight.height" data-mock="true">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Actual Weight (kg)</label>
+                        <input type="number" class="w-full px-3 py-3 border border-gray-300 rounded-md input-focused" placeholder="e.g. 70" data-bind="bodyWeight.actualWeight" data-mock="true">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <span class="text-sm text-gray-600">Ideal Body Weight</span>
+                        <div class="text-xl font-medium text-gray-900" data-bind="bodyWeight.idealWeight" data-mock="true">65 kg</div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <span class="text-sm text-gray-600">Adjusted Body Weight</span>
+                        <div class="text-xl font-medium text-gray-900" data-bind="bodyWeight.adjustedWeight" data-mock="true">67 kg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: BodyWeightCalculatorCard -->
+    </div>
+    <!-- @END_COMPONENT: ClinicalCalculatorsTab -->
+
+    <!-- @COMPONENT: ATMISTReportTab -->
+    <div id="atmist" class="tab-content hidden p-4 space-y-6 pb-24">
+        <div class="bg-white rounded-lg elevation-2 p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                <span class="material-icons mr-2">description</span>
+                ATMIST Handover Report
+            </h2>
+            
+            <!-- @STATE: reportGenerated:boolean = false -->
+            <div class="space-y-6" id="atmist-report">
+                <!-- Age & Time -->
+                <div class="border-l-4 border-medical-blue pl-4">
+                    <h3 class="font-medium text-medical-blue text-lg">A - Age & Time</h3>
+                    <p class="text-gray-700 mt-1" data-bind="atmist.age" data-mock="true">
+                        45-year-old male patient. Incident occurred at 14:30, ETA to hospital 15:15.
+                    </p>
+                </div>
+
+                <!-- Trauma/Treatment -->
+                <div class="border-l-4 border-emergency-red pl-4">
+                    <h3 class="font-medium text-emergency-red text-lg">T - Trauma/Treatment</h3>
+                    <p class="text-gray-700 mt-1" data-bind="atmist.trauma" data-mock="true">
+                        Non-traumatic presentation. Primary complaint: Chest pain with difficulty breathing. 
+                        Treatment provided: IV access established, oxygen therapy at 4L/min via nasal cannula, 
+                        aspirin 300mg given PO. Continuous monitoring maintained.
+                    </p>
+                </div>
+
+                <!-- Mechanism -->
+                <div class="border-l-4 border-triage-yellow pl-4">
+                    <h3 class="font-medium text-triage-yellow text-lg">M - Mechanism</h3>
+                    <p class="text-gray-700 mt-1" data-bind="atmist.mechanism" data-mock="true">
+                        Sudden onset chest pain while at rest, described as crushing sensation radiating to left arm. 
+                        Associated with shortness of breath and diaphoresis. No known precipitating factors.
+                    </p>
+                </div>
+
+                <!-- Illness/Injury Pattern -->
+                <div class="border-l-4 border-triage-green pl-4">
+                    <h3 class="font-medium text-triage-green text-lg">I - Illness/Injury Pattern</h3>
+                    <p class="text-gray-700 mt-1" data-bind="atmist.illness" data-mock="true">
+                        Presenting with acute coronary syndrome pattern. Conscious and alert, 
+                        mild distress, pallor noted. No signs of trauma or external injuries observed.
+                    </p>
+                </div>
+
+                <!-- Signs/Symptoms -->
+                <div class="border-l-4 border-gray-600 pl-4">
+                    <h3 class="font-medium text-gray-600 text-lg">S - Signs/Symptoms & Vital Signs</h3>
+                    <div class="mt-2 space-y-2">
+                        <p class="text-gray-700" data-bind="atmist.symptoms" data-mock="true">
+                            <strong>Symptoms:</strong> Chest pain (8/10), shortness of breath, nausea, diaphoresis
+                        </p>
+                        <div class="bg-gray-50 p-3 rounded-md">
+                            <strong class="text-gray-700">Vital Signs:</strong>
+                            <ul class="text-gray-600 mt-1 space-y-1" data-bind="atmist.vitals" data-mock="true">
+                                <li>BP: 156/92 mmHg</li>
+                                <li>HR: 98 bpm (regular)</li>
+                                <li>SpO2: 94% (on 4L O2)</li>
+                                <li>RR: 22 rpm</li>
+                                <li>Blood Glucose: 6.2 mmol/L</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Given -->
+                <div class="border-l-4 border-medical-blue pl-4">
+                    <h3 class="font-medium text-medical-blue text-lg">T - Treatment Given</h3>
+                    <p class="text-gray-700 mt-1" data-bind="atmist.treatment" data-mock="true">
+                        IV line established (20G in right antecubital fossa). Oxygen therapy commenced at 4L/min via nasal cannula. 
+                        Aspirin 300mg administered orally. ECG performed (changes consistent with STEMI). 
+                        Patient positioned semi-upright for comfort. Continuous cardiac monitoring established.
+                    </p>
+                </div>
+
+                <!-- Triage Category -->
+                <div class="bg-emergency-red bg-opacity-10 p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-medium">Triage Category:</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-4 py-2 rounded-full text-sm font-medium triage-red" data-bind="atmist.triageLevel" data-mock="true">
+                                L2 - Emergency (Red)
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mt-2" data-bind="atmist.destination" data-mock="true">
+                        <strong>Destination:</strong> Hospital Kuala Lumpur - Emergency Department
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                <button class="flex-1 bg-medical-blue text-white py-3 px-4 rounded-md font-medium flex items-center justify-center space-x-2 hover:bg-blue-700 transition-colors" data-event="click:generateATMIST" data-implementation="Should compile all form data into ATMIST format">
+                    <span class="material-icons">auto_awesome</span>
+                    <span>Generate ATMIST Report</span>
+                </button>
+                <button class="flex-1 bg-gray-600 text-white py-3 px-4 rounded-md font-medium flex items-center justify-center space-x-2 hover:bg-gray-700 transition-colors" data-event="click:shareReport" data-implementation="Should provide share/print options">
+                    <span class="material-icons">share</span>
+                    <span>Share Report</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ATMISTReportTab -->
+
+    <!-- @COMPONENT: FloatingActionButton -->
+    <button class="fab bg-medical-blue text-white w-14 h-14 rounded-full elevation-8 flex items-center justify-center hover:bg-blue-700 transition-colors" data-event="click:saveData" data-implementation="Should save current form data locally">
+        <span class="material-icons">save</span>
+    </button>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <script>
+        (function() {
+            // Tab switching functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and hide all content
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('tab-active');
+                        btn.classList.add('text-gray-600');
+                    });
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+
+                    // Add active class to clicked button and show target content
+                    button.classList.add('tab-active');
+                    button.classList.remove('text-gray-600');
+                    document.getElementById(targetTab).classList.remove('hidden');
+                });
+            });
+
+            // TODO: Implement business logic for:
+            // - Form validation and data persistence
+            // - ATMIST report generation from form data
+            // - Clinical calculator computations
+            // - Offline data storage and sync
+            // - Share/export functionality
+            // - Auto-save feature
+            // - Medical terminology validation
+
+            // Form validation helper
+            function validateMedicalForm() {
+                // TODO: Implement comprehensive medical form validation
+                // including required fields, value ranges, and medical context
+            }
+
+            // ATMIST report generator
+            function generateATMIST() {
+                // TODO: Compile all form data into standardized ATMIST format
+                // including proper medical terminology and structure
+            }
+
+            // Auto-save functionality
+            let autoSaveTimer;
+            document.addEventListener('input', () => {
+                clearTimeout(autoSaveTimer);
+                autoSaveTimer = setTimeout(() => {
+                    // TODO: Auto-save form data to local storage
+                }, 2000);
+            });
+
+            // Clinical calculator computations
+            function calculateGCS() {
+                // TODO: Implement GCS calculation logic
+            }
+
+            function calculatePregnancy() {
+                // TODO: Implement pregnancy calculations
+            }
+
+            function calculateNIHSS() {
+                // TODO: Implement NIHSS scoring
+            }
+
+            function calculateBodyWeight() {
+                // TODO: Implement IBW and AdjBW calculations
+            }
+
+        })();
+    </script>
+</body>
+</html>
