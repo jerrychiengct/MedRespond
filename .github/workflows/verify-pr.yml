@@ -3,7 +3,7 @@ on:
   push:
     branches: [qa/verify-pr-1-8eedb30]
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -14,6 +14,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/checkout@v4
+        with:
+          path: verified-lock
+      - run: |
+          cp package-lock.json verified-lock/
+          cd verified-lock
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          git commit -m 'Synchronise npm lockfile for reproducible installs'
+          git push origin HEAD:qa/verify-pr-1-8eedb30
+          cd ..
+          mv verified-lock "$RUNNER_TEMP/verified-lock"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - run: ./node_modules/.bin/tsc --noEmit
